@@ -166,9 +166,20 @@ export async function crawl(opts = {}) {
 
   const abs = (o, rel) => resolveUrl(rel, o.identity);
 
+  // §6.1: the manifest's feed, items, item and pin keys locate the surface, resolved against the
+  // manifest's URL; a key that is absent keeps the fixed path under the identity, as before.
+  // item and pin are RFC 6570 level-1 templates, expanded before resolving so that new URL()
+  // never sees (and percent-encodes) the braces.
+  const pct = (v) => encodeURIComponent(String(v)).replace(/[!'()*]/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase());
+  const surface = (o, key, fallback, vars = {}) => {
+    const v = typeof o.manifest?.[key] === "string" ? o.manifest[key] : null;
+    const t = (v ?? fallback).replace(/\{(\w+)\}/g, (_, k) => (k in vars ? pct(vars[k]) : ""));
+    return v ? resolveUrl(t, o.manifest_url) : abs(o, t);
+  };
+
   async function fetchItem(o, id) {
     if (o.items[id]) return o.items[id];
-    const url = abs(o, `items/${id}.json`);
+    const url = surface(o, "item", "items/{id}.json", { id });
     const r = await http.get(url);
     const rec = { url, status: r.status, final_url: r.final_url || null,
       acao: r.headers?.["access-control-allow-origin"] ?? null,
@@ -182,7 +193,7 @@ export async function crawl(opts = {}) {
   async function fetchPin(o, id, n) {
     const k = `${id}/v${n}`;
     if (o.pins[k]) return o.pins[k];
-    const url = abs(o, `items/${id}/v${n}.json`);
+    const url = surface(o, "pin", "items/{id}/v{n}.json", { id, n });
     const r = await http.get(url);
     o.pins[k] = { url, status: r.status, doc: r.status === 200 ? parseJson(r.body) ?? null : null };
     return o.pins[k];
@@ -234,14 +245,15 @@ export async function crawl(opts = {}) {
       rel_blyg: (ft.find((t) => t.tag === "link" && t.rel.includes("blyg")) || {}).href || null };
 
     // Index.
-    const ir = await http.get(abs(o, "items/index.json"));
-    o.index = { url: abs(o, "items/index.json"), status: ir.status,
+    const iu = surface(o, "items", "items/index.json");
+    const ir = await http.get(iu);
+    o.index = { url: iu, status: ir.status,
       acao: ir.headers?.["access-control-allow-origin"] ?? null,
       doc: ir.status === 200 ? parseJson(ir.body) ?? null : null };
     if (m.items && m.items !== "items/index.json") o.index.manifest_items_value = m.items;
 
     // Feed.
-    const fu = abs(o, "feed.xml");
+    const fu = surface(o, "feed", "feed.xml");
     const fd = await http.get(fu);
     o.feed = { url: fu, status: fd.status, acao: fd.headers?.["access-control-allow-origin"] ?? null,
       parsed: fd.status === 200 ? parseFeed(fd.body) : null,
@@ -273,7 +285,7 @@ export async function crawl(opts = {}) {
       for (const n of cands.slice(0, cfg.probesPerItem)) if (probeList.length < cfg.probesPerOrigin) probeList.push([id, n, d.version]);
     }
     await Promise.all(probeList.map(async ([id, n, cur]) => {
-      const url = abs(o, `items/${id}/v${n}.json`);
+      const url = surface(o, "pin", "items/{id}/v{n}.json", { id, n });
       const h = await http.head(url);
       o.unpinned_probes[`${id}/v${n}`] = { url, status: h.status, current_version: cur };
     }));
