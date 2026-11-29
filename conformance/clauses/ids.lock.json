@@ -1773,7 +1773,13 @@
   "P-16.16-01": {
    "fp": "49376f3ef0c5",
    "section": "16.16",
-   "text": "`cited` follows §5.9's rules; `retrieved` is RECOMMENDED, since the page has no version."
+   "text": "`cited` follows §5.9's rules; `retrieved` is RECOMMENDED, since the page has no version.",
+   "retired": true
+  },
+  "P-16.16-02": {
+   "fp": "d23cdaecab13",
+   "section": "16.16",
+   "text": "`cited` is RECOMMENDED on such an entry — the page has no version, so the frozen label and its date are the only record of what was read — and when present it f"
   }
  }
 }
