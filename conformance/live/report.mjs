@@ -4,6 +4,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { surfaceUrl } from "./crawl.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
@@ -14,6 +15,29 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 export async function report({ withText = false } = {}) {
   const r = JSON.parse(await readFile(join(HERE, "out", "results.json"), "utf8"));
   const census = r.results.filter((x) => x.check === "live.census").map((x) => ({ origin: x.origin, ...x.data }));
+
+  // Links to item documents and pins use the URL the crawl fetched, since a manifest's item and
+  // pin templates may place them anywhere (§6.1). A document the crawl did not fetch gets its
+  // origin's template; an origin with no manifest, the fixed path.
+  const { origins } = JSON.parse(await readFile(join(HERE, "out", "crawl.json"), "utf8"));
+  const originOf = (s) => {
+    const o = origins[s];
+    return (o?.alias_of ? origins[o.alias_of] : o) || { identity: s };
+  };
+  const itemUrl = (origin, id) => {
+    const o = originOf(origin);
+    return o.items?.[id]?.url ?? surfaceUrl(o, "item", "items/{id}.json", { id });
+  };
+  const pinUrl = (origin, id, n) => {
+    const o = originOf(origin);
+    return o.pins?.[`${id}/v${n}`]?.url ?? surfaceUrl(o, "pin", "items/{id}/v{n}.json", { id, n });
+  };
+  for (const e of r.graph.edges) for (const i of e.instances || []) {
+    i.item_url = itemUrl(e.from, i.item);
+    i.target_url = itemUrl(e.to, i.target);
+  }
+  for (const f of r.forks) f.source_pin_url = pinUrl(f.source_origin, f.source_id, f.source_version);
+
   const data = {
     summary: r.summary,
     graph: r.graph,
@@ -21,7 +45,7 @@ export async function report({ withText = false } = {}) {
     forks: withText ? r.forks : r.forks.map(({ source_md, fork_md, ...f }) => ({ ...f, redacted: true })),
     census,
     issues: r.results.filter((x) => x.status === "fail" || x.status === "warn")
-      .map(({ check, status, detail, origin, item }) => ({ check, status, detail, origin, item })),
+      .map(({ check, status, detail, origin, item }) => ({ check, status, detail, origin, item, item_url: item ? itemUrl(origin, item) : undefined })),
     resolutions: r.crawl_meta.resolutions,
     crawl: { generated_at: r.crawl_meta.generated_at, http: r.crawl_meta.http_stats },
   };
@@ -214,7 +238,7 @@ function buildGraph() {
     const e = ev.target.data("e");
     if (!e.instances) { $("#edgeinfo").innerHTML = "<b>blogroll</b>: " + esc(host(e.from)) + " lists " + esc(host(e.to)); return; }
     $("#edgeinfo").innerHTML = "<b>" + esc(e.rel) + "</b> · " + esc(host(e.from)) + " → " + esc(host(e.to)) + " · " + e.count + " reference(s)<ul>" +
-      e.instances.map((i) => "<li><a href='" + esc(e.from) + "items/" + esc(i.item) + ".json' target=_blank class=mono>" + esc(i.item) + "</a> → <a class=mono target=_blank href='" + esc(e.to) + "items/" + esc(i.target) + ".json'>" + esc(i.target) + "</a> v" + esc(i.version) +
+      e.instances.map((i) => "<li><a href='" + esc(i.item_url) + "' target=_blank class=mono>" + esc(i.item) + "</a> → <a class=mono target=_blank href='" + esc(i.target_url) + "'>" + esc(i.target) + "</a> v" + esc(i.version) +
         (i.flags.length ? " " + i.flags.map((f) => '<span class="badge s-fail">' + esc(f) + "</span>").join(" ") : "") +
         (i.notes && i.notes.length ? " <span class=refs>" + esc(i.notes.join("; ")) + "</span>" : "") +
         (i.endpoint ? " <span class=refs>endpoint " + esc(i.endpoint) + "</span>" : "") + "</li>").join("") + "</ul>";
@@ -279,7 +303,7 @@ $("#forks").innerHTML = D.forks.map((f) => {
     (f.findings.length ? "<ul class=refs>" + f.findings.map((x) => "<li>" + badge(x.level) + " " + esc(x.text) + "</li>").join("") + "</ul>" : "<p class=refs>No findings.</p>") + "</div>";
   const [L, R] = f.source_md != null ? lcsDiff(f.source_md.split("\n"), (f.fork_md || "").split("\n")) : [[], (f.fork_md || "").split("\n").map((l) => [l, ""])];
   return '<div class="fork"><div><b><a href="' + esc(f.page || f.origin) + '" target=_blank>' + esc(host(f.origin)) + " · " + esc(f.id) + "</a></b> forked from <a target=_blank href='" +
-    esc(f.source_origin) + "items/" + esc(f.source_id) + "/v" + f.source_version + ".json'>" + esc(host(f.source_origin)) + " · " + esc(f.source_id) + " v" + f.source_version + "</a></div>" +
+    esc(f.source_pin_url) + "'>" + esc(host(f.source_origin)) + " · " + esc(f.source_id) + " v" + f.source_version + "</a></div>" +
     '<ul class="findings">' + f.findings.map((x) => "<li>" + badge(x.level) + " " + esc(x.text) + "</li>").join("") +
     (f.lineage ? "<li>" + badge(f.lineage.status) + " lineage on page: " + esc(f.lineage.detail) + "</li>" : "") + "</ul>" +
     '<div class="diff"><div class="pane"><h4>source pin v' + f.source_version + (f.source_available ? "" : " (unavailable)") + "</h4>" + paneLines(L) + '</div><div class="pane"><h4>' + esc(f.fork_label) + "</h4>" + paneLines(R) + "</div></div></div>";
@@ -293,7 +317,7 @@ function renderIssues() {
   const list = D.issues.filter((i) => (!c || i.check === c) && (!s || i.status === s) && (!q || (i.origin + " " + i.detail + " " + (i.item || "")).toLowerCase().includes(q)));
   $("#issues").innerHTML = "<tr><th></th><th>Check</th><th>Origin / item</th><th>Detail</th></tr>" + list.slice(0, 400).map((i) =>
     "<tr><td>" + badge(i.status) + "</td><td class=mono>" + i.check.replace("live.", "") + "</td><td><span class=refs>" + esc(host(i.origin)) + "</span><br>" +
-    (i.item ? "<a class=mono target=_blank href='" + esc(i.origin) + "items/" + esc(i.item) + ".json'>" + esc(i.item) + "</a>" : "") + "</td><td>" + esc(i.detail) + "</td></tr>").join("") +
+    (i.item ? "<a class=mono target=_blank href='" + esc(i.item_url) + "'>" + esc(i.item) + "</a>" : "") + "</td><td>" + esc(i.detail) + "</td></tr>").join("") +
     (list.length > 400 ? "<tr><td colspan=4 class=refs>… " + (list.length - 400) + " more; narrow the filter</td></tr>" : "");
 }
 ["#fcheck", "#fstatus", "#fq"].forEach((s) => $(s).addEventListener("input", renderIssues));
