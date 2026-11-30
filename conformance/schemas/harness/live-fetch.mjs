@@ -17,21 +17,41 @@ rmSync(dir, { recursive: true, force: true });
 const put = (p, t) => { mkdirSync(dirname(join(dir, p)), { recursive: true }); writeFileSync(join(dir, p), t); };
 put("blyg.json", m.text);
 const fetchedOrigin = m.url.replace(/blyg\.json$/, "");
-put("feed.xml", (await get("feed.xml")).text);
-const idx = await get("items/index.json");
+// §6.1: the manifest's feed, items, item and pin locate the surface; a key that is absent means
+// its fixed path. Present or not, the value is resolved against the fetched origin (the
+// manifest's URL minus its file name), so one base serves every key. item and pin are RFC 6570
+// level-1 templates, expanded before resolving so that new URL() never sees (and
+// percent-encodes) the braces. An expression the key does not define (any {…} in feed or
+// items, which are not templates) is left as written and reported, never expanded to an empty
+// string. The snapshot is still written in the fixed layout, which is what checkSite() reads.
+const manifest = JSON.parse(m.text);
+const pct = (v) => encodeURIComponent(String(v)).replace(/[!'()*]/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase());
+const warned = new Set();
+const at = (key, fallback, vars = {}) => {
+  const v = typeof manifest[key] === "string" ? manifest[key] : null;
+  const t = (v ?? fallback).replace(/\{([^{}]*)\}/g, (expr, k) => {
+    if (Object.hasOwn(vars, k)) return pct(vars[k]);
+    const msg = `warning: manifest ${key} ${JSON.stringify(v)} contains ${expr}, which ${key} does not define; left as written`;
+    if (!warned.has(msg)) { warned.add(msg); console.error(msg); }
+    return expr;
+  });
+  return new URL(t, fetchedOrigin).href;
+};
+put("feed.xml", (await get(at("feed", "feed.xml"))).text);
+const idx = await get(at("items", "items/index.json"));
 put("items/index.json", idx.text);
 const index = JSON.parse(idx.text);
 let n = 0;
 for (const e of index.items.slice(0, Number(max))) {
-  const d = await get(`items/${e.id}.json`);
+  const d = await get(at("item", "items/{id}.json", { id: e.id }));
   if (d.status !== 200) continue;
   put(`items/${e.id}.json`, d.text);
   n++;
   for (const c of JSON.parse(d.text).changelog || []) if (c.pinned) {
-    const p = await get(`items/${e.id}/v${c.version}.json`);
+    const p = await get(at("pin", "items/{id}/v{n}.json", { id: e.id, n: c.version }));
     put(`items/${e.id}/v${c.version}.json.status`, String(p.status));
     if (p.status === 200) put(`items/${e.id}/v${c.version}.json`, p.text);
   }
 }
-put("scenario.json", JSON.stringify({ origin: fetchedOrigin, fetched_at: new Date().toISOString(), generator: JSON.parse(m.text).generator, items: n, index_total: index.items.length }, null, 2));
-console.log(`${name}: ${n} items from ${fetchedOrigin} (${JSON.parse(m.text).generator})`);
+put("scenario.json", JSON.stringify({ origin: fetchedOrigin, fetched_at: new Date().toISOString(), generator: manifest.generator, items: n, index_total: index.items.length }, null, 2));
+console.log(`${name}: ${n} items from ${fetchedOrigin} (${manifest.generator})`);
