@@ -7,6 +7,106 @@ Per-session development log. Non-skippable: every coding session appends an entr
 > historical and are **not** retroactively edited: sessions before 6 correctly say
 > `ygg` because that was the name at the time.
 
+## Session 93 — 2026-12-05 — Back from a break: 0.75.1 released; Kyle's PRs and the data cards merged; plans for first refusal and quote refresh; decision #121
+**Model:** Opus 5.5 · **Time:** ~14:27–19:20 PT · **Committed:** yes (studio: #214 `79284c3`, #215 `c022dd4`, CHANGELOG `dd520e2`, shelf-mutant fix `e0bcd93`, #213 `aa4ba60`, PR 217 open; spec and blygger-org local, push asked at wrap-up) · **Deployed:** studio 0.75.1 to venkateshrao, PI and blyg.blygger.org (migrations 0067–0068); the release thread on blyg.blygger.org (`1ery862qynzpqbsfrpce72efs3`)
+
+**What & why:**
+- **Startup after a week away.** All four repos were clean; blygger-com fast-forwarded two commits (the Renovate config). Since session 92:
+  - Kyle's studio#214 (shelf positions), #215 (order rewrites, #190) and #216 (gap job, #188);
+  - miguelito4's #213 (data cards);
+  - cyberscribe's spec#47 and #50 and Aneesh's spec#49 (the conformance toolkit);
+  - Aneesh's spec#48 and studio#211, and patwater's studio#212;
+  - Allethrin's RFC-6 comment;
+  - about 17 Renovate PRs, several of them major versions;
+  - four new blygger.com listings.
+
+  The census found one new repo, diffplug/dor-blyg.
+- **Venkat's to-do note** (his blyg, 2026-12-04) became ROADMAP rows:
+  - 170: the updates tab;
+  - 171: Reading slow again;
+  - 172: highlight-to-format;
+  - 173: self-install without an agent, one of his "three mountains" with permissions and paywalls (row 119);
+  - row 163 reopened (Background too aggressive);
+  - row 40 (pour-over links) made next.
+- **RFC-6/7 close brief** (sub-agent): `plans/l3/rfc-6-7-close-brief.md`.
+  - *Responses found:*
+    - Allethrin's three points on RFC-6: "narrowest lock" is undefined for unrelated locks; lapse leaves derivatives; sealed reading lists leak their membership.
+    - patwater's Substack-alternative stub.
+    - Venkat's reply on micropayments.
+    - Nothing on RFC-7.
+  - *Venkat ruled two of the nine questions:*
+    - Payments: the budget is for sealed items only; paying for public reading is patronage outside the protocol.
+    - Unbuilt RFCs are promoted to notes at their close (#90 holds against the session-90 hold).
+
+  Seven questions are left for Fable.
+- **Merges and 0.75.1.** Venkat approved each PR.
+  - **#214 and #215 merged.** #215's first-run failure was a mutation-test timeout in an unchanged file, and a rerun passed.
+  - **Main's Check then failed on the pair.** #215's new mutant type check reports a mutant TypeScript rejects as compile-invalid. #214's control `shelf-unresolved-entry-takes-hidden-slot` removed the last use of `resolveShelfEntries` (TS6133). It used to count as killed, and the shelf gate requires every control killed.
+  - **Fixed in `e0bcd93`** (`void resolveShelfEntries;` keeps the mutant compiling with the same defect); local shelf gate 27/27. Kyle told on #214, with a suggested sweep for other last-use mutants.
+  - **#214 had no CHANGELOG line;** added under 0.75.1 (`dd520e2`).
+  - **Released:** tagged `v0.75.1` on `e0bcd93`; Release green (5 assets). Migrations applied and deployed on three nodes, all reporting 0.75.1, public pages 200. Announced.
+- **CI finding.** #215 added `reader-oracles` to Check: one unsplit job of about two hours (00:08–02:33 on main). Release's preflight waits for the whole Check run, so every release now waits about two hours. The rest of Check still finishes in about 13–35 minutes.
+
+  Raised on #216 (move it to the optional workflow, or keep a short required slice). **#216 held** until Kyle answers.
+- **Data cards.** #213 merged after the tag (`aa4ba60`). Its type test is a skip list, so a `python` or `sql` fence holding bare JSON became a card.
+  - **PR 217** (`feat/data-card-languages`) adds about 120 languages plus refusal tests, and carries the 0.76.0 bump, the CHANGELOG entry and a what's-new line.
+  - **Row 174 filed:** opt-in types, plus parity in the reader and editor preview. Both were nontrivial (a settings and contract change; a shared model, since the card logic exists only as a page-script string).
+  - **Polls (discussion only):** the JSON is data only, with no hooks. Votes would be stubs tallied from verified mentions, or a studio vote endpoint.
+- **Plan: pace-layered first refusal and the machine band** (`docs/first-refusal-plan.md`, finishes row 163 / studio#183; after the cards).
+  - *Data* (`analysis/burst-study/`, 56 live blygs, 4,925 items):
+    - machine acts sit at ≤ 2 s and people at minutes, with almost nothing between 3 and 30 s;
+    - 99.2% of machine gaps are < 10 s and 99.3% of human gaps > 30 s;
+    - studio tangles publish at about 1 s per part, so the band bounds the gap between items, not a span.
+  - *Venkat's rulings:*
+    - "handled" means the order moved or updated an existing entry, and tangle parts fold under their thread;
+    - a **machine burst threshold** setting, default 15 s, with measured help text, plus a studio constraint of ≤ 2 s between items of its own mechanical acts;
+    - chronological shows each item once at its latest version and folds tangles;
+    - `superseded` retired;
+    - quantities stay in the studio, so RFC-3's close restates R3 as a principle.
+  - *Design:* a grouping stage (tangles, refresh runs) before both the order and Background; today `burst.ts` is shared inside both.
+- **Plan: quote refresh** (`docs/quote-refresh-plan.md`, row 170).
+  - *Why the Updates tab fails:* `staleThreads` re-checks all 329 threads on every load (to confirm under `wrangler tail`).
+  - *Measured:* about 0.3 quotes a day go stale on venkateshrao, with 27 stale now.
+  - *Design:*
+    - a `quote_edges` index, so staleness is one query;
+    - a default-on daemon: daily, 25 re-bakes a run (dropdowns), oldest stale first;
+    - published as one train ≤ 2 s apart, with a generated note;
+    - one decision-model call per changed quote on the changelog model, flags for owner or agent rewrites;
+    - Update all and per-thread Update;
+    - a statistics page;
+    - unavailable sources never forced.
+  - **Decision #121** (Venkat; Fable review pending): the owner's default-on setting is the decision #38 asks for, and refresh is housekeeping, not human-governed.
+  - New installs default on; upgrades are asked once.
+- **Housekeeping:**
+  - dor-blyg added to the ecosystem;
+  - `feat/math` deleted locally and on GitHub (its work shipped in 0.62.0 as #149);
+  - row 158 stays a row with no issue;
+  - stale worktree records pruned.
+
+**State after:**
+- **studio:** 0.75.1 is released and live on three nodes. `main` = `aa4ba60` (adds #213, unreleased). PR 217 is open for 0.76.0, its Check running. #216 held.
+- **spec:** two new plans, the RFC-6/7 brief, decision #121 and ROADMAP updates, committed locally.
+- **blygger-org:** the dor-blyg listing committed locally; blygger.org not redeployed (roadmap rows 167–174 and the ecosystem change wait on it).
+
+**Open threads:**
+- **Release 0.76.0:** merge PR 217 once its fast jobs pass (Venkat: yes, next session, without waiting for its reader-oracles), then main's Check (about 2 h while reader-oracles is required), tag, deploy, announce.
+- **Kyle:**
+  - reader-oracles out of required Check (#216);
+  - the last-use mutant sweep (#214).
+- **Check Reading speed on venkateshrao under 0.75.1** (row 171).
+- **Build order after 0.76.0:** quote-refresh steps 0–2 first (they fix the Updates tab), then first refusal.
+- **Fable:**
+  - RFC-6/7 (7 questions);
+  - #121's review;
+  - RFC-3's close on 2026-12-10;
+  - spec#48/#40;
+  - studio#211.
+- **Unpushed local branches:** `feat/access-layer` (steps 1–2) and `feat/stored-bylines` (M1, migration now 0069). Pushing them as backups was proposed and not answered.
+- **Not triaged this session:**
+  - spec PRs 47, 49, 50;
+  - studio#212;
+  - the Renovate majors.
+
 ## Session 92 — 2026-11-27 — Dependency PRs merged, Kyle reminded, ten ecosystem listings; the Agentic digest's laws 3–4 (PR 206)
 **Model:** Opus 5.5 · **Time:** ~18:10–00:05 PT · **Committed:** yes (studio PR 206 merged `3e018c4`, tagged `v0.75.0`; blygger-org `b0dac3e`; spec pushed) · **Deployed:** studio 0.75.0 to venkateshrao, PI and blyg.blygger.org (migration 0066); blygger.org (ecosystem and contributors); the release thread and an explainer post on blyg.blygger.org
 

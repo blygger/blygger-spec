@@ -5,6 +5,14 @@ that ruled #107 and then turned into a change of direction. Earlier rewrites: se
 and 60. **Rewrite this file each Fable round.** It is the one place a Fable session
 starts.
 
+## New from session 93 (2026-12-05, Opus 5.5) — the next round's agenda
+
+1. **RFC-6 and RFC-7 at the close.** Brief: [`plans/l3/rfc-6-7-close-brief.md`](../plans/l3/rfc-6-7-close-brief.md). Venkat answered two of its nine questions (payments for public reading are out of scope; promote both as unbuilt notes now, #90). Seven remain: Allethrin's A1–A3 (unrelated locks, lapse and derivatives, sealed reading lists), groups and hoppers, items with no implementer evidence, R8's findings, and terms.
+2. **Review #121** (quote refresh as default-on housekeeping; reinterprets #38's recommendation). Plan: [`quote-refresh-plan.md`](quote-refresh-plan.md).
+3. **RFC-3's close, 2026-12-10.** Venkat: no quantity in the protocol. Restate R3's burst as a principle (one authoring act, recognized by structure and by being published together; the closeness is the client's, set by measurement), drop the 15-minute reference value and the timing half of fixture `09-burst-window`. Data: [`first-refusal-plan.md`](first-refusal-plan.md) §1, §8.
+4. **spec#48 and spec#40 (§15.4 step 1, attribute rules):** three receivers read it three ways. Then #120's review.
+5. **studio#211 (Aneesh):** a client that generates text locally cannot disclose it since contract 7.
+
 ## Session 78's quick round (2026-11-21, Fable 5.2) — ruled, so it is not reopened
 
 Staged by Opus at Venkat's request and taken the same day ([`v0.4-plan.md`](v0.4-plan.md)
