@@ -481,3 +481,26 @@ byline, among other editorial tasks.
 10. **Backlog:** marking creates exactly one open entry per thread; it closes on a
     blocker-free republish, withdrawal or dismissal.
 11. **Bulk:** a bulk action on a set equals the single action applied to each.
+
+### 9.7 Settled during the build (session 95)
+
+- **Retained pins are re-baked** (Venkat, "agreed"): a quote whose source was withdrawn
+  with an older pin retained counts as a re-baked quote, as §8.7 says. It is counted
+  in "Quotes refreshed: k", against the mention cap (its republish re-sends the
+  mention), and flagged. The manual Refresh button does the same. Found by the gap
+  check: a republish re-resolves every quote, so a retained quote moved anyway, and
+  its mention escaped the cap.
+- **`owner:editorial`** is a new scope (read and dismiss the queue, mark for
+  editing). It touches the auth model, so Kyle reviews it in the PR.
+- **Every 6 hours** means 01:00, 07:00, 13:00 and 19:00 in the owner's timezone,
+  aligned to the daily run's hour.
+- **Notice wording**, one sentence per class: "A quotation from [source] stood
+  here; …" — "the source was withdrawn on D", "the source is no longer available",
+  "the quoted passage was later removed from its source", "its source can no longer
+  be told apart from another". The source is "an earlier post here" (linked) for an
+  own item, the subscription's title (linked to the item's page) for an import, or
+  the origin's host when nothing is held.
+- **Mention cap:** 20 per origin per run (receivers allow 60 an hour, #28).
+- **Upgrade default:** an upgraded node is `manual` until the owner chooses, and the
+  0.78.0 what's-new walk-through offers the setting; new installs get `daily` from
+  the setup walk-through, which lists it among what it turned on (§8.6a).
