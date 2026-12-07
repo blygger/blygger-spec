@@ -1,6 +1,6 @@
 # Quote refresh: an AI-first housekeeping daemon and a new Updates page
 
-**Status:** plan, not started. Written session 93 (2026-12-05) by Opus 5.5 from Venkat's
+**Status:** steps 0–2 shipped (0.76.1, 0.77.0); step 3 onward in build, session 95 (read §9). Written session 93 (2026-12-05) by Opus 5.5 from Venkat's
 direction the same day. ROADMAP row 170 ("The Updates tab rethought"). It is the publishing
 half of [`first-refusal-plan.md`](first-refusal-plan.md): its output is the "refresh run" that
 plan's grouping stage recognizes. Lock both together; build this one first, because the
@@ -384,3 +384,100 @@ A one-click "keep as plain quote" action is a candidate for a later release.
 Withdrawals and gone sources also matter when nothing is stale. The statistics count every
 quote whose source is gone, so the owner sees "4 quotes point at sources that no longer
 exist", not only staleness.
+
+## 9. Session 95: the build as agreed, blockers as editorial work, and the agent
+
+Venkat, session 95 (2026-12-07). Where §9 differs from §3–§8, §9 holds.
+
+### 9.1 What changed from the plan
+
+- **No `quote_edges` table.** PR 219 (0.76.1) found candidates with one `json_each` query
+  over the stored `transclusions`, and `threadFreshness` stays the authority. Steps 1–2 are
+  done without the migration §3.1 proposed.
+- **Order (replaces §8.5):** the thread whose live version was published longest ago goes
+  first. The studio keeps no time at which an *imported* quote went stale (`imported_items`
+  holds only the current version, and its `observed_at` moves with each one), so
+  oldest-stale-first is not computable. With the measured backlog (27 quotes) the order
+  matters little. (Venkat chose this over a `quote_stale_seen` table.)
+- **One release:** steps 3 and 4 ship as one minor (0.78.0), batched with multi-author M1
+  (stored bylines) in the same push. Update all and per-row Update (§8.4) follow in a
+  later PR.
+
+### 9.2 Blockers are editorial, not errors
+
+A blocked quote is the author's decision to make, not a software failure:
+- **Presentation:** an editorial colour (amber), never the red failure box. A Refresh
+  pressed on a blocked thread explains the block instead of failing.
+- **Classes:** every blocking quote has exactly one class, shown as a chip on its row on the
+  Updates list so the list can be scanned:
+  - **source withdrawn** (own or imported, nothing pinned);
+  - **source gone** (no longer held or resolvable);
+  - **quoted passage removed** (`passage-missing`);
+  - **ambiguous source** (the id is imported from more than one origin).
+
+  Unreachable and moved origins (§8.7) join as classes when the daemon probes them.
+
+### 9.3 Standard actions, in bulk
+
+Each class offers the same three actions:
+- **(a) Withdraw the thread.** Never in bulk: withdrawal is permanent, and one dead quote
+  should not take a thread down by accident. One thread at a time, with a confirm step.
+- **(b) Republish with a standard notice.** The blocked directive, and any attached partial
+  blockquote, is replaced by a fixed line per class, e.g. *"A quotation from [source] stood
+  here; the source was withdrawn on 2026-12-01."* (linked to the source's page where one is
+  known). **The quoted words are dropped.** Keeping them as a plain blockquote would be the
+  first place withdrawal failed to roll to null, which #26 deferred as an open thread, so
+  that variant is Fable's; §8.7's "keep as plain quote" candidate waits on it. The notice
+  is studio-written text, so it is disclosed as a generated span (§8.6a, #125). Ruled by
+  Opus under #58 (no reader change, nothing new on the wire, #26 and §10.2 cited);
+  **Fable review pending.** Bulk allowed.
+- **(c) Mark for editing.** The thread goes on the editing backlog for the owner or an
+  agent delegate to rewrite intelligently later. Bulk allowed. **The daemon's default:**
+  each run puts newly blocked threads on the backlog by itself. It never publishes or
+  withdraws a blocked thread.
+
+### 9.4 One editorial queue
+
+Refresh flags (§4, §8.1) and blocked marks are one backlog with two kinds of entry:
+`GET /api/editorial-queue` and dismiss. An entry for a blocked thread closes when the
+thread republishes with no blocker, when it is withdrawn, or on dismissal; a flag closes on
+dismissal. Replaces §8.1's `/api/quote-flags` names.
+
+### 9.5 The agent delegate
+
+Venkat expects most of this work to be done by an agent with its own token, name and
+byline, among other editorial tasks.
+- **Now:** a token with `owner:read` and `owner:draft`, plus a new narrow scope,
+  **`owner:editorial`** (read and dismiss the editorial queue), so the agent never needs
+  `owner:manage`. The agent drafts rewrites into working copies and the owner publishes
+  them (in bulk if wanted). `owner:publish` would let it republish itself, but it also
+  allows withdraw and pin, which agents should not hold by default
+  (`multi-author-plan.md` §4). Splitting it belongs to the deferred permissions work.
+- **Its own name and byline:** multi-author M5 (agent people, `operator` and `model`),
+  after M2–M4. The agent's byline goes on items it authors; its rewrites of the owner's
+  threads keep the owner's byline (tn-3 §4's house editing) and disclose its words as
+  generated spans.
+
+### 9.6 Laws for the oracle (approved session 95)
+
+1. **Picks:** a run republishes exactly the first N eligible threads in §9.1's order and
+   nothing else (eligible: refreshable, no unpublished edits, no blocker).
+2. **Same as a manual refresh:** each republished thread equals what Refresh would
+   publish (version, `content_hash`), with the note "Quotes refreshed: k",
+   `generated: true`, no flag state.
+3. **Never forced:** no run republishes a thread with unpublished edits or a blocker; each
+   is recorded once as skipped, with the blocking quote named.
+4. **The record is the truth:** a run's counts equal what happened.
+5. **Flags:** every quote a run changes leaves exactly one open flag holding the old and
+   new text; no flag without a re-bake; dismiss closes it. Step 3 marks each *not judged*.
+6. **Bounds:** per-origin mentions per run stay under the cap, and the excess defers;
+   publishes in a run are at most 2 s apart.
+7. **When it runs:** a run starts exactly when the setting and clock say it is due;
+   manual mode only on Run now.
+8. **Classes:** every blocking quote has exactly one class, and the list shows it.
+9. **Notice:** action (b) replaces exactly the blocked directives (with attached partial
+   blockquotes) by the class's notice, changes no other byte of the working copy, and
+   the republish succeeds.
+10. **Backlog:** marking creates exactly one open entry per thread; it closes on a
+    blocker-free republish, withdrawal or dismissal.
+11. **Bulk:** a bulk action on a set equals the single action applied to each.
