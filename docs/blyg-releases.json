@@ -381,6 +381,11 @@
       "id": "7ma1tjm8skvdagvc3c9x4gex2b",
       "version": 1,
       "source_sha256": "0cb27ad9a2cee2c94ff9ce6cb8a639d9df4ad0336b68bfa4a626a3494981101d"
+    },
+    "0.77.0": {
+      "id": "6gmsk3c7x0xjv9my80trmxy1ny",
+      "version": 1,
+      "source_sha256": "0257827235e16727b11a43ef23d2d09c324dba1a4b1e45efcc709bc3e2522236"
     }
   }
 }
