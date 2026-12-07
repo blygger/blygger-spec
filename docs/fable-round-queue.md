@@ -94,7 +94,9 @@ Items 6–8, 10–11, 13, 15–21 are ruled; numbers kept so references resolve.
     Venkat's reading** before any further chapter. Then Part I.
 34. *Ruled session 80 (#118, twenty-third revision): text content is a procedure in §2; a boundary at the start and end tag of each listed block element; a tight nested list reads as two lines; no tolerance rule (live selectors lose no match). Cells per line is reversible under #58. Reasoning `v0.4-plan.md` §30. From Aneesh's spec#38.*
 
-28. *Taken session 66 (#101): Level 3's first feature is sealed content with locks and grants, a design direction that goes to RFC-6 (Opus drafts from `v0.5-plan.md`, Fable edits and rules); payments follow as RFC-7. Research reviewed; R8 not run.*
+28. *Taken session 66 (#101): Level 3's first feature is sealed content with locks and grants, a design direction that goes to RFC-6 (Opus drafts from `v0.5-plan.md`, Fable edits and rules); payments follow as RFC-7. Research reviewed; R8 not run then (it ran later; its findings are ruled in #122, session 94).*
+
+35. **Does §13.4's "stored copy" include what a reader computed from the content?** (session 94, from Allethrin's RFC-6 comment; #122 ruled the Level 3 half.) Expected answer yes, by #18(c). Waits on Opus's survey of what the studio and known readers keep and what each does at withdrawal (`opus-brief.md`, session 94, item 7). A 0.4 reader rule, so Fable's.
 
 ## C. Review after the fact (#58 batch)
 

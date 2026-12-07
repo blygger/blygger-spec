@@ -2,16 +2,19 @@
 
 **Rewritten:** session 73 (2026-11-16), by Fable 5.2, at Venkat's request, after a round
 that ruled #107 and then turned into a change of direction. Earlier rewrites: sessions 38
-and 60. **Rewrite this file each Fable round.** It is the one place a Fable session
+and 60. **Updated:** session 94 (2026-12-06), by Opus 5.5 recording Fable's round. **Rewrite this file each Fable round.** It is the one place a Fable session
 starts.
 
-## New from session 93 (2026-12-05, Opus 5.5) — the next round's agenda
+## The next round's agenda (after session 94)
 
-1. **RFC-6 and RFC-7 at the close.** Brief: [`plans/l3/rfc-6-7-close-brief.md`](../plans/l3/rfc-6-7-close-brief.md). Venkat answered two of its nine questions (payments for public reading are out of scope; promote both as unbuilt notes now, #90). Seven remain: Allethrin's A1–A3 (unrelated locks, lapse and derivatives, sealed reading lists), groups and hoppers, items with no implementer evidence, R8's findings, and terms.
-2. **Review #121** (quote refresh as default-on housekeeping; reinterprets #38's recommendation). Plan: [`quote-refresh-plan.md`](quote-refresh-plan.md).
-3. **RFC-3's close, 2026-12-10.** Venkat: no quantity in the protocol. Restate R3's burst as a principle (one authoring act, recognized by structure and by being published together; the closeness is the client's, set by measurement), drop the 15-minute reference value and the timing half of fixture `09-burst-window`. Data: [`first-refusal-plan.md`](first-refusal-plan.md) §1, §8.
-4. **spec#48 and spec#40 (§15.4 step 1, attribute rules):** three receivers read it three ways. Then #120's review.
-5. **studio#211 (Aneesh):** a client that generates text locally cannot disclose it since contract 7.
+1. **RFC-3 and RFC-5 close together, on or after 2026-12-10.** Opus scans RFC-5's stubs and its anchor issue first (`opus-brief.md` session 94 item 6) and RFC-3's on the day (item 5). Apply #123 to RFC-3 as written in `v0.4-plan.md` §33.2 unless a comment bears on R3; promote RFC-3 as `tn-13` and RFC-5 as `tn-10` under #90.
+2. **Round-queue item 35** (§13.4's "stored copy" and derivatives), once Opus's survey (item 7) is in.
+3. **Still standing, not taken in session 94:** the RFC-8 edit, the tn-9 edit, document-level passes (a round with Venkat present).
+
+## Settled in session 94 (2026-12-06, Fable 5.2 by sub-agent), so it is not reopened
+
+- **#122, RFC-6 and RFC-7 at the close** (`v0.5-plan.md` §14): a generator's default never widens a source's audience (one nested layer per sealed source); lapse reaches what a reader computed from the plaintext; a bare link in sealed text is inside by default and the client shows the author what will be clear; a set shared with a group is a sealed item, never a sealed hopper; payment that earns no key is outside the design; R8's suite and commitment ruled, padding a 256-byte floor, powers of two to 4 KiB, Padmé above, fixed encodings and a subject-bound HPKE `info` required; `about`, the pass and terms stand unexercised; promoted as tn-11 and tn-12, unbuilt; the build and RFC-6's encodings section are held (Venkat, session 90 and 94).
+- **#121 confirmed** with one amendment (no flag state in a public note) and two conditions (setup names the default; an agent's rewrite on a flag is generated). **#123**, RFC-3's burst without a quantity, applied at the close. **#124**, §15.4 step 1's floor, the twenty-sixth revision; **#120 confirmed**. **#125**, local generation names its sources in the `impyrt` scope and the server resolves them.
 
 ## Session 78's quick round (2026-11-21, Fable 5.2) — ruled, so it is not reopened
 
@@ -102,9 +105,7 @@ later, the agent test's question set and the print build. The public responses c
 
 ## Also standing
 
-- **RFC-6 and RFC-7 close 2026-11-28.** Revise #106's rulings at the close and promote
-  both as notes under #90. R8, the probe, still needs Venkat's word, and several of
-  #106's open items wait on it.
+- **RFC-6 and RFC-7 closed** (#122, session 94); R8 ran and its findings are ruled there.
 - **tn-9** (Common Fabric) still waits for its edit.
 - **A look at the public responses count** when Opus has built it: view a live page's
   source and confirm no document, feed or markup carries the number (#107).
@@ -166,7 +167,7 @@ Until then the Studio refuses nesting and does not offer whole-item `impyrt` aro
 
 ## Review first — decisions Opus ruled (#58)
 
-**#120 (session 87, the twenty-fifth revision, [`v0.4-plan.md`](v0.4-plan.md) §32):** §15.4 step 1 now says the alternate link is located by HTML's attribute rules (quoted or unquoted), from Dylan Fitzgerald's blygger-spec#40; the issue's publisher-side SHOULD to quote was declined. Look at the decline.
+**Nothing is pending review.** #120 and #121 were confirmed in session 94.
 
 Before that, nothing was pending. The fold by link (session 74, [`v0.4-plan.md`](v0.4-plan.md) §26) was
 reviewed the same day: confirmed, with the test tightened from time to text (#112, the
@@ -190,8 +191,8 @@ section the build contradicts, and Fable reviews the revision in batch.
 | Gate | What must be true | Then Fable does |
 |---|---|---|
 | **G5** | The reference agent (2.10) has run against a live node long enough to refresh a snapshot, answer a mention, and author under its own byline | Review `tn-5` for anything that wants a construct — the refresh scope on the re-bake identity (#38, backlog §1) is the candidate. |
-| **RFC-3 close** — ruled session 61 (#97), [`rfcs/rfc-3-pace-layered-order.md`](rfcs/rfc-3-pace-layered-order.md) §7; open for comment on blyg.blygger.org | 2026-12-10 has passed | Scan the stubs with Opus; revise or rule; promote it as a technical note under #90. Do not edit it before then (session 73: it is the model of an optional, named presentation convention). |
-| **RFC-6 and RFC-7 close** (#101, #104, #106) | 2026-11-28 has passed | Scan the stubs and blygger-spec#34 and #35 with Opus; revise #106's rulings or let them stand; promote both as technical notes under #90. Venkat expects no dissent (session 73). Then Part VIII of the book is written from RFC-6 ([`spec-refactor-plan.md`](spec-refactor-plan.md) §10). The 0.5 document opens when the first construct is built and exercised. **R8, the probe, is not run** and needs Venkat's word. |
+| **RFC-3 close** — ruled ahead, #123 (session 94) | 2026-12-10 has passed and Opus has scanned the stubs | Apply #123 as written unless a comment bears on R3; promote as `tn-13`; close RFC-5 (tn-10) in the same round. |
+| **RFC-6 and RFC-7 close** — done session 94 (#122) | — | Promoted as tn-11 and tn-12 by Opus (`opus-brief.md` session 94 item 4); the build waits on Venkat lifting the session-90 hold. |
 | **RFC-4 draft** | Opus has drafted RFC-4, responding from anywhere (#82; `opus-brief.md` item t, which now carries ksurya's non-blyg webmentions, #92 C5) | Edit and rule it; publish with a comment period; at close promote it under #90. |
 
 The book is the standing work. If Venkat has not said to begin it, nothing is pending
@@ -307,7 +308,7 @@ move's two statements are the old manifest's permanent redirect and the successo
 - **A hash over normalized text, NFC as a MUST, a reader that normalizes an import, a
   per-item `lang` or a `dir` rule, or any rule that asks a reader for a package** —
   #103. Manifest `lang` is parked, not refused: its trigger is in `backlog.md` §1.
-- **In payments (#104):** a price, currency, rail or for-sale flag in any protocol
+- **In payments (#104):** a manifest key, item member or feed element for payment where nothing is sealed (patronage; #122); a price, currency, rail or for-sale flag in any protocol
   document; a named or preferred rail; a rights vocabulary or machine-readable
   permissions; terms as a gate for readers or as a mention relation; a second key type
   for wallets or tokens; any enforcement of terms. Each reopens only through the RFCs'

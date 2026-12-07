@@ -913,7 +913,12 @@ human-readable permalink**, origin-relative and resolved against the origin
 - A permalink page SHOULD carry
   `<link rel="alternate" type="application/json" href="{origin}items/{id}.json">`.
   This is the way back: from a page, which is what a Webmention names, to the
-  document, which is what a receiver verifies (§15.4).
+  document, which is what a receiver verifies (§15.4). A publisher SHOULD
+  write this element so that §15.4 step 1's rules find it: no `>` inside any
+  attribute value of the tag, no character reference in `href` other than
+  `&amp;` or a numeric one, and, where a page carries more than one
+  `rel="alternate"` link typed `application/json` (WordPress adds its own),
+  the item document's first.
 - **`page` SHOULD be stable for the life of the item** (revision of
   2026-10-03, decision #56). A slug is a promise the moment anyone links to
   it: a reader holds the `page` it imported, `cited.url` (§5.9) is frozen at
@@ -2031,7 +2036,8 @@ subscription `{ feed_url }` (L0), or failure with the list of URLs tried.
    manifest → **resolved as a blyg**. Otherwise hold the feed as the **L0
    candidate** and continue — a later step may still find a manifest.
 4. **rel probe.** If the input returned HTML, look for
-   `<link rel="blyg" href="…">`. Resolve the `href` against the document URL
+   `<link rel="blyg" href="…">`, located as §15.4 step 1 locates the
+   alternate link. Resolve the `href` against the document URL
    and fetch it. **If the body parses as a manifest, that *is* the manifest**
    (new in 0.4; promoted from the 0.3 text's §16.6e): a publisher whose
    manifest cannot live at `blyg.json` under its origin names it here
@@ -2664,12 +2670,19 @@ protection, not a nicety (§14).
 1. `GET source`. If the response is JSON with a `blyg` key, it is the item
    document. If it is HTML, find `<link rel="alternate"
    type="application/json">` (§5.8) and fetch that; it MUST be a blyg item
-   document. Anything else → **failed**. The element is located by HTML's
-   own attribute rules: a value may be double-quoted, single-quoted or
-   unquoted, attribute names match case-insensitively, `rel` is a
-   space-separated token list, and `type` is compared as a media type with
-   its parameters aside. A pattern that requires quotes refuses valid pages:
-   static-site minifiers write `href=https://…` by default.
+   document. Anything else → **failed**. The element is located by reading
+   the page as text; no HTML parser is required (§3). A `<link` start tag
+   runs to the next `>`. Its attributes are read in order, each a name and,
+   optionally, `=` and a value that is double-quoted, single-quoted or
+   unquoted, an unquoted value ending at whitespace or `>`; text inside a
+   quoted value is not an attribute. Names match case-insensitively; `rel`
+   is a space-separated token list and `type` a media type, both compared
+   case-insensitively, `type` with its parameters aside. In `href`, `&amp;`
+   and numeric character references are decoded. A receiver MUST locate a
+   link written within these rules, and takes the first such element in
+   document order. It MAY read more of HTML than this. A pattern that
+   requires quotes refuses valid pages: static-site minifiers write
+   `href=https://…` by default.
 2. **The item document's final URL MUST be exactly `{origin}items/{id}.json`
    for the document's own `origin` and `id`** (revision of 2026-10-06,
    decision #61; scheme and host compared case-insensitively, default port
@@ -3278,8 +3291,18 @@ cut at `blygger.org/spec/0.4/{date}/` and each carries a diff link to the one
 before it. Version 0.3's own history is in its document, frozen at its
 eleventh revision.
 
+- **2026-12-06, twenty-sixth revision** (Fable 5.2 by sub-agent, session 94,
+  recorded by Opus 5.5; decision #124; #120 confirmed) — **§15.4 step 1's
+  locating rules are a stated floor**, on Aneesh Sathe's blygger-spec#48:
+  three receivers read "HTML's own attribute rules" three ways. A receiver
+  MUST find a link written within the listed rules, which now include
+  attribute order, numeric character references in `href` and
+  first-in-document-order, and need no HTML parser (§3). §5.8 asks
+  publishers to write the link within them; §12.1 step 4 uses the same
+  rules. A WordPress blyg page was observed carrying two `application/json`
+  alternates and `&#038;` in a link. Not snapshotted.
 - **2026-11-25, twenty-fifth revision** (Opus 5.5, session 87; decision
-  #120, Fable review pending) — **§15.4 step 1 says how the alternate link
+  #120, confirmed by Fable 5.2 in session 94) — **§15.4 step 1 says how the alternate link
   is found**: by HTML's attribute rules, so quoted, single-quoted and
   unquoted values all count. Two receivers had matched quoted values only
   and failed every mention from a Hugo-minified blyg (Dylan Fitzgerald,

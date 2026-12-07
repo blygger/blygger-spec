@@ -337,8 +337,9 @@ other blyg's run. It never reaches into feed sorting.
   one authoring act, recognized structurally and by being published together; the
   closeness is the client's, set by measurement) and drop the 15-minute reference value
   and the timing half of fixture `09-burst-window`. No publisher SHOULD with a number;
-  at most "a client SHOULD publish one authoring act as one tight train". Fable reviews the
-  wording at the close.
+  at most "a client SHOULD publish one authoring act as one tight train". Worded by Fable,
+  session 94 (#123): fixtures declare a burst as an input (`burst`, beside `maintenance`);
+  text in `v0.4-plan.md` §33.2, applied at the close.
 - §6 step 1 becomes the millisecond measurement from D1 (§8.2). A new step before the
   oracle: extract the grouping stage from `burst.ts`, with the order and Background as its
   two consumers.

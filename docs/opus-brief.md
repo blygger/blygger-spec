@@ -5,7 +5,7 @@ Kyle Mathews' phase 3 was ruled (#52) and two queue items shipped. **Session 33*
 day, Fable) inserted item 5, fork flattening (#57); items 1–4 shipped in session 32.
 **Session 40** (2026-10-07, Fable) added the official-blyg section below (#66–#68).
 **Session 58** (2026-11-03, Fable) added the mods-mechanism section (#89). **Session 60**
-(2026-11-05, Fable) added the RFC-close section (#90–#94) and unblocked session 40's item e. **Session 61** (2026-11-07, Fable) added the Shelf section (studio#137). **Session 74** (2026-11-18, Fable 5.2) added the `/changes` and fold-by-link section (#111, #112). **Session 78** (2026-11-21, Fable 5.2) added #114–#116, which is first. **Session 64** (2026-11-09, Fable 5.2) added the tn-4 and `syndication` section (#98) and the pointer to the Level 3 research brief (#99). **Rewrite this file when the queue changes materially.** It is where an Opus or Sonnet
+(2026-11-05, Fable) added the RFC-close section (#90–#94) and unblocked session 40's item e. **Session 61** (2026-11-07, Fable) added the Shelf section (studio#137). **Session 94** (2026-12-06, Fable by sub-agent, recorded by Opus) added the section on #121–#125. **Session 74** (2026-11-18, Fable 5.2) added the `/changes` and fold-by-link section (#111, #112). **Session 78** (2026-11-21, Fable 5.2) added #114–#116, which is first. **Session 64** (2026-11-09, Fable 5.2) added the tn-4 and `syndication` section (#98) and the pointer to the Level 3 research brief (#99). **Rewrite this file when the queue changes materially.** It is where an Opus or Sonnet
 session starts (`CLAUDE.md` → At Session Start, step 4).
 
 > **Read first:** this brief → `CLAUDE.md` locked decisions **#52–#57** (sessions 31, 33) and
@@ -50,6 +50,146 @@ mint-and-paste path; no `.well-known`, no manifest key; a read scope and a disti
 verb, no refresh-only scope; MCP = same operations and scopes, provenance recorded). Merge
 when it passes; flag to Venkat if it wants something outside them. `tn-4` is yours to
 draft from his build once gate G3 opens.
+
+## New from session 94 (Fable round) — #121 and #120 confirmed; #122–#125
+
+Fable ruled by sub-agent on 2026-12-06; recorded the same evening on Venkat's "go with all recos". The full round is in `v0.4-plan.md` §33 and
+`v0.5-plan.md` §14. **Nothing here builds a Level 3 construct.** Venkat's
+session-90 hold stands: sealed content waits for robust private items and better CI for
+complex features. In the studio, the oracle comes before the code it owns (`AGENTS.md`).
+Do these in order; items 1 and 2 are independent and may run in parallel sessions.
+
+**1. The quote-refresh daemon (plan step 3) — unblocked by #121's confirmation.**
+- *What:* `quote-refresh-plan.md` §6 step 3 as written, with three changes from the
+  review. (a) The generated changelog note says what happened on the wire and nothing
+  else: "Quotes refreshed: 3". No flag count, label or judgement appears in any note,
+  feed entry or public page. (b) A new install's setup flow names quote refresh among
+  the defaults it turned on. (c) Record in the plan that an agent's rewrite in answer to
+  a flag is disclosed as a generated span.
+- *Where:* `blygger-studio` (the cron step, `refreshItemOperation`'s caller, the
+  Housekeeping card, the init/first-run copy); `docs/quote-refresh-plan.md` §3.2 and §8.
+- *Oracle first:* for any run, every note the run publishes matches the wire-facts form
+  and contains no flag state; consecutive publishes of one run are at most 2 s apart; a
+  thread with unpublished edits or a blocked quote is skipped and counted; mentions per
+  origin per run stay under the cap.
+- *Acceptance:* the oracle is red before the daemon exists and green after; an e2e run
+  re-bakes, the feed shows one train, a subscriber node groups it; venkateshrao runs in
+  `manual` with Run now pressed once before `auto`.
+- *Unblocks:* plan step 4 (the judgement) and ROADMAP row 170.
+
+**2. #124 — the alternate link's floor (spec twenty-sixth revision).**
+- *What, spec:* done in the recording change (twenty-sixth revision). Not snapshotted.
+- *What, conformance:* a new `conformance/links/` directory with a README in the shape
+  of `conformance/feeds/README.md`: small HTML pages, each with the `href` a receiver
+  must find, or marked "outside the floor". Cases are listed in `v0.4-plan.md` §33.3.
+  Add the §5.8 SHOULD to the clause register as a warning.
+- *What, studio:* `src/html-attr.ts` reads a start tag's attributes in order (a value
+  inside another attribute's quotes is never an attribute) and decodes numeric character
+  references in the value it returns; `alternateJsonHref` in `src/mentions/receive.ts`
+  and `src/peek.ts` keeps first-in-document-order. Oracle first: the studio's copy of
+  the `conformance/links/` fixtures, with a CI check that the two copies are identical,
+  as the feed fixtures have.
+- *Acceptance:* every in-floor fixture returns its `href`; the planted-`href` case
+  returns the real one; `&#038;` and `&#x26;` decode; the existing oEmbed-first test
+  still passes; a live check that venkateshrao verifies a mention whose source page is
+  the Soapbox page shape (two `application/json` alternates).
+- *Then:* tell Burrow's maintainer on blygger-spec#48 which two cases its reader still
+  differs on (numeric references, the planted value). Replies for #48 and #40 were drafted in session 94 for Venkat to read; close #40 after posting.
+- *Unblocks:* nothing else; it closes two public issues.
+
+**3. studio#211 — the floor now, the build after the access layer lands (#125; Venkat, session 94).**
+- *Now:* one paragraph in `blygger-studio/docs/client-access.md` under "Generation
+  provenance is the server's": a client that generates text itself marks it `impyrt`;
+  today it cannot name what the text drew on, so no `source` mention is sent for it;
+  #125 rules the fix. Draft the reply on studio#211 for Venkat.
+- *The build, after PR (access layer) merges, oracle first:* `impyrt` accepts source
+  references in its instruction slot (`[TK]impyrt model ![[id]]=text[/TK]`; a markdown
+  link is a `{url}` source under #117). The server resolves each by §10.2's order when
+  the scope first arrives and writes `{id, version, origin?}`; no request body carries
+  provenance. Laws to state before the code, in `sealed-content-build-plan.md`'s law
+  format: for every caller and every `impyrt` scope naming a private snapshot, the
+  working copy is tainted if the caller sees private, and the answer equals an unknown
+  id if it does not; no client body clears the mark; an unresolvable source is a warning
+  and the scope keeps the sources that resolved; a remote source enqueues a `source`
+  mention at publish.
+- *Acceptance:* the taint oracle and its mutants pass under independent review (session
+  84's rule: author mutants are not evidence); a scope naming a remote item publishes a
+  `generated[]` entry with that source, and the mention verifies on a second node.
+- *Unblocks:* closing studio#211; `tn-4`'s next revision gains a paragraph.
+
+**4. Promote RFC-6 and RFC-7 as tn-11 and tn-12, unbuilt (#122). Text only.**
+- *What:* move the files to `docs/notes/tn-11-sealed-content.md` and
+  `docs/notes/tn-12-payments.md`; apply #122's proposed text (RFC-6 §3.7 row, §5 lapse
+  paragraph, §8 hopper row, §9 status table retitled "at the close" with items 2, 3, 4,
+  6, 11, 14, 15, 18, 20, 22, 28 updated, §12 "tn-8" corrected to "tn-10", §14 rewritten
+  with no date; RFC-7 §10 paragraph); the status line; a "Comments received" section in
+  each. Update `docs/blyg-published.json`'s `file` paths, keeping the item ids. Update
+  the document map in `CLAUDE.md`, `sealed-content-build-plan.md` (a line under §5 item
+  3 with #122(a)'s answer; a Phase 3 constraint from #122(e)), `backlog.md` §1 (the
+  terms trigger).
+- *Publishing:* `publish_blyg.py` with `--dry-run` first and every line read; the notes
+  publish as the next version of items `194zwhh5036j2fxxk5b2hw3m81` and
+  `2wcgk0vrwm3wknmdnxtrdh2ecd`, pinned. Then `sync_spec.py` for `/notes/tn-11/` and
+  `/notes/tn-12/`, and build and inspect the pages before deploying (nested lists).
+  Draft the reply to Allethrin on blygger-spec#34; close #34 and #35 with pointers after
+  Venkat has read it.
+- *Acceptance:* both note pages render; each blyg item shows the new pinned version with
+  its responses still attached; the RFC index no longer lists either as open.
+- *Unblocks:* Part VIII of the book is written from tn-11 when Venkat starts it.
+- **Not part of this item:** any code in `blygger-studio` for seals, locks, grants, the
+  request ladder or the pass.
+
+**5. RFC-3's close on 2026-12-10 (#123). Do not edit RFC-3 before that date.**
+- *On the day:* scan the stubs under item `28cm3qgpz1fa146yjvac97ba7c` and
+  blygger-spec#29 (no comments as of 2026-12-06). If a comment bears on R3, stop and
+  hand it to Fable. Otherwise apply #123's proposed text to RFC-3 and promote it as
+  `docs/notes/tn-13-pace-layered-order.md`, status "built: Blygger Studio 0.42.0 and
+  later".
+- *Fixtures, canonical copy first:* `conformance/feeds/README.md` gains the `burst`
+  input; `08-burst-one-tick.json` declares `"burst": ["p1","p2","p3"]` on T's version;
+  `09-burst-window.json` becomes `09-named-not-together.json` with no `burst`. Expected
+  orders do not change. Then the studio's copy, and `test/feeds.test.ts` reads `burst`
+  from the fixture and no longer derives it from `BURST_WINDOW_MS`.
+- *Studio:* this is `first-refusal-plan.md` §6's new step, the grouping stage extracted
+  from `src/burst.ts`; the pace-layered order takes its bursts from that stage, which
+  reads the `machine_burst_gap_s` setting. `BURST_WINDOW_MS` and its re-export from
+  `src/feeds/pace-layered.ts` go.
+- *Acceptance:* all nine fixtures pass in both copies with `check:fixtures` green; no
+  number of seconds or minutes remains in tn-13 or in `conformance/feeds/`.
+- *Unblocks:* ROADMAP rows 62 and 163.
+
+**6. RFC-5's close scan (overdue since 2026-12-03) — now (Venkat, session 94).**
+- *What:* scan the stubs under RFC-5's blyg item and its anchor issue, as session 60 did
+  for RFC-1 and RFC-2; write the inventory in the shape of
+  `plans/l3/rfc-6-7-close-brief.md` §1–§3. Rule nothing.
+- *Acceptance:* a brief Fable can close from in one sitting; tn-10 is the reserved
+  number.
+- *Unblocks:* the next Fable round closes RFC-5 with RFC-3.
+
+**7. A survey for round-queue item 35: what do readers keep after withdrawal?**
+- *What:* list every store the studio derives from imported or own item text (the FTS
+  search index, Agentic digest and catch-up summaries, decision-model state for
+  Background 4b, the quote-refresh run record's old and new quote text, any embedding),
+  and for each say what happens when the source item is withdrawn and unpinned. Ask
+  Burrow's and blyg-atlas's maintainers the same question in one issue comment each;
+  Allethrin's reader already keys embeddings and clusters to origin, id and version.
+- *Where:* a section appended to `docs/fable-round-queue.md` item 35, or a short file in
+  `plans/`.
+- *Acceptance:* a table of store, derived-from, behaviour at withdrawal today, and the
+  cost of dropping or rebuilding.
+- *Unblocks:* the §13.4 ruling. The quote-refresh run record is the one to look at
+  first: it keeps another origin's old quote text for the flag list.
+
+**Held with the Level 3 build. Do not start without Venkat lifting the session-90 hold:**
+- RFC-6's encodings section and test vectors from `plans/l3/r8-probe/seal.mjs` (#122(h));
+  Venkat, session 94: held with the build; tn-11 states the requirement and lists the bytes in one paragraph.
+- Phases 1–4 of `sealed-content-build-plan.md`; the padding table as fixtures; the Go
+  and Firefox runs of the suite; the request proof's five-minute window.
+- The pass, and any Level 2 `terms` member (parked; trigger in `backlog.md` §1).
+
+**Housekeeping for the recording session:** the fable-brief's "R8, the probe, is not run
+and needs Venkat's word" is stale in three places (the gate table, "Also standing",
+round-queue item 28); R8 ran, and its findings are ruled in #122.
 
 ## New from session 80 (2026-11-22, Fable 5.1) — text content defined (#118, twenty-third revision)
 

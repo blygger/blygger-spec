@@ -121,7 +121,7 @@ and publish still cannot disagree. The index only finds candidates.
      (`first-refusal-plan.md` §8.2). Each publish is `refreshItemOperation`'s path,
      unchanged:
      - it refuses a thread with unpublished edits, which is skipped and counted;
-     - its note is generated, e.g. "Quotes refreshed: 3 (1 flagged)", carrying
+     - its note is generated, e.g. "Quotes refreshed: 3" (no flag state in any public note: #121 as confirmed, session 94), carrying
        `"generated": true`.
   5. **Record** the run: counts, model calls, flags, skips and errors (`quote_refresh_runs`).
 - **Eager means:** every refreshable quote is re-baked, flagged or not (§4.2 asks whether a
@@ -344,6 +344,16 @@ order an owner would predict).
   Recorded as **#121** (Fable review pending).
 - **Q3:** `auto` for new installs; on upgrade, the what's-new step shows the node's backlog
   and asks once.
+
+### 8.6a Fable's review of #121 (session 94, 2026-12-06)
+
+Confirmed (reasoning `v0.4-plan.md` §33.1), with one amendment and two conditions:
+
+- **The public note carries no flag state.** A refresh's changelog note says what happened on the wire ("Quotes refreshed: 3"); flag counts, labels and judgements stay in the studio.
+- **A new install names the default at setup:** the setup flow lists quote refresh among the defaults it turned on.
+- **An agent's rewrite in answer to a flag is generation,** disclosed as a generated span (§5.7, #67's token rule).
+
+On a multi-author origin the standing decision is the origin owner's (#36); flags go to the item's author once there is a roster (`multi-author-plan.md`). Step 3, the daemon, is unblocked.
 
 ### 8.7 When the source is unavailable (Venkat, session 93)
 
