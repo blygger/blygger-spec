@@ -7,6 +7,27 @@ Per-session development log. Non-skippable: every coding session appends an entr
 > historical and are **not** retroactively edited: sessions before 6 correctly say
 > `ygg` because that was the name at the time.
 
+## Session 95 — 2026-12-07 — Holds extended; the quote-refresh daemon and editorial queue built (unpushed); Kyle's PR 223 reviewed
+
+**Model:** Opus 5.5 · **Time:** 07:07–09:40 PT · **Committed:** yes (spec: plan §9 `3e8e512`, §9.7 `b214660`; studio: `feat/refresh-daemon` local, not pushed) · **Deployed:** no
+
+**What & why:**
+
+1. **Holds (Venkat):** sealed content and permissions (RFC-6/7, tn-11/12) stay held, and **private-posts work is deferred too**, until CI improves. studio#221 (CI time) had no reply at session start; Kyle's PR 223 (below) is the answer.
+2. **Patrick's spare-token proposal (spec#51)** was already answered from Venkat's account during session 94 (not in that devlog): yes to a small spec-side pilot, draft PRs only, no studio work until Check is fast. Nothing new to send.
+3. **The quote-refresh daemon (plan steps 3; ROADMAP row 170)** on studio branch `feat/refresh-daemon` (scratchpad worktree `wt-rd`), with **M1 stored bylines** cherry-picked in (migration renumbered 0062→0069). Venkat's direction, recorded as plan §9 and §9.7:
+   - order: oldest live version first (not oldest-stale: imports keep no history); steps 3+4 as one 0.78.0, Update all later;
+   - blockers are **editorial, not errors**: four classes (source withdrawn, source gone, quoted passage removed, ambiguous source), warn colour, chips on the Updates list; standard actions **notice** (bulk; drops the quoted words, one `[TK]impyrt=…[/TK]` sentence per class), **mark for editing** (bulk; the daemon's default), **withdraw** (one at a time);
+   - **one editorial queue** (flags + blocked entries), new scope **`owner:editorial`** for an agent delegate (Kyle reviews: auth model); an agent's own byline is M5;
+   - **retained pins are re-baked**, counted against the mention cap, and flagged, by the run and by manual Refresh (found by the gap check; Venkat agreed).
+   Built: `src/quote-refresh.ts` (run, records), `src/refresh-schedule.ts`, `src/blockers.ts`, `src/blocker-notice.ts`, `src/editorial-queue.ts`, five routes (contract 7.5.0), the cron hook, settings `quoteRefresh`/`quoteRefreshLimit` (new installs daily via setup, upgrades manual), a Housekeeping settings card, the Updates page (refresh panel, runs, flags with word diffs, needs-you with bulk actions), the editor's quoted-snapshots card in warn colour, migration **0070** (`quote_refresh_runs`, `editorial_queue`), blocked entries closed inside the publish/withdraw batches, docs (`api.md`, `client-access.md` incl. studio#211's #125 paragraph), CHANGELOG 0.78.0 draft, what's-new lines.
+   **Oracles** (design-grammar split, Venkat-approved laws 1–11): `refresh-run` (RED on the stub, then GREEN; RED again on retained pins), `refresh-schedule`, `blocker-notice`, `editorial-queue`. Last full gap run: 306 mutants, 3 gaps, all then closed or in the final queue run (see State after). Two of my own driver bugs were found by RED runs, not production bugs: mention rows are restamped on every republish (count re-sends by target version), and stored-vs-returned compared JSON key order.
+4. **Kyle's PR 223** (oracles 0.0.1, shelf binding fix, migration `0069_reader_publication_fence`): removes `reader-oracles` and the shelf mutation campaign from required Check (local, on demand). That is studio#221's fix in substance. Its 0069 collides with stored bylines.
+
+**State after:** `feat/refresh-daemon` holds the whole build, committed locally. Not done: version bump to 0.78.0, the full Worker/UI/e2e suites, rebase onto main after PR 223 (renumber to 0070/0071, re-run the four oracles on the published runner and its lint plugin), step 4 (the decision-model judgement), PR. PR 222 (stable e2e ids) failed `worker-oracles` on one sampled authored-mutant timeout, unrelated to its change.
+
+**Open threads:** merge PR 223 when its CI is green (Venkat: next session), ask Kyle who runs the local Reading/shelf campaigns; rerun PR 222's Check and merge; rebase and finish 0.78.0; then measure Check time and revisit the private-posts/permissions hold.
+
 ## Session 94 — 2026-12-06 — 0.76.0 and 0.77.0 released: the quote index and the Updates page; Fable round #122–#125
 **Model:** Opus 5.5 (Fable 5.2 as a subagent for the ruling round) · **Time:** ~16:00 PT 2026-12-06 to ~07:00 PT 2026-12-07, mostly unattended CI waits · **Committed:** yes (studio: the 0.76.0 Migrations line `73a9f36`, PR 219 and PR 220 merged as `3117b0b`, PR 222 open; spec: the Fable round `97f08d6`, `ab25ef5` pushed; release record and this wrap-up local) · **Deployed:** studio 0.76.0 and 0.77.0 to venkateshrao, PI and blyg.blygger.org (no migrations); both announced on blyg.blygger.org
 
