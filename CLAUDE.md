@@ -249,7 +249,7 @@ Venkat, session 88: every issue, PR, branch and worktree in flight gets a short 
 | **CI time** | studio#221 | — | — | filed session 94 for Kyle: `reader-oracles` (~1 h 50 m) in required Check makes every PR and release wait ~2 h; ROADMAP row 177 |
 | **stable e2e ids** | PR 222 | `test/stable-extension-entries` | — | test-only: the extensions e2e off-again check blanks React `useId` ids before comparing (failed PR 220 twice on `_r_q_` vs `_r_s_`); merge once CI is green, no release |
 | **gap job** (PR) | studio#216 | Kyle's | — | held (session 93) until Kyle answers about moving `reader-oracles` (~2 h) out of required Check |
-| **refresh daemon** | — (no PR yet) | `feat/refresh-daemon` (local, `1686c0d`; carries **stored bylines** M1 cherry-picked) | `wt-rd` (session-95 scratchpad) | built and oracle-gated (refresh-run, refresh-schedule, blocker-notice, editorial-queue); next: rebase onto PR 223, renumber migrations, bump 0.78.0, full suites, step 4 (decision model), PR |
+| **refresh daemon** | — (no PR yet) | folded into `feat/reply-context` (session 96; `feat/refresh-daemon` `1686c0d` kept as the original) | `wt-reply` (session-96 scratchpad) | ported onto 0.79.0 with Stale Refs (row 184) and replies (row 183); migrations renumbered 0071 (stored bylines, now also rebuilding the items/versions change triggers) and 0072 (quote refresh); step 4 (decision model) still to build |
 | **CI fix** | PR 223 (Kyle) | `KyleAMathews` branch | — | oracles 0.0.1; `reader-oracles` and the shelf mutation campaign out of required Check (studio#221 in substance); its migration `0069_reader_publication_fence`; merge when green (Venkat, session 95). Session 96: `worker-oracle-baseline` failed on item-lifecycle exhausting the AI test budget; one-line fix (`AI_DAILY_CALL_LIMIT` for the generation step) commented for Kyle, since a push to his fork was refused |
 | **spot batch** | PR 224 | `feat/spot-batch` | `wt-spot` (session-96 scratchpad) | ROADMAP rows 39, 51, 68, 85, 179, 180: sup/sub/highlight and task lists, the Aa toolbar (table, image size), visible discard, blogroll links, link previews; no migration; provisional 0.78.0 (shared claim with *refresh daemon*: whichever ships first) |
 
@@ -264,8 +264,8 @@ Venkat, session 88: every issue, PR, branch and worktree in flight gets a short 
 | `0066_met_origins` (shipped 0.75.0) | **met origins** | *outside digest* | the last discovery's met blygs; derived, not in backups |
 | `0067_reader_held_inputs`, `0068_collection_revisions` (shipped 0.75.1) | **order rewrites** | Kyle, studio#215 | held imports as Reading inputs; five collection revisions |
 | `0069_reader_publication_fence` | **CI fix** | Kyle, PR 223 | ranking fence; merges first |
-| `0069_stored_bylines` → `0070` | **stored bylines** | *refresh daemon* | on `feat/refresh-daemon`; renumber after PR 223 merges |
-| `0070_quote_refresh` → `0071` | **refresh daemon** | *refresh daemon* | `quote_refresh_runs`, `editorial_queue`; renumber after PR 223 |
+| `0071_stored_bylines` | **stored bylines** | *refresh daemon* | on `feat/reply-context` (0.79.0) |
+| `0072_quote_refresh` | **refresh daemon** | *refresh daemon* | `quote_refresh_runs`, `editorial_queue`; on `feat/reply-context` (0.79.0) |
 
 ### Carry-overs to raise at session start
 
