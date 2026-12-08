@@ -7,6 +7,21 @@ Per-session development log. Non-skippable: every coding session appends an entr
 > historical and are **not** retroactively edited: sessions before 6 correctly say
 > `ygg` because that was the name at the time.
 
+## Session 96 — 2026-12-07/08 — 0.78.0 released; 0.79.0 staged: replies say what they answer, the refresh daemon, Stale Refs
+
+**Model:** Opus 5.5 · **Time:** ~10:00 PT 12-07 – 14:15 PT 12-08 · **Committed:** yes (spec, unpushed; studio `feat/reply-context` local) · **Deployed:** 0.78.0 to venkateshrao, PI, blyg.blygger.org (migration 0070)
+
+**What & why:**
+
+1. **Merges and 0.78.0.** PR 222 (stable e2e ids) and PR 224 merged; 0.78.0 tagged, released, announced and deployed to the three nodes. `wrangler d1 export` refuses blyg databases (FTS5 virtual table), so the backup was D1 Time Travel bookmarks plus `--table` exports, outside Dropbox. **PR 223 (Kyle) is held**: Venkat, "don't merge until he submits".
+2. **Stub diagnosis (Mike Casey, jdbb).** Nothing is stripped: some clients write stubs that quote nothing, and `stub_of` was imported but never reached Reading, so a reply read as a bare line. jdbb's feed is well-formed. **Built (ROADMAP 183):** Reading entries carry `inResponseTo`, labelled from the node's own copy (a blyg's own row wins over a hopper's; the owner's items as `~own`); a reply that quotes nothing (no transclusion of the target, no blockquote) also shows the target's opening ~200 characters, from the held copy or read from its origin via peekItem; one that quotes keeps just the link (Venkat). Every card has ⋯ → open (the full view), worded to pass decision #50.
+3. **Stale Refs (ROADMAP 184).** "Updates" renamed for what it lists (path stays `/updates`). Refresh All states threads ready, quotes to re-bake, needs-judgment and edited counts, warns it can take a while, and asks; it runs the daemon with no per-run limit. Each row's refresh runs the daemon for that one thread (`threads: [id]`, max 50) and reports the outcome, or "Needs your judgment … Moved to your queue". A thread with unpublished edits is reported but not queued (the queue holds blocked threads and flags only).
+4. **The daemon was built but unmerged**, so it went in first (Venkat: "build that first if unblocked"): cherry-picked from `feat/refresh-daemon` with M1 stored bylines; migrations renumbered 0071/0072 behind main's 0070 and 223's 0069. Two defects found in the old branch: the stored-byline columns were not guarded in the change-state triggers (polling-cache oracle; 0071 rebuilds them), and the five daemon routes were missing from the SDK/permission/MCP test tables (added, scope `owner:editorial`).
+
+**State after:** `feat/reply-context` (`4543b80`, local) is 0.79.0: contract 7.6.0, SDK 0.32.0. Worker 2,097, oracles 1,730 across 15 files (0 gaps over the run code), UI 415, lint, typecheck, template and migration checks, and the affected e2e specs all pass. Venkat: stage it; no PR until Kyle's work lands.
+
+**Open threads:** PR 223 when Kyle submits, then rebase and open the 0.79.0 PR (Kyle reviews `owner:editorial`); step 4 (decision-model judgement) unbuilt; drop the 0.78.0 carry-over after clean daily sweeps and trash purges; spec commits unpushed.
+
 ## Session 95 — 2026-12-07 — Holds extended; the quote-refresh daemon and editorial queue built (unpushed); Kyle's PR 223 reviewed
 
 **Model:** Opus 5.5 · **Time:** 07:07–09:40 PT · **Committed:** yes (spec: plan §9 `3e8e512`, §9.7 `b214660`; studio: `feat/refresh-daemon` local, not pushed) · **Deployed:** no
