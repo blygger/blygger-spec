@@ -301,7 +301,10 @@
         "first": "TN-9: experimenting with Blygger and Common Fabric.",
         "revision": "TN-9 revised; see the source history."
       },
-      "canonical": "https://blygger.org/notes/tn-9/"
+      "canonical": "https://blygger.org/notes/tn-9/",
+      "id": "3mq6w6fs5mrsmhc8petmyxys9m",
+      "version": 1,
+      "source_sha256": "f2d3b3f5d990b4f2ab7683ec3488d27dbefaf02b56f6174521ffd3330358200e"
     }
   ]
 }
