@@ -1,16 +1,20 @@
 # TN-9 — Experimenting with Blygger and Common Fabric
 
-**Technical note · non-normative · DRAFT, not published.** Drafted by Opus 5.5 in session
-68 (2026-11-12) at Venkat Rao's request (ROADMAP row 120), and **reviewed and edited by
-Fable 5.2 in session 97 (2026-12-08)**. On Venkat's word it moves to
-`docs/notes/tn-9-common-fabric.md` and publishes. Like every technical note, it constrains
+**Technical note · non-normative · 2026-12-08 (session 98).** Drafted by Opus 5.5 in
+session 68 (2026-11-12) at Venkat Rao's request (ROADMAP row 120), reviewed and edited by
+Fable 5.2 in session 97 (2026-12-08), and checked again against Common Fabric's repository
+by Opus 5.5 in session 98 before publication. Like every technical note, it constrains
 nothing.
 
-**What the review checked.** It brought the Level 3 references up to date (RFC-6 and RFC-7
-closed on 2026-12-06 and are tn-11 and tn-12, unbuilt) and read the statements about
-Blygger for agreement with the decisions they cite. It did not re-read the 0.4 sections
-line by line, and **nothing about Common Fabric was re-read**: sections 1, 3 and 4 describe
-its repository as it was on 2026-11-12, and it says of itself that it changes fast.
+**What the review checked.** Fable brought the Level 3 references up to date (RFC-6 and
+RFC-7 closed on 2026-12-06 and are tn-11 and tn-12, unbuilt) and read the statements about
+Blygger for agreement with the decisions they cite; the 0.4 sections were not re-read line
+by line. Then every quoted sentence and every path about Common Fabric in sections 1, 3
+and 4 was checked against its repository at commit `6ace734c` (2026-12-08), 613 commits
+after the first reading. One example had moved (the fetch example is now `main.tsx`), one
+sentence is now worded differently, and two quotations had been attributed to the wrong
+file; all are corrected. None of the findings in section 3 changed: the label on a fetched
+document (3(a)) and the destination-bound token (3(c)) are still not found in the code.
 
 **Not an endorsement.** Common Fabric is one company's work, with one implementation, and
 it calls itself early: "This is early, fast-moving work: interfaces change often, and
@@ -18,8 +22,9 @@ there is no API stability yet" (its README). This note describes experiments a r
 either project could try. It recommends no vendor, and nothing in the Blygger protocol
 depends on Common Fabric.
 
-**What was read.** The `commonfabric/labs` repository at commit `210f787c` (2026-11-12
-17:02 PST), cloned shallow into a throwaway directory: `README.md`, `docs/why.md`,
+**What was read.** The `commonfabric/labs` repository, first at commit `210f787c`
+(2026-11-12 17:02 PST) and again at `6ace734c` (2026-12-08 19:03 PST), each time cloned
+into a throwaway directory: `README.md`, `docs/why.md`,
 `docs/how.md` (in full), `docs/inverting-the-physics-of-trust.md` (in part), the
 tutorial's chapter 10 (identity, authorization and isolation),
 `docs/specs/verifiable-execution/` (the README, foundations and receipts in full, the
@@ -46,8 +51,8 @@ still serves a pinned version (§13.4), never re-emit an imported item on your o
 (§13.5), never auto-publish a verified mention (§15.5). Blygger is at protocol 0.4,
 pre-1.0, with no promises (#21).
 
-**Common Fabric** is a runtime "in which software is untrusted and safety attaches to the
-data" (`docs/why.md`). Programs, called *patterns*, are TypeScript compiled to run in
+**Common Fabric** is a runtime built on one rule: "The software is untrusted, and safety
+attaches to the data" (`docs/why.md`). Programs, called *patterns*, are TypeScript compiled to run in
 sandboxed compartments with no ambient network access. Values carry *labels*: integrity
 atoms recording who or what vouches for a value, and confidentiality clauses saying who
 may observe it (tutorial chapter 10). "Labels only tighten. Join two labeled values and
@@ -88,7 +93,7 @@ node-factory builtins: `fetchJson`, `fetchText`, `fetchBinary`, `fetchJsonUnchec
 `fetchProgram`. "A compartment endows no `fetch`", and the builtins are the only route
 (`docs/plans/handler-callable-egress.md`). Each request is recorded as a sink request and
 "measure[d] against the sink's confidentiality ceiling" (same file). The example is one
-line: `fetchJson<T>({ url })` (`patterns/examples/fetch-json/fetch-json.tsx`). **What
+line: `fetchJson<T>({ url })` (`patterns/examples/fetch-json/main.tsx`). **What
 integrity label a fetched public document carries was not found.** The runtime has an
 `ExternalIngest` provenance mark with a `kind: "fetch"` variant that "carries only a
 `pinnedSource` URL and commit SHA: the trusted host attests to the immutable source it
@@ -105,14 +110,14 @@ and no code was run, so these are hypotheses written as the policy each rule wou
 |---|---|---|
 | §13.4: drop withdrawn content unless the origin serves a pinned version | Not a flow rule but a lifecycle rule: a pattern that rolls an import up to null when the fetched document is an endcap. A label could at most stop withdrawn content reaching the render sink, if rendering required an integrity atom ("current at the origin") that only trusted importer code may mint — and "an author-declared one survives only when the writer's identity is a builtin" (`docs/how.md`). So it is code, or a trusted builtin, not a label alone | Probably not as a label |
 | §13.5: never re-emit an imported item on your own feed | A confidentiality clause on imported items that keeps them from the network sink that writes to the reader's own blyg. **But Blygger permits one deliberate re-emission: the quote**, which bakes another origin's words into the quoter's thread (§10.2), at the cost of editorial (#12). That is release as a decision, which is Common Fabric's own model: a rule or a grant at a boundary | Plausibly, with quoting as the named release |
-| §15.5: never publish a verified mention automatically | A write that requires its origin in a reviewed handler on a trusted surface. Common Fabric shows this working: in `patterns/examples/cfc-authorized-save/` a lookalike button wired to the same stream "does not save", and the test clicks both (`patterns/integration/cfc-authorized-save.test.ts`). `docs/how.md` adds that this "attests … surface origin, not human intent" | Yes, by their own demonstration, for the "not automatically" half |
+| §15.5: never publish a verified mention automatically | A write that requires its origin in a reviewed handler on a trusted surface. Common Fabric shows this working: in `patterns/examples/cfc-authorized-save/` a plain button wired to the same stream as the reviewed one "does not save" (`docs/how.md`), and the browser test clicks both (`patterns/integration/cfc-authorized-save.test.ts`). `docs/how.md` adds that this "attests … surface origin, not human intent" | Yes, by their own demonstration, for the "not automatically" half |
 
 **(c) How a secret such as a bearer token is held and bound to one destination.**
-`docs/why.md` and `docs/inverting-the-physics-of-trust.md` describe an OAuth token
+`docs/inverting-the-physics-of-trust.md` describes an OAuth token
 "protected by a four-line policy attached to the token itself": never logged, never
 transmitted outside the attested fabric, "sent only to the origin that minted it", "and
-only in the Authorization header". **This draft did not find the code or test that binds
-a token to one destination**, so it is reported as their description, not as a verified
+only in the Authorization header". **This note did not find the code or test that binds
+a token to one destination**, at either commit, so it is reported as their description, not as a verified
 mechanism. A related built mechanism: webhook secrets "exist only in CFC-labeled cells
 displayed by trusted system components", and "the pattern code never reads the URL or
 secret directly" (`docs/specs/webhook-ingress/README.md`, whose status is "Draft —
@@ -257,8 +262,8 @@ Each line is a locked decision; this note states them and does not argue them.
 
 Both projects are early. Blygger is pre-1.0 and promises nothing (#21); Common Fabric
 says there is "no API stability yet". Everything in sections 3 and 4 was read on
-2026-11-12 at Common Fabric commit `210f787c`; the Level 3 references were brought up to date on
-2026-12-08. Both sides should be re-read before anyone builds on it. Of the three
+2026-11-12 at Common Fabric commit `210f787c` and checked again on 2026-12-08 at
+`6ace734c`; the Level 3 references were brought up to date the same day. Both sides should be re-read before anyone builds on it. Of the three
 experiments, the first can be tried today by anyone with Deno and a live blyg; the second
 needs a Blygger client with a scoped-token write API (the reference client has one); the
 third waits on attestation and on a build of sealed content.

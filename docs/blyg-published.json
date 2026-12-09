@@ -292,6 +292,16 @@
       "id": "2pqx41095v010nckm4r8vwxhjk",
       "version": 1,
       "source_sha256": "741d47f4a8e16fe88d757c9d5cf044974b8b81c16199622e1134dafbfb05209e"
+    },
+    {
+      "file": "docs/notes/tn-9-common-fabric.md",
+      "model": "claude-opus-5-5+claude-fable-5-2",
+      "pin": true,
+      "notes": {
+        "first": "TN-9: experimenting with Blygger and Common Fabric.",
+        "revision": "TN-9 revised; see the source history."
+      },
+      "canonical": "https://blygger.org/notes/tn-9/"
     }
   ]
 }
