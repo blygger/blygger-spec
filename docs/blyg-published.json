@@ -289,7 +289,9 @@
         "first": "RFC-8 open for comment until 2027-01-08.",
         "revision": "RFC-8 revised during its comment period."
       },
-      "id": "2pqx41095v010nckm4r8vwxhjk"
+      "id": "2pqx41095v010nckm4r8vwxhjk",
+      "version": 1,
+      "source_sha256": "741d47f4a8e16fe88d757c9d5cf044974b8b81c16199622e1134dafbfb05209e"
     }
   ]
 }

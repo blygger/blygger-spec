@@ -24,9 +24,12 @@ below and are not part of this round.
 3. ~~**Studio style**~~ **Approved session 97:** the name stays "Studio style" and Venkat
    had no edits ("looks good for now"). Left: Opus checks each entry against the code,
    then it may be linked from blygger.org (`opus-brief.md` § session 97).
-4. **RFC-8, editorialized quotation**: **edited session 97** (positions table in its
-   section 8, questions in section 9). Waiting on Venkat's approval of the text and a
-   publication date; Opus publishes (`rfc-publish-sequence`). You rule at the close.
+4. ~~**RFC-8, editorialized quotation**~~ **Edited, approved and published session 97:**
+   open for comment until **2027-01-08** at
+   `https://blyg.blygger.org/t/2pqx41095v010nckm4r8vwxhjk/` (v1, pinned), anchor issue
+   blygger-spec#52. **At the close:** Opus scans the stubs and the issue; you rule the
+   positions in its section 8 (above all position 4, revision or version, on what
+   implementers answer to question 1) and promote it under #90.
 5. **tn-9, Common Fabric** (`plans/tn-9-common-fabric-draft.md`). Make your edit. Moving it
    to `docs/notes/` and publishing it happens on his word, so ask for it.
 
