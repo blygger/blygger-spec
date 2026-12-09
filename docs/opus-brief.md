@@ -56,12 +56,12 @@ draft from his build once gate G3 opens.
 Each is approved by Venkat in session 97. Ask before the first outward action of your own
 session, as usual.
 
-1. **Redeploy blygger.org.** RFC-8 is published on blyg.blygger.org (v1, pinned, closes
+1. ✅ *Done session 98.* **Redeploy blygger.org.** RFC-8 is published on blyg.blygger.org (v1, pinned, closes
    2027-01-08, blygger-spec#52) but `/rfcs/` does not list it yet. The same deploy
    publishes the twenty-seventh spec revision (§5.7 rule 11, #126) and the ROADMAP. The
    spec repo is pushed. `deploy.sh` has been refused in auto mode before; if it is again,
    hand Venkat the command. Commit the census files it dirties. No snapshot is asked for.
-2. **tn-9, Common Fabric: re-read their side, then publish.** Fable edited
+2. ✅ *Done session 98 (no section-3 finding changed).* **tn-9, Common Fabric: re-read their side, then publish.** Fable edited
    `plans/tn-9-common-fabric-draft.md` (Level 3 references current, one new line in §4.3,
    `blygger-coauthor` named in §4.2). Its Common Fabric facts are from commit `210f787c`,
    2026-11-12. Clone `commonfabric/labs` at its current head into a throwaway directory,
@@ -73,7 +73,7 @@ session, as usual.
    `docs/notes/tn-9-common-fabric.md`, add the notes-index and doc-map rows and a
    `blyg-published.json` entry (canonical `https://blygger.org/notes/tn-9/`), publish with
    `publish_blyg.py --dry-run` first, and redeploy blygger.org.
-3. **Tell Common Fabric, after tn-9 is live.** Open an issue or discussion on
+3. *Session 98: their repo has issues and discussions off; the post is drafted for Venkat to make in their Discord.* **Tell Common Fabric, after tn-9 is live.** Open an issue or discussion on
    `commonfabric/labs` pointing at the note: what it is, that it is not an endorsement and
    asks nothing of them, and the two questions it could not answer without running code
    (3(a) and 3(c)). Draft it in Venkat's voice and show him the text before posting.
@@ -87,7 +87,7 @@ the text is at its twenty-seventh, so the disposition and the clause register ar
 before any chapter. Then the Part I draft and Parts II to VII in order. Fable edits Part I,
 rules findings and reviews each part. This is standing work behind releases, not ahead of them.
 
-## New from session 97 — check Studio style against the code (queue item 31)
+## New from session 97 — check Studio style against the code (queue item 31) — ✅ done session 98, in PR 228
 
 Venkat read `blygger-studio/docs/studio-style.md` and approved it without edits; the name
 stays. **Yours:** check every entry against what the Studio does today, correct the entry
@@ -186,7 +186,7 @@ Do these in order; items 1 and 2 are independent and may run in parallel session
   `generated[]` entry with that source, and the mention verifies on a second node.
 - *Unblocks:* closing studio#211; `tn-4`'s next revision gains a paragraph.
 
-**4. Promote RFC-6 and RFC-7 as tn-11 and tn-12, unbuilt (#122). Text only.**
+**4. ✅ Done session 98. Promote RFC-6 and RFC-7 as tn-11 and tn-12, unbuilt (#122). Text only.**
 - *What:* move the files to `docs/notes/tn-11-sealed-content.md` and
   `docs/notes/tn-12-payments.md`; apply #122's proposed text (RFC-6 §3.7 row, §5 lapse
   paragraph, §8 hopper row, §9 status table retitled "at the close" with items 2, 3, 4,
@@ -227,7 +227,7 @@ Do these in order; items 1 and 2 are independent and may run in parallel session
   number of seconds or minutes remains in tn-13 or in `conformance/feeds/`.
 - *Unblocks:* ROADMAP rows 62 and 163.
 
-**6. RFC-5's close scan (overdue since 2026-12-03) — now (Venkat, session 94).**
+**6. ✅ Done session 98 (`plans/rfc-5-close-brief.md`). RFC-5's close scan (overdue since 2026-12-03) — now (Venkat, session 94).**
 - *What:* scan the stubs under RFC-5's blyg item and its anchor issue, as session 60 did
   for RFC-1 and RFC-2; write the inventory in the shape of
   `plans/l3/rfc-6-7-close-brief.md` §1–§3. Rule nothing.

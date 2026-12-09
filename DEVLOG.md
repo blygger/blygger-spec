@@ -7,6 +7,73 @@ Per-session development log. Non-skippable: every coding session appends an entr
 > historical and are **not** retroactively edited: sessions before 6 correctly say
 > `ygg` because that was the name at the time.
 
+## Session 98 — 2026-12-08 — 0.78.1 released; tn-9, tn-11 and tn-12 published; Studio style checked; 0.79.0 is PR 228
+**Model:** Opus 5.5 · **Time:** ~21:03–23:10 PT · **Committed:** yes (spec, org, studio) · **Deployed:** studio 0.78.1 to venkateshrao, PI and blyg.blygger.org, then migration 0069 on all three; blygger.org twice; tn-9, tn-11, tn-12 and the 0.78.1 announcement on blyg.blygger.org
+
+**What & why:**
+1. **Startup found PR 223 (CI fix) already merged** and its `main` run red on `ci-time-budget` alone. Every other job passed. The 22-minute budget counts queue time, and `main`, PR 227 and four Renovate PRs had started Check together. Venkat approved cancelling a Renovate run that had been going for 2.5 hours, and PR 227's rerun took 15 min.
+2. **tn-9 (Common Fabric) re-checked and published** (opus-brief session 97 task 2).
+   - Every quote and path in sections 1, 3 and 4 was checked against `commonfabric/labs` at `6ace734c`, 613 commits after `210f787c`.
+   - Corrected: the fetch example moved to `main.tsx`, and `why.md` now words its rule differently. Two attributions were already wrong in November: the four-line token policy is only in `inverting-the-physics-of-trust.md`, and "does not save" is from `how.md`.
+   - No section-3 finding changed. 3(a) (the label on a fetched document) and 3(c) (the destination-bound token) are still not found in code, so nothing went back to Fable.
+   - Published on blyg.blygger.org (`3mq6w6fs5mrsmhc8petmyxys9m`) and at blygger.org/notes/tn-9/. The same blygger.org deploy listed RFC-8 and the twenty-seventh revision (task 1).
+   - **Task 3 changed shape:** `commonfabric/labs` has issues and discussions turned off, and its README sends contact to Discord. The post is drafted in Venkat's voice for him to make.
+3. **A background job announced into this conversation** and looked orphaned. It was not: `/clear` keeps the process, and the previous conversation's Reading campaign had finished. Shelf 28/28. Reading failed on one stale authored-control anchor (`reader-restores-unbounded-own-bodies`; the reply-context query gained `stub_of` columns). Fixed by carrying the columns through `find` and `replace` with the mutation unchanged; rerun alone, killed, 0 gaps.
+4. **0.78.1 released** (PR 227, merged on Venkat's word).
+   - The release preflight refused the tag: the entry said "No migration." without the `**Migrations:**` line it parses. Venkat chose a direct push to `main` for the one-line fix, which answers session 97's open question: small fixes may go straight to `main`.
+   - Tagged `v0.78.1` on `8f70e16` after its Check passed. Release published the downloads. Deployed to the three nodes after Time Travel bookmarks (`~/blyg-backups/2026-12-08/bookmarks-0.78.1.txt`), and every manifest reads `blygger-studio/0.78.1`. Announced as `7qmna318bz6gdvny0bxgn6drsm`.
+5. **Studio style checked against 0.78.1** (queue item 31). Seven entries were corrected to what the code does:
+   - no responses count yet (#107 ruled, row 127 unbuilt);
+   - link notices are left off the public list entirely, and only the owner sees them;
+   - only verified responses are public;
+   - reading order clamps to when *that version* was first seen;
+   - maintenance versions do not climb;
+   - bursts fold on the home page too;
+   - the default address is a `blyg.` subdomain.
+
+   Three conventions were added from `book/reasons-inventory.md` §5: the `{origin}webmention` endpoint, a stub opening with a quote of its target, and rate limits by registrable domain. The spec still calls the Background list "the reference client's *ignyr* queue" (0.4 lines 2226, 2802); that is left for Fable. Venkat folded the change into 0.79.0 rather than a docs PR. The CI question behind that: Check has no path filter, and a docs-only PR still runs everything except e2e and mutations, then the full Check again on `main`. That goes to Kyle (studio#221).
+6. **RFC-6 and RFC-7 promoted as tn-11 and tn-12, unbuilt** (#122; session 94 item 4).
+   - The close's proposed text was applied: the section 3.7 split by relation, lapse reaching derivatives, item 14 never widening, item 15's test, the hopper row, the section 9 table at the close, RFC-5 becoming tn-10, section 14 without a date, and tn-12's patronage paragraph.
+   - Both notes got status lines and Comments received sections. The registry keeps the item ids.
+   - The build plan records #122(a)'s answer and a Phase 3 hopper constraint.
+   - A nested list in tn-11 section 6.1 rendered flat in Python-Markdown and was re-indented.
+   - Published as v3, pinned, of both RFC items. PAtwater's response stays on tn-11's item. `/rfcs/` shows both as closed with links to the notes. #34 and #35 were already closed.
+7. **RFC-5 close scan** (item 6): `plans/rfc-5-close-brief.md`.
+   - No outside comments anywhere.
+   - The one relevant item is Venkat's studio#187: the gated `chat.venkateshrao.com/blyg`, the first deployment in RFC-5's shape. Its cookie fix shipped in 0.78.0. Row 166's gated-origin switch carries an open question meant for this close.
+   - Two questions for Fable: whether the switch belongs in the note, and the status line for a note with no wire construct. The brief also lists the promotion housekeeping. Linked from `fable-brief.md`.
+8. **0.79.0 rebased onto 0.78.1 and opened as PR 228**, with Kyle requested as reviewer.
+   - The only conflicts were in the version and changelog files.
+   - **Found: the batch never bumped `CLIENT.version`** (`src/client.ts` was still 0.78.0, and the rebase made it 0.78.1). The preflight would have refused 0.79.0; fixed.
+   - Locally: typecheck clean, no SDK drift, Worker 2,105 passed and 5 skipped, UI 416/416.
+   - First CI run had two failures:
+     - (a) Five `change-lead` e2e tests failed on mobile only. The new "in response to" line pushed the lead below the fold (card at 608 of 664 px), and the lead loads only once its line is on screen. The product rule is right; the spec now scrolls the card into view. Red, then 10/10 locally.
+     - (b) `editor-browser-mixed` timed out at 120 s on a random seed, the known flake from studio#73. The rerun passed.
+   - Second run green in ~16 min.
+
+9. **Found at wrap-up: 0.78.1 shipped PR 223's migration 0069 unapplied.**
+   - 223 had merged after 0.78.0 without a release bump. 0.78.1's CHANGELOG said "Migrations: none", the release check verifies only that such a line exists, and I deployed on that line.
+   - `0069_reader_publication_fence` is data only: it advances the Reading ranking's fence and bumps the Reading revision. Nothing broke; until it ran, Reading could have kept stale positions or cursors.
+   - On Venkat's word: applied on venkateshrao, PI and blyg.blygger.org; the 0.78.1 entry corrected on `main` (`e09a818`, direct push); `main` merged into PR 228 (`a73a60a`).
+   - The announcement still says no migration: `publish_releases.py` cannot revise an announcement.
+   - **Lesson (memory `deploy-checks-migrations-list`):** list pending migrations per node before every deploy, and diff `migrations/` between tags at release time.
+
+**State after:**
+- studio `main` is 0.78.1, released and live on three nodes.
+- PR 228 (0.79.0) is green and waiting on Kyle's review. Its old head is kept as the local branch `backup/reply-context-pre-0781-rebase`.
+- tn-9, tn-11 and tn-12 are published. RFC-5 is briefed for Fable.
+- blygger-org branch `studio-style-link` (local) holds the developers-tab link, to push and deploy once PR 228 merges.
+- Census: `vgururao/vgr-blyg` (private) is reported as not curated, and is deliberately left out of the public skip list (Venkat).
+
+**Open threads:**
+- PR 228: Kyle's review, then merge, deploy (migrations 0071, 0072; bookmarks first; `migrations list` per node) and release, each on Venkat's word. Then push `studio-style-link` and redeploy blygger.org. A new Check runs on `a73a60a`.
+- The 0.78.1 announcement (`7qmna318bz6gdvny0bxgn6drsm`) needs a hand edit: it says no migration.
+- The Common Fabric Discord post is with Venkat.
+- RFC-3 and RFC-5 close on or after 2026-12-10 (Fable). The spec's *ignyr* wording is for the same round.
+- #124 (alternate-link floor: fixtures, `html-attr.ts`, the spec#48 reply), the editing-passes plan (#126), the book's preparation step.
+- Row 189 (one cross-site check) is unblocked.
+- For Kyle: queue time in `ci-time-budget` and a docs-only path filter (studio#221).
+
 ## Session 97 (Opus, beside the Fable round) — 2026-12-08 — coauthor C0 and C1; studio PR 227; PR 223 merged; 0.79.0 rebased with two fixes
 **Model:** Opus 5.5 · **Time:** ~14:20–21:00 PT · **Committed:** yes (spec, coauthor pushed, vgr-blyg pushed, studio PR 227 pushed; the 0.79.0 batch local) · **Deployed:** coauthor on `coauthor.exe.xyz` (no studio deploy)
 
