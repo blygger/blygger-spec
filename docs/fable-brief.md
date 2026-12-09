@@ -35,11 +35,10 @@ below and are not part of this round.
    (`opus-brief.md` § session 97, three outward tasks). Comes back to you only if a
    conclusion in its section 4 or 5 changes.
 
-**The round is done.** Not taken: studio#183's reasons-split design, below.
-
-If time is left: **studio#183's reasons-split design** (version reasons order an entry,
-item reasons place it), which waits for a ruling on that issue. Read the issue first, then
-ask him whether it belongs to this round.
+**The round is done.** studio#183's reasons split, staged here as an optional extra, was
+dropped (Venkat, session 97): his session-93 direction in `first-refusal-plan.md` (the
+pace-layered order gets first refusal, Background takes the rest) already settles it, so
+it is an Opus build and not a ruling.
 
 ## The next round's agenda (after session 94)
 

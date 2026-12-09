@@ -23,7 +23,7 @@ Per-session development log. Non-skippable: every coding session appends an entr
 
 **Wrap-up (Opus 5.5):** took note of Fable's tasks in `docs/opus-brief.md` § session 97 (three outward tasks, the book, Studio style's code check, the editing-passes build) and set ROADMAP rows 144, 128, 129 and 120.
 
-**Open threads:** Opus's three outward tasks (redeploy, tn-9, telling Common Fabric); the book's preparation step, since its working papers are ten revisions stale; RFC-3 and RFC-5 close on or after 2026-12-10; studio#183's reasons split was not taken.
+**Open threads:** Opus's three outward tasks (redeploy, tn-9, telling Common Fabric); the book's preparation step, since its working papers are ten revisions stale; RFC-3 and RFC-5 close on or after 2026-12-10. studio#183's reasons split was dropped from the Fable agenda: the session-93 first-refusal plan already settles it, so it is an Opus build.
 
 ## Session 96 — 2026-12-07/08 — 0.78.0 released; 0.79.0 staged: replies say what they answer, the refresh daemon, Stale Refs
 
