@@ -9,7 +9,7 @@ Per-session development log. Non-skippable: every coding session appends an entr
 
 ## Session 97 (Fable round) — 2026-12-08 — editing passes ruled (#126); the book handed to Opus; RFC-8 published
 
-**Model:** Fable 5.2 (staged by Opus 5.5) · **Time:** ~16:10 PT onward · **Committed:** yes (spec, pushed for RFC-8's footer; tn-9 edit and this entry after) · **Deployed:** nothing; RFC-8 published on blyg.blygger.org
+**Model:** Opus 5.5 staged the round, Fable 5.2 ran it, Opus 5.5 wrapped up · **Time:** ~16:05–16:45 PT · **Committed:** yes (spec, all pushed at wrap-up) · **Deployed:** nothing; RFC-8 published on blyg.blygger.org
 
 **What & why:** Venkat asked for a quick round on the items that need him present. Five were staged in `docs/fable-brief.md` and all five were taken.
 
@@ -20,6 +20,8 @@ Per-session development log. Non-skippable: every coding session appends an entr
 5. **tn-9** edited: Level 3 references current, a line on the lapse duty and label-following runtimes. Its Common Fabric facts are a month old, so Opus re-reads their repository before it publishes.
 
 **State after:** the spec repo is pushed through RFC-8's publication. blygger.org is not redeployed, so `/rfcs/` does not list RFC-8 and the twenty-seventh revision is not on the site.
+
+**Wrap-up (Opus 5.5):** took note of Fable's tasks in `docs/opus-brief.md` § session 97 (three outward tasks, the book, Studio style's code check, the editing-passes build) and set ROADMAP rows 144, 128, 129 and 120.
 
 **Open threads:** Opus's three outward tasks (redeploy, tn-9, telling Common Fabric); the book's preparation step, since its working papers are ten revisions stale; RFC-3 and RFC-5 close on or after 2026-12-10; studio#183's reasons split was not taken.
 
