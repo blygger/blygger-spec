@@ -60,6 +60,15 @@ the text is at its twenty-seventh, so the disposition and the clause register ar
 before any chapter. Then the Part I draft and Parts II to VII in order. Fable edits Part I,
 rules findings and reviews each part. This is standing work behind releases, not ahead of them.
 
+## New from session 97 — check Studio style against the code (queue item 31)
+
+Venkat read `blygger-studio/docs/studio-style.md` and approved it without edits; the name
+stays. **Yours:** check every entry against what the Studio does today, correct the entry
+where the code differs (or report it, if the code looks like the mistake), replace the
+draft banner with a dated "checked against x.y.z" line, then link it from blygger.org and
+from the studio README. It takes in what the book removes about the reference client
+(`book/reasons-inventory.md` §5).
+
 ## New from session 97 (2026-12-08, Fable 5.2 with Venkat) — editing passes (#126, twenty-seventh revision)
 
 Spec text is done in the recording change (§5.7 rule 11). Not snapshotted. Reasoning

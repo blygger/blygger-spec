@@ -21,9 +21,9 @@ below and are not part of this round.
    it edits Part I, rules findings and reviews each part in batch. **Also decided:** the doctrine
    is fifteen principles, "quote" replaces "transclusion" in the prose, the outline stands
    (the brief's section 6). Nothing on the book is open with him.
-3. **Studio style** (`blygger-studio/docs/studio-style.md`, queue item 31). It waits on his
-   edit, and its name is still open with him. Go through the entries with him. Opus
-   checks them against the code afterwards.
+3. ~~**Studio style**~~ **Approved session 97:** the name stays "Studio style" and Venkat
+   had no edits ("looks good for now"). Left: Opus checks each entry against the code,
+   then it may be linked from blygger.org (`opus-brief.md` § session 97).
 4. **RFC-8, editorialized quotation** (#116; `docs/rfcs/rfc-8-editorialized-quotation.md`,
    drafted, not published). Make your edit, then ask him to approve the text and choose a
    publication date and comment period. You rule at the close.
