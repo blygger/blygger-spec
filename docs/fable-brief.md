@@ -18,9 +18,9 @@ below and are not part of this round.
 2. ~~**The book's sample chapters**~~ **Style approved session 97** ("The style is fine,
    go with it"). Venkat ruled that Opus or Sonnet does most of the writing; the task is
    defined in [`book/writing-brief.md`](book/writing-brief.md). Fable drafts nothing more:
-   it edits Part I, rules findings and reviews each part in batch. **Still open with him:**
-   the doctrine cut to fifteen, "quote" for "transclusion", the outline (Fable's
-   recommendations, in the brief's section 6).
+   it edits Part I, rules findings and reviews each part in batch. **Also decided:** the doctrine
+   is fifteen principles, "quote" replaces "transclusion" in the prose, the outline stands
+   (the brief's section 6). Nothing on the book is open with him.
 3. **Studio style** (`blygger-studio/docs/studio-style.md`, queue item 31). It waits on his
    edit, and its name is still open with him. Go through the entries with him. Opus
    checks them against the code afterwards.

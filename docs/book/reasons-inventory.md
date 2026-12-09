@@ -22,6 +22,14 @@ reading; "Chapters" is how many chapters of the new outline those sections fall 
 are to be rechecked as each chapter is written, and a principle that turns out to be
 cited from fewer than two chapters goes back to being a note.
 
+**Ruled by Venkat, session 97 (2026-12-08): fifteen principles, in the four families.**
+Principle 6, *Honest promises*, merges into principle 5, which becomes **Claims and
+promises**: what an origin says is its own word, shown as such and never as verified, and
+the protocol in turn promises only what it can deliver and says where cooperation stands in
+for enforcement. Principle 16, *A standard library is enough*, becomes a note in the
+Conformance chapter (Part II), since three chapters cite it. The tables below keep their
+original rows and numbers so earlier references resolve; rows 6 and 16 are marked.
+
 ### A. What the protocol is
 
 | # | Principle | In a sentence | Appealed to in | Chapters |
@@ -35,8 +43,8 @@ cited from fewer than two chapters goes back to being a note.
 | # | Principle | In a sentence | Appealed to in | Chapters |
 |---|---|---|---|---|
 | 4 | **The origin is the only party** | The one thing the protocol authenticates is where bytes were fetched from; everything learned is scoped to that origin. | §1 (invariant 4), §5.1, §5.5, §5.9, §10.3, §12.2, §13.1, §14, §15.4 | 8 |
-| 5 | **Everything said is a claim** | Times, authors, provenance, citations, labels and notes are an origin's own word, shown as such and never as verified. | §3.2, §5.2, §5.5, §5.7 (rule 6), §5.9, §6.1, §10.1, §13.3, §13.7, §14 | 9 |
-| 6 | **Honest promises** | The protocol promises only what it can deliver, and says where cooperation stands in for enforcement. | §9, §10.2, §13.3, §13.6, §14 | 5 |
+| 5 | **Claims and promises** *(was Everything said is a claim; takes in 6)* | Times, authors, provenance, citations, labels and notes are an origin's own word, shown as such and never as verified. | §3.2, §5.2, §5.5, §5.7 (rule 6), §5.9, §6.1, §10.1, §13.3, §13.7, §14 | 9 |
+| 6 | ~~Honest promises~~ *(merged into 5, session 97)* | The protocol promises only what it can deliver, and says where cooperation stands in for enforcement. | §9, §10.2, §13.3, §13.6, §14 | 5 |
 | 7 | **Cost is the filter** | A signal worth acting on costs its sender something: a pin costs a hosting promise, a response costs a published item, a false mention costs a public document. | §5.2, §10.6, §13.5, §14, §15.5, §15.6 | 5 |
 
 ### C. How writing moves
@@ -56,7 +64,7 @@ cited from fewer than two chapters goes back to being a note.
 | 13 | **Ignore what you do not know; add, never change** | A reader skips what it does not understand without rejecting the document; a publisher's old documents stay valid, absence means nothing was stated, and a name once published is permanent. | §3, §3.1, §5.2, §5.3, §5.7 (rule 4), §5.9, §6.1, §7, §10.1, §10.2, §10.3, §10.3a, §13.1 | 9 |
 | 14 | **Borrow before inventing** | RSS, OPML, Webmention, URI templates, CommonMark, MathML, the double-bracket convention: where something received will do, it is used unchanged. | §1 (invariant 2), §5.2, §6.1, §7, §10.1, §10.3, §11, §15 intro, §15.3 | 7 |
 | 15 | **Never guess, always bounded** | An ambiguity is an error and not a choice; every procedure that touches the network has a fixed order and a limit. | §5.8, §10.1, §10.2, §12 intro, §12.1, §13.5, §14, §15.2, §15.4 | 6 |
-| 16 | **A standard library is enough** | A reader can meet every rule with what its language ships; a rule states a property and not an algorithm; correctness is required and quality is advised. | §3, §5.3, §12.2 | 3 |
+| 16 | ~~A standard library is enough~~ *(a note in II · Conformance, session 97)* | A reader can meet every rule with what its language ships; a rule states a property and not an algorithm; correctness is required and quality is advised. | §3, §5.3, §12.2 | 3 |
 | 17 | **The page is the client's** | How anything looks is the client's own, except where a rule protects someone other than the page's owner. The protocol holds no opinion where schemes compete: identity, payment, style. | §4, §5.5, §5.7, §7, §8.4, §10.2, §10.5, §13.7 | 7 |
 
 ### Candidates that did not become principles

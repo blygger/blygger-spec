@@ -10,7 +10,7 @@ seventeenth revision. Working record, not part of the book.
 | Preamble | Front matter (one paragraph); the version-policy page | Everything about snapshots, living texts and "which version to implement" is shared by all versions and leaves the book |
 | §1 Introduction | I · What Blygger is | The four invariants open Part I and are shown dissolving into the doctrine |
 | §2 Terminology | II · Terms; the Glossary | Terms a chapter introduces are defined there; the glossary collects all of them. Its clauses restate rules owned elsewhere and merge |
-| §3, §3.1, §3.2 | II · Conformance | "What conformance costs" becomes the principle *A standard library is enough* in Part I |
+| §3, §3.1, §3.2 | II · Conformance | "What conformance costs" becomes a note in the Conformance chapter (was the principle *A standard library is enough*; demoted session 97) |
 | §4 | III · The surface | The timestamp rule moves to The item document, where timestamps are |
 | §5 intro, §5.1–§5.5, §5.8 | III · The item document; II · Items, versions and kinds | Split by kind of statement: what an item *is* (identity, the version counter, kinds, no title) is the model; what its document *carries* is the chapter. The longest chapter; mathematics and the rules for notes may want their own |
 | §5.6 | IV · Forks and lineage | With its flattening procedure whole |

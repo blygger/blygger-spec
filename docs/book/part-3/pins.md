@@ -1,6 +1,6 @@
 # Pins
 
-*Reads after: The item document · Leans on: Withheld unless pinned; Honest promises; Cost is the filter*
+*Reads after: The item document · Leans on: Withheld unless pinned; Claims and promises; Cost is the filter*
 
 ## What it is
 

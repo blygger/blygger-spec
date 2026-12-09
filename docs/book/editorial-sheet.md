@@ -116,9 +116,7 @@ reconciled with blygger.org's. Terms the first sitting fixed:
 | **claim** | assertion, self-assertion, self-description | what an origin says that nothing checks |
 | **response**, **notice** | reply (never) | the two classes of verified mention |
 
-Open with Venkat: **"quote" for "transclusion".** It reads far better and is what the
-thing is, but "transclusion" is the project's own word and in the wire tokens. The
-sample chapters use "quote". Reversible in one pass.
+**"Quote" for "transclusion" is decided** (Venkat, session 97). The wire names are introduced once, where the construct is first defined.
 
 ## 7. Examples
 

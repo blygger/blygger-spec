@@ -116,13 +116,10 @@ sitting, by whoever makes the revision (standing rule, plan §9).
 
 Annexes, glossary, index and front matter follow Part VII. The read-through follows those.
 
-## 6. Open with Venkat
+## 6. Decided by Venkat, session 97
 
-Recommended by Fable in session 97 and **not yet confirmed**. Until he answers, write
-against the inventory as it stands and keep principle names easy to change:
-
-- **Doctrine, seventeen to fifteen.** Demote "A standard library is enough" to a note;
-  merge "Honest promises" into "Everything said is a claim". (Pins cites "Honest promises"
-  in its "Leans on" line and would change with it.)
+- **The doctrine is fifteen principles.** "Honest promises" merges into "Everything said is
+  a claim", now **Claims and promises**. "A standard library is enough" becomes a note in
+  the Conformance chapter. [`reasons-inventory.md`](reasons-inventory.md) §1 carries it.
 - **"Quote" for "transclusion"** in the prose, with the wire names introduced once.
-- **The outline as proposed** in plan §5, with Part IV's size reviewed once it is drafted.
+- **The outline is as proposed** in plan §5. Part IV's size is reviewed once it is drafted.

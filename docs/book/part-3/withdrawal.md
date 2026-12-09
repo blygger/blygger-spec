@@ -1,6 +1,6 @@
 # Withdrawal
 
-*Reads after: The item document; Pins · Leans on: Honest promises; Each origin answers for itself; Withheld unless pinned*
+*Reads after: The item document; Pins · Leans on: Claims and promises; Each origin answers for itself; Withheld unless pinned*
 
 ## What it is
 

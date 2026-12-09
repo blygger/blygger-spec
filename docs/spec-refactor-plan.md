@@ -93,10 +93,10 @@ Still open:
 
 | # | Question | Working assumption |
 |---|---|---|
-| C | The outline in section 5 | As proposed, open to change now that the sample chapters exist. |
+| C | The outline in section 5 | **Decided session 97: as proposed.** Part IV's size is looked at once it is drafted. |
 | E | Print | Designed for, not scheduled. Nothing in the text may depend on a hyperlink for its meaning. |
-| F | The doctrine: seventeen principles in four families ([`book/reasons-inventory.md`](book/reasons-inventory.md)) | To be cut or merged by Venkat on reading; "testing precedes prose" is left out as process. |
-| G | "Quote" for "transclusion" in the prose | Used in the sample chapters; reversible in one pass. |
+| F | The doctrine: seventeen principles in four families ([`book/reasons-inventory.md`](book/reasons-inventory.md)) | **Decided session 97: fifteen.** *Honest promises* merges into *Claims and promises*; *A standard library is enough* becomes a note. "Testing precedes prose" is left out as process. |
+| G | "Quote" for "transclusion" in the prose | **Decided session 97: "quote".** |
 | H | Rulings on [`book/findings.md`](book/findings.md) | None needed to continue; each is a 0.4 revision when taken. |
 
 ## 5. The proposed outline
