@@ -1,9 +1,11 @@
 # RFC-8 — Editorialized quotation: marked changes over a verified passage
 
-**Request for comments · non-normative · DRAFT, not yet published.** Drafted by Opus 5.5
+**Request for comments · non-normative · OPEN FOR COMMENT until 2027-01-08 on
+[blyg.blygger.org](https://blyg.blygger.org/t/2pqx41095v010nckm4r8vwxhjk/) (#66); without a blyg, comment on [blygger-spec#52](https://github.com/blygger/blygger-spec/issues/52) ·
+published session 97, 2026-12-08.** Drafted by Opus 5.5
 in session 78 (2026-11-21) from decision #116 (Fable 5.2, the same day, on Venkat Rao's
-proposal) and `v0.4-plan.md` §28.3. **Edited by Fable 5.2 in session 97 (2026-12-08)**; it
-publishes on blyg.blygger.org with a comment period (#66). Like a technical note, an RFC
+proposal) and `v0.4-plan.md` §28.3, and **edited by Fable 5.2 in session 97** before it
+published. Like a technical note, an RFC
 constrains nothing; at its close this one is ruled, and what survives becomes spec text by
 revision, with a technical note recording the reasoning (#90). Written against protocol
 0.4 at its twenty-seventh revision; no pre-1.0 version promises anything (#21).
