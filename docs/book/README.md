@@ -11,6 +11,7 @@ Task, decisions and acceptance: [`../spec-refactor-plan.md`](../spec-refactor-pl
 
 | File | What |
 |---|---|
+| [`writing-brief.md`](writing-brief.md) | **Start here to write.** Who writes what (Opus and Sonnet write, Fable rules and reviews), the preparation, the per-chapter procedure, when to stop (session 97) |
 | [`editorial-sheet.md`](editorial-sheet.md) | How every chapter is written: voice, the six actors, the three kinds of sentence, how a rule is built, the chapter template, vocabulary |
 | [`reasons-inventory.md`](reasons-inventory.md) | Every reason in 0.4 sorted into principle, note, record, rejected design or client aside; the seventeen candidate principles |
 | [`disposition.md`](disposition.md) | Where each 0.4 section and each of its 272 clauses goes |
@@ -22,8 +23,8 @@ Task, decisions and acceptance: [`../spec-refactor-plan.md`](../spec-refactor-pl
 
 | Part | Chapter | State |
 |---|---|---|
-| III · Publishing | [Pins](part-3/pins.md) | sample, for Venkat to read |
-| III · Publishing | [Withdrawal](part-3/withdrawal.md) | sample, for Venkat to read |
+| III · Publishing | [Pins](part-3/pins.md) | sample, style approved by Venkat (session 97) |
+| III · Publishing | [Withdrawal](part-3/withdrawal.md) | sample, style approved by Venkat (session 97) |
 
 Everything else is unwritten. Order of work: Part I (the doctrine), then Parts II to
 VII in order, then Part VIII after RFC-6 closes.

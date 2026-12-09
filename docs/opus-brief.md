@@ -51,6 +51,15 @@ verb, no refresh-only scope; MCP = same operations and scopes, provenance record
 when it passes; flag to Venkat if it wants something outside them. `tn-4` is yours to
 draft from his build once gate G3 opens.
 
+## New from session 97 — the book is yours to write (#109; Venkat approved the samples)
+
+Venkat read Pins and Withdrawal and approved the style, then ruled that Opus or Sonnet does
+most of the writing. **The whole task is in [`book/writing-brief.md`](book/writing-brief.md).**
+Start with its section 2: the working papers date from the sixteenth revision of 0.4 and
+the text is at its twenty-seventh, so the disposition and the clause register are refreshed
+before any chapter. Then the Part I draft and Parts II to VII in order. Fable edits Part I,
+rules findings and reviews each part. This is standing work behind releases, not ahead of them.
+
 ## New from session 97 (2026-12-08, Fable 5.2 with Venkat) — editing passes (#126, twenty-seventh revision)
 
 Spec text is done in the recording change (§5.7 rule 11). Not snapshotted. Reasoning

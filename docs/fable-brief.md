@@ -15,11 +15,12 @@ below and are not part of this round.
 1. ~~**Document-level passes**~~ **Ruled session 97 (#126, twenty-seventh revision,
    `v0.4-plan.md` §34):** #115 stands; passes are a client construct; §5.7 rule 11. Not
    reopened.
-2. **The book's sample chapters** (`book/part-3/`, Pins and Withdrawal; #109). He has not
-   read them yet. Ask the four questions in *This round's product* below: does it read as
-   he wants; which of the seventeen principles stay, merge or go; "quote" for
-   "transclusion" in the prose; the outline. Write no further chapter until he says the
-   template works.
+2. ~~**The book's sample chapters**~~ **Style approved session 97** ("The style is fine,
+   go with it"). Venkat ruled that Opus or Sonnet does most of the writing; the task is
+   defined in [`book/writing-brief.md`](book/writing-brief.md). Fable drafts nothing more:
+   it edits Part I, rules findings and reviews each part in batch. **Still open with him:**
+   the doctrine cut to fifteen, "quote" for "transclusion", the outline (Fable's
+   recommendations, in the brief's section 6).
 3. **Studio style** (`blygger-studio/docs/studio-style.md`, queue item 31). It waits on his
    edit, and its name is still open with him. Go through the entries with him. Opus
    checks them against the code afterwards.
