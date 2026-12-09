@@ -7,6 +7,70 @@ Per-session development log. Non-skippable: every coding session appends an entr
 > historical and are **not** retroactively edited: sessions before 6 correctly say
 > `ygg` because that was the name at the time.
 
+## Session 97 (Opus, beside the Fable round) — 2026-12-08 — coauthor C0 and C1; studio PR 227; PR 223 merged; 0.79.0 rebased with two fixes
+**Model:** Opus 5.5 · **Time:** ~14:20–21:00 PT · **Committed:** yes (spec, coauthor pushed, vgr-blyg pushed, studio PR 227 pushed; the 0.79.0 batch local) · **Deployed:** coauthor on `coauthor.exe.xyz` (no studio deploy)
+
+**What & why:**
+1. **Roadmap review and corrections.** I gave Venkat the studio highlights in buckets, then found that 12 rows still said "in review: PR 224" although 0.78.0 had been released and deployed the night before. My first summary repeated that error. Corrected: those 12 rows; 153 (M0 shipped 0.73.0, website#24 merged); 154 and 174 (stale version references); 32 (`init`/`upgrade` exist since 0.8.0; there is no GitHub template); 131 (Renovate runs).
+2. **The coauthor agent: designed, then C0 and C1 built.** The design is `blygger-coauthor/docs/design.md`; the copy in `docs/coauthor-agent-plan.md` is now a pointer.
+   - **Nothing new in the protocol.** tn-6 §5.6 item 2 already makes "under my name" honest: a draft-only grant means the owner's byline and a whole-item `generated[]` span. #115 splits copyedits into plain corrections and disclosed rephrasings.
+   - **Venkat's decisions:**
+     - D1: the agent is public reference code, `blygger/blygger-coauthor`, a dependent subproject that declares `minStudio`. Owner data lives in a private blyg folder, `Publishing/vgr-blyg/` (`vgururao/vgr-blyg`). The recommended pattern is a local blyg folder plus an agent on a persistent host.
+     - D2: API keys, Sonnet 5.5 by default, any provider. Venkat's deployment uses `ANTHROPIC_KEY_BLYGS_VENKATESHRAO` (the per-org blyg key; a new deployment location, not an exception).
+     - D3: venkateshrao only. D4: no `owner:private`.
+     - D5: Telegram, because email from a VM needs an account-scoped credential. Then deferred at C0.
+     - D6: copyedit `suggest` (comments) or `auto` (edits written as `impyrt` spans).
+     - D7: the name is "coauthor". D8: a separate repository, not shipped with the studio. D9: the host upgrades the agent's code daily, with checks gating the restart.
+   - **Later additions from Venkat:**
+     - a local one-shot mode (§3.4): the `coauthor` shell command, model calls through headless `claude -p` on his plan, a localhost web UI with a one-time token;
+     - one coauthor for many blygs (§3.5): each blyg a venue with its own grant, `blygs/<name>/` house style, voice and byline; one blyg per job; nothing private crosses venues;
+     - release posts on blyg.blygger.org move onto local mode later.
+   - **Findings that shaped the build:**
+     - `--bare` never reads the OAuth login, so it cannot use the plan. `ANTHROPIC_API_KEY` must be stripped from the child's environment.
+     - Node will not strip types under `node_modules`, so the installed command needs a build step.
+     - The studio issues a refresh token only for `offline_access`.
+     - The consent page lets the owner untick scopes, so the granted set is checked.
+     - The 30-day grant runs from the approving session's sign-in, so the agent reads `grantExpires` from the JWT.
+     - exe.dev policy requires a non-sudo service user and a daily cost circuit breaker (the breaker is now in C3).
+   - **C0:**
+     - the repository: a health server with no dependencies, `deploy/provision.sh` (pinned and checksum-verified Node, user `coauthor`, a read-only deploy key for `vgr-blyg`, a hardened unit), and a daily isolation timer (`ssh exe.dev whoami` must fail, `gh` must not be logged in, the blyg key must greet as a deploy key);
+     - the VM `coauthor.exe.xyz` (2 vCPU, 8 GB, 25 GB, tag `blygger`, private proxy);
+     - the key placed and authenticated with a model lookup, so no tokens were spent.
+   - **C1:**
+     - the PKCE client: dynamic registration as a confidential client, rotating refresh shared by concurrent callers, single-use states, refusal of a grant without draft or offline access, the `minStudio` check from the manifest's `generator`;
+     - a connections page naming each blyg by its manifest title;
+     - 20 tests, with three mutants checked by hand; the state-reuse mutant first survived, and the test was tightened.
+   - **The live grant:** on venkateshrao until 2027-01-08, probed with a real `/capabilities` call that returned 200.
+3. **Studio PR 227 (0.78.1).** The first consent attempt was a 500.
+   - **Cause:** a signed-in owner arriving at authorize from another site makes `ownerHeaders` call `ownerSession`, whose I02 check refuses `Sec-Fetch-Site: cross-site`. That is every OAuth client's hand-off.
+   - **How it was found:** `wrangler tail` showed only a scrubbed error. I reproduced it in-memory with Miniflare and a patched `onError`, and walked the Sec-Fetch-Site variants.
+   - **The fix:** a cross-site or foreign/`null`-Origin arrival goes cookie-less to the provider's signed login continuation; I02 is untouched.
+   - **One retracted claim:** a "same-site raw JSON" bug was an artifact of my hand-built bundle. The real Worker sends a `Location` header.
+   - **Kyle's review:** he confirmed the fix (14 of 24 combinations were 500 on `main`) and asked for three changes, all made in `8d642ea`. The Origin half got its own tests. A cross-site arrival with a live native session used to skip the password and now asks for it; that is tested and in the CHANGELOG as a behaviour change. The wording was fixed. Three wrong fixes each fail a test: `main` 4 of 5, Sec-Fetch-only 2 of 5, catch-the-bridge-error 1 of 5. His follow-ups (the oracle law, one cross-site helper instead of six) are row 189.
+   - **What moved out:** the login and consent pages naming the blyg (Venkat's request) first went into 227, then into the batch at Venkat's call, so that 227 is the auth fix alone.
+4. **Row 187, the AI-generated box on public pages.** Measured in Chromium against the live page. The cause was not the first guess (column sizing). In an auto-placed two-column grid, the second "Drew on" `dd` fell into the label column. The fix pins `dt` and `dd` to their columns. Measured 273/11 px before and 64/221 px after; the box went from 1,473 to 283 px tall at 1280 and 390 wide.
+5. **PR 223 merged** (`61e41ab`, at Venkat's word). Kyle had submitted: CI green, both campaigns at zero gaps on `e20a6d3`. Row 177 is done.
+6. **The 0.79.0 batch rebased** onto `main` (backup branch `backup/reply-context-pre-rebase`), with the naming and box fixes added.
+   - Verified: clean install, build, typecheck with 0 errors, Worker 2,100 passed and 5 skipped, UI 416 of 416.
+   - Campaigns on `a58a39f`: shelf has 0 gaps; Reading was still running at wrap-up.
+7. **Row 188, full text for L0 items.** Substack puts free posts whole in `content:encoded` and the subtitle in `<description>`. The L0 wrapper reads only the description, as §13.6 specifies. I ruled the first reading under #58 (private full text in the owner's reader, public surfaces excerpt-only) and staged it for Fable's review with Venkat's question: should §13.6 carry keywords only on its wire-facing rules? The recorded rationale is thin: "fragment ethos", plus a sanitizer that 0.2 lacked and 0.28 has.
+8. **Venkat's process questions.** `main` is unprotected; a PR buys CI before landing, and a direct push runs the full Check afterwards, which Release requires. His answer is pending: whether his own small fixes may go straight to `main`.
+
+**State after:**
+- coauthor C1 is live on the VM: grant OK, studio 0.78.0, `minStudio` 0.78.0.
+- PR 227 is waiting on CI and then Kyle's approval; merging is Venkat's call.
+- The 0.79.0 batch is local on `feat/reply-context` at `a58a39f`, 8 commits ahead of `main`.
+- The spec repository's commits are unpushed. The devops edits are uncommitted: `warnings-exe.md`, `warnings-keys.md` and `anthropic-key-plan.md` share a working tree with another session's uncommitted edits.
+
+**Open threads:**
+- the Reading campaign result on `a58a39f`, then ask before pushing the 0.79.0 PR (Kyle reviews `owner:editorial`);
+- build row 188 at the start of the next batch;
+- coauthor C2 (job queue, CLI, caller tokens); C3 needs Venkat's `voice/voice.md`;
+- row 189 after 227 merges;
+- Fable reviews row 188 / §13.6;
+- the Telegram bot is deferred;
+- whether Venkat's small fixes may skip a PR.
+
 ## Session 97 (Fable round) — 2026-12-08 — editing passes ruled (#126); the book handed to Opus; RFC-8 published
 
 **Model:** Opus 5.5 staged the round, Fable 5.2 ran it, Opus 5.5 wrapped up · **Time:** ~16:05–16:45 PT · **Committed:** yes (spec, all pushed at wrap-up) · **Deployed:** nothing; RFC-8 published on blyg.blygger.org
