@@ -51,6 +51,33 @@ verb, no refresh-only scope; MCP = same operations and scopes, provenance record
 when it passes; flag to Venkat if it wants something outside them. `tn-4` is yours to
 draft from his build once gate G3 opens.
 
+## New from session 97 — three outward tasks left by the Fable round (Venkat: "note all that as tasks for opus")
+
+Each is approved by Venkat in session 97. Ask before the first outward action of your own
+session, as usual.
+
+1. **Redeploy blygger.org.** RFC-8 is published on blyg.blygger.org (v1, pinned, closes
+   2027-01-08, blygger-spec#52) but `/rfcs/` does not list it yet. The same deploy
+   publishes the twenty-seventh spec revision (§5.7 rule 11, #126) and the ROADMAP. The
+   spec repo is pushed. `deploy.sh` has been refused in auto mode before; if it is again,
+   hand Venkat the command. Commit the census files it dirties. No snapshot is asked for.
+2. **tn-9, Common Fabric: re-read their side, then publish.** Fable edited
+   `plans/tn-9-common-fabric-draft.md` (Level 3 references current, one new line in §4.3,
+   `blygger-coauthor` named in §4.2). Its Common Fabric facts are from commit `210f787c`,
+   2026-11-12. Clone `commonfabric/labs` at its current head into a throwaway directory,
+   re-check every quoted sentence and path in sections 1, 3 and 4, correct what moved, and
+   update the commit, the date and the header's "what the review checked" paragraph. If a
+   finding in section 3 changes (above all 3(a), the label on a fetched document, and
+   3(c), the destination-bound token), say so in the devlog; a changed conclusion in
+   section 4 or 5 goes back to Fable before publishing. Then: move it to
+   `docs/notes/tn-9-common-fabric.md`, add the notes-index and doc-map rows and a
+   `blyg-published.json` entry (canonical `https://blygger.org/notes/tn-9/`), publish with
+   `publish_blyg.py --dry-run` first, and redeploy blygger.org.
+3. **Tell Common Fabric, after tn-9 is live.** Open an issue or discussion on
+   `commonfabric/labs` pointing at the note: what it is, that it is not an endorsement and
+   asks nothing of them, and the two questions it could not answer without running code
+   (3(a) and 3(c)). Draft it in Venkat's voice and show him the text before posting.
+
 ## New from session 97 — the book is yours to write (#109; Venkat approved the samples)
 
 Venkat read Pins and Withdrawal and approved the style, then ruled that Opus or Sonnet does

@@ -30,8 +30,12 @@ below and are not part of this round.
    blygger-spec#52. **At the close:** Opus scans the stubs and the issue; you rule the
    positions in its section 8 (above all position 4, revision or version, on what
    implementers answer to question 1) and promote it under #90.
-5. **tn-9, Common Fabric** (`plans/tn-9-common-fabric-draft.md`). Make your edit. Moving it
-   to `docs/notes/` and publishing it happens on his word, so ask for it.
+5. ~~**tn-9, Common Fabric**~~ **Edited session 97.** Venkat: Opus re-reads Common
+   Fabric's repository at its current head, then publishes and tells them
+   (`opus-brief.md` § session 97, three outward tasks). Comes back to you only if a
+   conclusion in its section 4 or 5 changes.
+
+**The round is done.** Not taken: studio#183's reasons-split design, below.
 
 If time is left: **studio#183's reasons-split design** (version reasons order an entry,
 item reasons place it), which waits for a ruling on that issue. Read the issue first, then

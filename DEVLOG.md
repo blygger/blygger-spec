@@ -7,6 +7,22 @@ Per-session development log. Non-skippable: every coding session appends an entr
 > historical and are **not** retroactively edited: sessions before 6 correctly say
 > `ygg` because that was the name at the time.
 
+## Session 97 (Fable round) — 2026-12-08 — editing passes ruled (#126); the book handed to Opus; RFC-8 published
+
+**Model:** Fable 5.2 (staged by Opus 5.5) · **Time:** ~16:10 PT onward · **Committed:** yes (spec, pushed for RFC-8's footer; tn-9 edit and this entry after) · **Deployed:** nothing; RFC-8 published on blyg.blygger.org
+
+**What & why:** Venkat asked for a quick round on the items that need him present. Five were staged in `docs/fable-brief.md` and all five were taken.
+
+1. **#126, editing passes** (twenty-seventh revision, §5.7 rule 11; `v0.4-plan.md` §34). Venkat's list: first draft, copyedit including inside TK scopes, search and replace, references, formatting, voice shifts, for blykker and the co-author agent. Ruled: passes are a client construct and #115 stands; restoring passes change nothing in `generated[]`; a span may be edited without regenerating, since the wire never carried the instruction (his point); composing passes are generation; spans do not nest; sources survive a composing pass; software does not drop a disclosure. He accepted that a voice shift over his own post discloses the whole body as generated.
+2. **The book.** He read Pins and Withdrawal: "The style is fine, go with it." He ruled that Opus or Sonnet does most of the writing, so the task is defined in `docs/book/writing-brief.md`; Fable edits Part I, rules findings and reviews each part. Also decided: fifteen principles (Honest promises merges into Claims and promises; A standard library is enough becomes a note), "quote" for "transclusion", the outline as proposed. His message read "go on the 43 items", taken as these three.
+3. **Studio style** approved without edits, name kept. Opus checks it against the code.
+4. **RFC-8** edited (a positions table, white space beside a mark, the shortest `exact`, the length cap made a question), approved, and published on his "publish now": `2pqx41095v010nckm4r8vwxhjk`, v1 pinned, closes 2027-01-08, blygger-spec#52.
+5. **tn-9** edited: Level 3 references current, a line on the lapse duty and label-following runtimes. Its Common Fabric facts are a month old, so Opus re-reads their repository before it publishes.
+
+**State after:** the spec repo is pushed through RFC-8's publication. blygger.org is not redeployed, so `/rfcs/` does not list RFC-8 and the twenty-seventh revision is not on the site.
+
+**Open threads:** Opus's three outward tasks (redeploy, tn-9, telling Common Fabric); the book's preparation step, since its working papers are ten revisions stale; RFC-3 and RFC-5 close on or after 2026-12-10; studio#183's reasons split was not taken.
+
 ## Session 96 — 2026-12-07/08 — 0.78.0 released; 0.79.0 staged: replies say what they answer, the refresh daemon, Stale Refs
 
 **Model:** Opus 5.5 · **Time:** ~10:00 PT 12-07 – 14:15 PT 12-08 · **Committed:** yes (spec, unpushed; studio `feat/reply-context` local) · **Deployed:** 0.78.0 to venkateshrao, PI, blyg.blygger.org (migration 0070)
