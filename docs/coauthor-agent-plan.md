@@ -117,10 +117,15 @@ vgr-blyg/
   - **Job-kind instructions** (what a copyedit is, the #115 line, the `impyrt` wrapping)
     are reference files in the agent repository and update with it. The blyg folder's
     `voice/` and `style/` layer on top, never replacing them.
-  - **The studio contract.** At the start of each job the agent reads the node's
-    `GET /capabilities` and contract version. If the node is older than the agent
-    supports, it refuses with a clear message rather than guessing. It depends on
-    `@blygger/sdk` through a version range, so a newer studio does not break it.
+  - **The studio contract.** `blygger-coauthor` is a dependent subproject of the
+    studio, never shipped with it. Each coauthor release declares the **minimum studio
+    version** it needs, as `minStudio` in its package metadata and in its release notes,
+    and depends on `@blygger/sdk` through a matching version range. At the start of
+    each job the agent reads the node's `GET /capabilities` and version. If the node is
+    below `minStudio`, it refuses with a message naming both versions rather than
+    guessing. A newer studio does not break it.
+  - **The repository** is a fifth blygger org repository beside spec, studio, org and
+    com. The ROADMAP gains an area `coauthor` when the repository exists.
 - **The design itself** is this document. It moves into the agent repository's `docs/` at
   C0, and becomes `tn-5` after it runs (#39).
 
@@ -341,9 +346,10 @@ Every write the agent makes is recorded on the host:
 
 - **D6** Copyedit rephrasings follow a flag: `suggest` uses comments, `auto` makes the
   edits (as disclosed spans, by #115). The default is `suggest`.
-- **D8** A separate public repository, `blygger/blygger-coauthor`, with its own
-  releases. It adapts to each studio through `/capabilities` rather than shipping
-  inside `blygger-studio`.
+- **D8** The latest design comes from the blygger org repository
+  `blygger/blygger-coauthor`, with its own releases. It is a dependent subproject: it
+  does not ship with the studio, and each release may require a minimum studio version
+  (`minStudio`, checked through `/capabilities`).
 - **D9** The host upgrades the agent's code itself, daily, with the checks gating the
   restart. The OS is out of scope.
 
