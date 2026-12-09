@@ -1,14 +1,15 @@
 # RFC-8 — Editorialized quotation: marked changes over a verified passage
 
-**Request for comments · non-normative · DRAFT, not yet published · session 78,
-2026-11-21.** Drafted by Opus 5.5 from decision #116 (Fable 5.2, the same day, on Venkat
-Rao's proposal) and `v0.4-plan.md` §28.3, for Fable to edit before it publishes on
-blyg.blygger.org with a comment period (#66). Like a technical note, an RFC constrains
-nothing; at its close this one is ruled, and what survives becomes spec text by
+**Request for comments · non-normative · DRAFT, not yet published.** Drafted by Opus 5.5
+in session 78 (2026-11-21) from decision #116 (Fable 5.2, the same day, on Venkat Rao's
+proposal) and `v0.4-plan.md` §28.3. **Edited by Fable 5.2 in session 97 (2026-12-08)**; it
+publishes on blyg.blygger.org with a comment period (#66). Like a technical note, an RFC
+constrains nothing; at its close this one is ruled, and what survives becomes spec text by
 revision, with a technical note recording the reasoning (#90). Written against protocol
-0.4 at its twentieth revision; no pre-1.0 version promises anything (#21).
+0.4 at its twenty-seventh revision; no pre-1.0 version promises anything (#21).
 
-Every choice this draft makes that #116 did not is marked *Proposal (Opus)*.
+Section 8 lists what the edit holds as its position and what it leaves open. Every position
+is the one the comment period argues with.
 
 ## Summary
 
@@ -72,6 +73,13 @@ unless a mark stands there. Any alignment that satisfies it will do: the claim i
 shown words are the source's, in order, and that every gap is marked, not which gap a
 mark was meant for.
 
+Two details keep implementations from disagreeing. The comparison is made on **text
+content** as §2 of the spec defines it, so white space is already collapsed; and **white
+space beside a mark is not significant**: a run's edge next to a mark matches with or
+without a space, since a gap may take the space with it. A publisher SHOULD record the
+shortest `exact` that satisfies the check, so the raw passage a reader is shown is the
+passage the quote was drawn from and not a page of the source around it.
+
 Combined with today's check (`selector.exact` is a substring of the target's text at the
 quoted version), a reader that holds the target can confirm the whole chain; a reader
 that does not can still confirm that the quote is honest about its own raw passage.
@@ -82,8 +90,6 @@ content, its marks stripped and its gaps restored, is its selector's `exact`. Wi
 marks the two statements are the same, which is why #116 anticipated it.
 
 ## 3. The bake
-
-*Proposal (Opus):*
 
 ```html
 <blockquote class="blyg-transclusion blyg-partial" data-blyg-id="…" data-blyg-version="1">
@@ -98,9 +104,10 @@ marks the two statements are the same, which is why #116 anticipated it.
   thing to keep honest.
 - **A mark's text discloses itself.** It begins with `[` and ends with `]`, or it is an
   ellipsis (`…`, `...`, `[…]` or `[...]`). A reader that strips the element keeps the text,
-  so the brackets and dots remain. A mark is at most 80 characters: long enough for a
-  name or a clause that resolves a pronoun, short enough that a quote cannot become the
-  quoter's essay.
+  so the brackets and dots remain. A mark is short: long enough for a name or a clause
+  that resolves a pronoun, short enough that a quote cannot become the quoter's essay.
+  This draft says at most 80 characters, and asks in section 9 whether a number belongs
+  in the text at all.
 - **A mark lies within one line** of the bake. A gap may cross lines: an ellipsis that ends
   one paragraph's quoted part and is followed by a later paragraph stands for the end of
   the first, any paragraphs between and the start of the next. A **line made only of
@@ -150,7 +157,7 @@ cost." `exact` is "the reason is cost."; the mark stands for "t".
 
 ## 5. What the author types
 
-*Proposal (Opus).* The attached blockquote of §10.1 is where marks are written, using the
+The attached blockquote of §10.1 is where marks are written, using the
 conventions themselves:
 
 ```
@@ -172,8 +179,14 @@ The publisher resolves it in two steps:
    error, as an unfound passage is today.
 
 A source bracket that the author means as text inside a quote that also has marks is the
-hard case. *Proposal (Opus):* a backslash before the bracket (`\[`) makes it text, as
-markdown escapes do.
+hard case. A backslash before the bracket (`\[`) makes it text, as markdown escapes do.
+
+**The selector is the record, not the grammar.** Once published, the document carries
+`exact` and the baked marks, and nobody but the publishing client reads the blockquote in
+`content_md` again: forks descend from the bake (§5.6), and readers show `content_html`.
+So the alignment rule above has to be the same only for one client and whoever takes over
+its archive. It is written down here so that a quote typed in one client publishes the
+same way in another.
 
 ## 6. Readers
 
@@ -185,33 +198,44 @@ markdown escapes do.
   provenance line.
 - **A reader re-checking** (§10.2's opportunistic re-check, #76 F2) uses §2's check
   instead of plain equality. A reader that compares the bake's text with `exact` by
-  equality would flag every marked quote: that is the one behaviour change this asks of
-  any reader, and it is a question for §8 whether it makes this a new protocol version
-  under #43.
+  equality would flag every marked quote. That is the one behaviour change this asks of
+  any reader, and it decides whether this is a revision or a new protocol version under
+  #43 (section 8, position 4).
 
 ## 7. Forks
 
 §5.6 flattens a pinned thread's quotes as markdown blockquotes "from its baked
-paragraphs". *Proposal (Opus):* marks flatten as their literal text, so a fork's
+paragraphs". Marks flatten as their literal text, so a fork's
 blockquote reads exactly as the original did; the raw passage is not carried into the
 fork's markdown, and the attribution line already points at the source. A fork is the
 forker's text; its quotes are no longer verified ones (#62).
 
-## 8. Questions for implementers
+## 8. Positions at the edit
 
-1. **Version or revision?** Under #43 a revision adds what readers already handle by
-   ignoring it. A reader that ignores `blyg-ed` shows an honest quote, so display is
-   safe. But any reader that re-checks partial quotes by equality must change. Does your
-   reader re-check? If none does, this is a revision; if any does, it is a 0.5 construct.
-2. **Who writes marks.** An agent may quote. Are an agent's marks its publisher's words
-   like any others, or do they want disclosure? #102 keeps `blyg-tk-gen` out of quotes, so
-   a generated span cannot mark them. *Proposal (Opus):* a mark is the quoter's assertion
-   whoever drafted it, as the choice of passage is; the 80-character cap keeps it from
-   carrying prose that would need disclosure.
-3. **The author's grammar.** Is §5's "literal first, then marks" the right resolution, or
-   should marks be explicit (a dedicated delimiter no source would contain)? The
-   conventional brackets read naturally in markdown and in every renderer; a dedicated
-   delimiter is unambiguous but nobody writes it.
+What this draft holds going into the comment period, and what it leaves open.
+
+| # | Matter | Position |
+|---|---|---|
+| 1 | The raw passage is the verified thing; marks overlay it | Held (#116). Not open. |
+| 2 | The check of section 2, any alignment, white space beside a mark not significant | Held. |
+| 3 | One element, `<span class="blyg-ed">`, literal self-disclosing text, no attribute for the gap | Held. A second copy of the source in an attribute is a second thing to keep honest. |
+| 4 | Revision or version | **A revision, unless a reader is found that re-checks by equality.** A reader's re-check is optional and opportunistic (§10.2), and a reader that ignores the element shows an honest quote. If any shipped reader re-checks partial quotes by plain equality, it would call honest quotes false, and this becomes a 0.5 construct. Question 1 asks. |
+| 5 | Who writes marks | **A mark is the quoter's assertion whoever drafted it**, and it carries no generation disclosure. It is editorial apparatus, like the choice of passage, and not composed prose (§5.7 rules 10 and 11); `blyg-tk-gen` stays out of quotes. The origin that publishes the quote answers for its marks. |
+| 6 | Mentions, staleness, the relation | Unchanged. A marked quote is a partial quote: the same `transclusion` relation, the same mention, the same freshness check against the target's version. `prefix` and `suffix` keep their meaning around `exact`. |
+| 7 | The author's grammar: literal first, then conventional brackets and ellipses, backslash to escape | Held as the proposal; open to a better one (question 2). |
+| 8 | A cap on a mark's length | **Open.** Question 3. |
+
+## 9. Questions for implementers
+
+1. **Does your reader re-check partial quotes?** If it compares the baked text with
+   `selector.exact` by equality, say so: it decides position 4.
+2. **The author's grammar.** Is section 5's "literal first, then marks" the right
+   resolution, or should marks be explicit (a dedicated delimiter no source would
+   contain)? The conventional brackets read naturally in markdown and in every renderer;
+   a dedicated delimiter is unambiguous but nobody writes it.
+3. **A number for a mark's length.** 80 characters is a guess. Should the text give a
+   number a checker can test, or say only that a mark is short and leave the judgement to
+   the publisher?
 4. **Edge substitutions.** Is "the part of a word immediately before `s1`" the right
    default for a leading `[…]`? It covers `[Cato]` for "He" and `[T]` for "t". A quoter
    replacing a longer phrase at the start can quote one more word and mark inside.
@@ -221,7 +245,7 @@ forker's text; its quotes are no longer verified ones (#62).
 6. **Anything you already do.** Have you shipped your own way of writing a skip inside a
    quote? Tell us; this draft would rather adopt it than invent.
 
-## 9. Refused
+## 10. Refused
 
 - **A free-form "quoter's version" with no raw.** An overlay without the verified passage
   under it is a paraphrase wearing quotation marks.
@@ -232,9 +256,9 @@ forker's text; its quotes are no longer verified ones (#62).
   person as "He"). The protocol checks that the shown words are the source's and the gaps
   are marked; whether a substitution is fair is the reader's judgement, as it is in print.
 
-## 10. Relation to other documents
+## 11. Relation to other documents
 
-- Decision #116 (the direction and its three conditions), #114 (list structure, and the
+- Decision #116 (the direction and its three conditions), #126 (passes and disclosure), #114 (list structure, and the
   §10.2 invariant this generalizes), #49 (partial quotation), #62 (partiality is read
   from the bake), #102 (no quote inside a generated span), #43 (revision or version).
 - Spec 0.4 §10.1–§10.3 (partial quotes), §5.6 (fork flattening), §16.15 (list structure).
