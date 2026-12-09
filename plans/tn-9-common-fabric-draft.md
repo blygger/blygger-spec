@@ -1,10 +1,16 @@
 # TN-9 — Experimenting with Blygger and Common Fabric
 
-**Technical note · non-normative · DRAFT for Fable's review, not published · session 68,
-2026-11-12.** Drafted by Opus 5.5 at Venkat Rao's request (Opus brief, session 67, item 7;
-ROADMAP row 120). After Fable's review, and on Venkat's word, it moves to
-`docs/notes/tn-9-common-fabric.md` and publishes. It is `tn-9` because tn-8 is reserved
-for RFC-5's promotion (#90). Like every technical note, it constrains nothing.
+**Technical note · non-normative · DRAFT, not published.** Drafted by Opus 5.5 in session
+68 (2026-11-12) at Venkat Rao's request (ROADMAP row 120), and **reviewed and edited by
+Fable 5.2 in session 97 (2026-12-08)**. On Venkat's word it moves to
+`docs/notes/tn-9-common-fabric.md` and publishes. Like every technical note, it constrains
+nothing.
+
+**What the review checked.** Every statement about Blygger was re-read against protocol
+0.4 at its twenty-seventh revision and against the Level 3 notes as they now stand (RFC-6
+and RFC-7 closed on 2026-12-06 and are tn-11 and tn-12, unbuilt). **Nothing about Common
+Fabric was re-read**: sections 1, 3 and 4 describe its repository as it was on 2026-11-12,
+and it says of itself that it changes fast.
 
 **Not an endorsement.** Common Fabric is one company's work, with one implementation, and
 it calls itself early: "This is early, fast-moving work: interfaces change often, and
@@ -181,8 +187,10 @@ gap" in DOM sanitisation); and whether polling at §12.3's etiquette fits the sc
 
 **Self-asserted stays self-asserted.** A Blygger document's provenance is the publisher's
 own claim, including `generated[]` (§5.7 rule 6). A Common Fabric reader may record it as
-provenance, but it MUST NOT be turned into a verified mark on any surface Blygger
-governs, and a reader that shows it should say whose claim it is (#59).
+provenance. A runtime label that vouches for a value is a different kind of statement, and
+the experiment should keep the two apart: a reader that shows a publisher's claim says
+whose claim it is (§5.7), and a label minted from a fetched document attests at most that
+the document was fetched from that origin, which is all Blygger authenticates (§12.2).
 
 ### 4.2 A Common Fabric studio or authoring agent
 
@@ -194,7 +202,10 @@ is distinct from drafting (#52 invariant 3).
 through the public files or a read scope, poll rather than receive webhooks, disclose
 provenance. If it generates text, `generated[]` and the `blyg-tk-gen` wrapper (§5.7),
 with sources in the reference shape. If it publishes under its own name, the agent
-byline with an `operator` (#38, tn-6 §5.6).
+byline with an `operator` (#38, tn-6 §5.6). The project's own reference agent,
+`blygger-coauthor`, drafts and copyedits through that API on a token that can read and
+draft but not publish; it is the plain version of this experiment and the thing to
+compare a Common Fabric agent against.
 
 **What it would show.** Whether "publish" maps onto Common Fabric's "release at a
 boundary" — a reviewed handler on a trusted surface as the only way to reach the publish
@@ -208,20 +219,25 @@ studio that minted it.
 
 ### 4.3 Level 3, later: an attested runtime as grounds for a grant
 
-Blygger's Level 3 design (RFC-6, in draft) lets a lock's home grant a key on grounds it
-keeps private: a roster, a sign-on token, a payment, a person's decision. "The requester
+Blygger's Level 3 design (tn-11, formerly RFC-6; closed, unbuilt) lets a lock's home grant
+a key on grounds it keeps private: a roster, a sign-on token, a payment, a person's decision. "The requester
 is an attested Common Fabric runtime" could be one more ground — evidence in a request,
 weighed by the home's ladder, with no wire text. A home could then release a key only to
 runtimes that prove they will keep a label such as "never leaves the fabric". It waits
-on two things: Common Fabric's attestation, which is "specified rather than built", and
-RFC-6's comment period. Even then, a key handed to an attested runtime is a key handed
-over: Blygger's own statement of revocation (RFC-6 section 5) does not change.
+on two things: Common Fabric's attestation, which is "specified rather than built", and a
+first build of sealed content in any Blygger client. Even then, a key handed to an
+attested runtime is a key handed over: Blygger's own statement of revocation (tn-11
+section 5) does not change. The close of RFC-6 added one line that bears on this: a
+reader's duty when access lapses reaches what it computed from the plaintext. A runtime
+whose labels follow derived values is the kind of reader that could keep that duty by
+construction, which is the most interesting thing the two designs have to say to each
+other.
 
 ## 5. What stays off the Blygger wire, and why
 
 Each line is a locked decision; this note states them and does not argue them.
 
-- **No policy that restricts use after delivery.** RFC-6 and RFC-7 refuse any wire
+- **No policy that restricts use after delivery.** tn-11 and tn-12 refuse any wire
   construct claiming to restrict use after delivery (#101, as narrowed by #104). A label
   that travels with data is a property of the runtime holding it, and a Blygger document
   will not carry one.
@@ -232,8 +248,8 @@ Each line is a locked decision; this note states them and does not argue them.
   (#59, §5.7 rule 6). A Common Fabric receipt about how a blyg item was produced would be
   evidence its holder can check, not a field in the item document.
 - **No auth or identity key for Common Fabric in the manifest or `.well-known`** (#52,
-  #11). (RFC-6 separately proposes one encryption-only origin key in the manifest; that
-  is its own question for its own ruling.)
+  #11). (tn-11 has one encryption-only origin key in the manifest. It receives
+  confidential bytes and authorizes nothing, so it is not an identity key in this sense.)
 - **A Common Fabric client is a separate client**, as enterprise is (RFC-5), and the
   reference studio stays boring.
 
@@ -241,11 +257,12 @@ Each line is a locked decision; this note states them and does not argue them.
 
 Both projects are early. Blygger is pre-1.0 and promises nothing (#21); Common Fabric
 says there is "no API stability yet". Everything in sections 3 and 4 was read on
-2026-11-12 at Common Fabric commit `210f787c` and against Blygger protocol 0.4 at its
-fifteenth revision, and should be re-read before anyone builds on it. Of the three
+2026-11-12 at Common Fabric commit `210f787c`; the Blygger side was re-read on 2026-12-08
+against protocol 0.4 at its twenty-seventh revision. The Common Fabric side should be
+re-read before anyone builds on it. Of the three
 experiments, the first can be tried today by anyone with Deno and a live blyg; the second
 needs a Blygger client with a scoped-token write API (the reference client has one); the
-third waits on attestation and on RFC-6.
+third waits on attestation and on a build of sealed content.
 
 **Finding, for the record.** The first experiment looks possible as described:
 `fetchJson` exists, a blyg is JSON over HTTP, and nothing in Common Fabric's documents
