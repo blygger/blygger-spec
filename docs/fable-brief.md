@@ -202,7 +202,52 @@ Until then the Studio refuses nesting and does not offer whole-item `impyrt` aro
 
 ## Review first — decisions Opus ruled (#58)
 
-**Nothing is pending review.** #120 and #121 were confirmed in session 94.
+**Pending: L0 full text in the private reader, and whether §13.6 should describe L0 content at all**
+(session 97, Opus with Venkat; ROADMAP row 188; no decision number yet: take the next free one
+when recording).
+
+*The case.* Substack feeds carry a free post's whole body in `content:encoded` and only the
+subtitle in `<description>`. The studio's L0 wrapper reads only `<description>`. So Venkat's own
+Contraptions posts arrive in his reader as a title link plus a subtitle ("On Dogma", 2026-12-08:
+495 words in the feed, 46 characters imported).
+
+*Opus's ruling, built under #58 into the 0.79.0 batch:*
+- The wrapper stays as §13.6 says: title link plus a sanitized, truncated summary.
+- The reader also keeps the feed's `content:encoded` (or Atom `<content>`), passed through the
+  import allowlist sanitizer, and shows it **only in the owner's private reader**.
+- Public surfaces (hopper pages, hopper feeds, anything §13.5 governs) stay excerpt-only.
+
+Reading taken: §13.6's "Content is the entry's title … plus its sanitized summary" governs what
+the reader imports as the item. It does not govern what the owner may read privately. The
+recorded reasons are a one-phrase "fragment ethos" (`v0.2-plan.md` §3.5) and a security one in
+the code: plain text meant no foreign HTML was ever stored, and 0.2 had no sanitizer. Neither
+forbids a private view, and the second lapsed when 0.28 added the allowlist sanitizer.
+Venkat agrees with this reading.
+
+*Venkat's question for this review:* why does the spec have an opinion here at all? No blygger
+client emits L0, so the wrapper's content shape is not a wire matter. On this reading, §13.6's
+normative weight belongs only on the parts that reach the wire or another party:
+- synthetic ids are never exported;
+- an L0 row is never a transclusion source, because there is no versioned document to bake
+  or verify;
+- a response to an L0 entry is a `{url}` stub, whose quotation channel is an ordinary
+  blockquote;
+- public display stays excerpt-only.
+
+The wrapper's content shape would then be guidance, or move out of the normative text. Venkat's
+framing: "we just have to limit response actions". The studio already does. An L0 entry offers
+`open ↗` and `stub ↗` (a `{url}` stub, copy-none prefill, #27), never `copy [[id]]` or a
+partial quote. Full text in the reader must keep it that way, so quoting from it is a plain
+blockquote in a `{url}` stub.
+
+*To rule:*
+1. Confirm the private full-text reading, or reverse it.
+2. Whether §13.6 is rewritten so its keywords sit only on the wire-facing and public-surface
+   rules, with the summary-plus-link shape as non-normative guidance.
+
+Revision-grade by #43 either way: no reader or receiver must change.
+
+Before that, nothing was pending. #120 and #121 were confirmed in session 94.
 
 Before that, nothing was pending. The fold by link (session 74, [`v0.4-plan.md`](v0.4-plan.md) §26) was
 reviewed the same day: confirmed, with the test tightened from time to text (#112, the
