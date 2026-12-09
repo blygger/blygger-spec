@@ -51,6 +51,30 @@ verb, no refresh-only scope; MCP = same operations and scopes, provenance record
 when it passes; flag to Venkat if it wants something outside them. `tn-4` is yours to
 draft from his build once gate G3 opens.
 
+## New from session 97 (2026-12-08, Fable 5.2 with Venkat) — editing passes (#126, twenty-seventh revision)
+
+Spec text is done in the recording change (§5.7 rule 11). Not snapshotted. Reasoning
+`v0.4-plan.md` §34. Not urgent; it sits behind the 0.79.0 work and serves blykker and
+`blygger-coauthor`.
+
+- *What:* a **document scope** on the working copy: item-level metadata listing passes
+  (type, model, time, composing or not). No markup in the text. Plan it first and show
+  Venkat the plan; the pass types and the UI are his.
+- *Rules fixed by #126:* a restoring pass (copyedit, search and replace, references,
+  formatting) never touches `generated[]` or a span's entry, inside a TK scope or outside.
+  Output inside a TK scope is editable by a person or an agent without regenerating. A
+  composing pass (first draft, voice shift) compiles at publish to flat `generated[]`
+  spans in document order beside the scopes' own entries, or to one whole-body span. A
+  span rewritten by a composing pass keeps its `sources`, merged when spans merge. The
+  Studio never drops a disclosure silently, and no token-holding agent may drop one.
+  Nested TK scopes stay refused; a whole-item `impyrt` around existing scopes is offered
+  as a first-draft pass in place of the split.
+- *Oracle first:* for any sequence of passes, the set of sources named before a pass is a
+  subset of the set named after; a restoring pass leaves `generated[]` identical; the
+  published `generated[]` never has more entries than top-level spans in the bake.
+- *Also:* `blygger-coauthor`'s copyedit path should be checked against rule 11 (it edits
+  through `owner:draft`, so nothing publishes without the owner).
+
 ## New from session 94 (Fable round) — #121 and #120 confirmed; #122–#125
 
 Fable ruled by sub-agent on 2026-12-06; recorded the same evening on Venkat's "go with all recos". The full round is in `v0.4-plan.md` §33 and

@@ -860,6 +860,25 @@ Rules:
     proofread says so in its changelog note (§5.2), in words; what a
     client shows on its own pages about how an item was edited is
     presentation.
+11. **Passes over text that is already disclosed** (revision of
+    2026-12-08, decision #126). Rule 10's test applies to every pass,
+    whoever runs it and wherever the text lies. A correction inside a
+    generated span leaves the span generated and its entry unchanged; a
+    correction outside one adds no entry. The entry of a span names what
+    was drawn on and, when known, the model and time of the generation that
+    last composed it; it makes no claim about the instruction that
+    produced it (rule 2), so a span may be edited without being generated
+    again. **Spans do not nest.** A pass that composes across a whole
+    body which already holds generated spans is disclosed as spans in
+    document order, or as one span that is the whole body, at the
+    publisher's choice. **Sources survive a composing pass:** a span
+    rewritten by a later generation SHOULD keep the sources its entry
+    named, and a span that absorbs others SHOULD carry theirs, because the
+    words are still drawn from them and a remote origin has been told so
+    (rule 9). A publisher's software SHOULD NOT remove an entry except by
+    the author's own decision that the words are no longer the
+    generator's; that judgement, like rule 10's, is the publisher's and
+    self-asserted (rule 6).
 
 Publishers additionally disclose generated spans in the rendered HTML: the
 renderer MUST wrap each generated span in `content_html` as
@@ -3291,6 +3310,16 @@ cut at `blygger.org/spec/0.4/{date}/` and each carries a diff link to the one
 before it. Version 0.3's own history is in its document, frozen at its
 eleventh revision.
 
+- **2026-12-08, twenty-seventh revision** (Fable 5.2 with Venkat, session
+  97; decision #126) — **§5.7 rule 11, passes over text that is already
+  disclosed.** Rule 10's test applies to every pass: a correction inside a
+  generated span leaves it generated and its entry unchanged. An entry
+  makes no claim about the instruction, so a span may be edited without
+  regenerating. Spans do not nest; a whole-body composing pass is
+  disclosed as flat spans or one whole-body span. A rewritten or absorbing
+  span SHOULD keep the sources already named. Software SHOULD NOT remove
+  an entry except by the author's decision. No member for passes or pass
+  types (#115 stands). Readers change nothing.
 - **2026-12-06, twenty-sixth revision** (Fable 5.2 by sub-agent, session 94,
   recorded by Opus 5.5; decision #124; #120 confirmed) — **§15.4 step 1's
   locating rules are a stated floor**, on Aneesh Sathe's blygger-spec#48:

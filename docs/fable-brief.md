@@ -12,12 +12,9 @@ order, one at a time: give your recommendation, wait for his answer, then record
 that need no input from him (the RFC-3/RFC-5 close, round-queue item 35) stay in the agenda
 below and are not part of this round.
 
-1. **Document-level passes** (section *New from session 87* below; reopens part of #115).
-   This is his framing: TK scopes are atomic, and document scopes are typed passes over the
-   whole item, with "first draft" as one type. Before you rule which half reopens #115, ask
-   him which pass types he has in mind beyond "first draft", and whether blykker's planned
-   editing passes are the case to design for. The Studio refuses nested scopes until this
-   is ruled.
+1. ~~**Document-level passes**~~ **Ruled session 97 (#126, twenty-seventh revision,
+   `v0.4-plan.md` §34):** #115 stands; passes are a client construct; §5.7 rule 11. Not
+   reopened.
 2. **The book's sample chapters** (`book/part-3/`, Pins and Withdrawal; #109). He has not
    read them yet. Ask the four questions in *This round's product* below: does it read as
    he wants; which of the seventeen principles stay, merge or go; "quote" for
@@ -177,7 +174,7 @@ went to the contributor guide; RFC-6's "to become tn-8" line wants the same fix 
 pinned, a status line (*unbuilt*), a "Comments received" section. The issue stays open
 for late comments.
 
-## New from session 87 — document-level passes (Venkat; reopens part of #115)
+## New from session 87 — document-level passes — RULED session 97 (#126); kept for the framing
 
 Venkat, after studio#184 (he wrapped a whole pasted-from-ChatGPT post in `[TK]impyrt=…[/TK]`,
 which nested the post's one real TK scope and failed): **marking a whole item as generated is
