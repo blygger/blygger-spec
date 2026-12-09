@@ -123,8 +123,8 @@
         "revision": "Promoted to TN-11 after the comment period; see section 15."
       },
       "id": "194zwhh5036j2fxxk5b2hw3m81",
-      "version": 2,
-      "source_sha256": "e54cb9a6afd7653a8c59b3e0274c792b91264a42b087cdaf3374fa75a0f269d2",
+      "version": 3,
+      "source_sha256": "24f49fd7d051a164f627d4755f1ffaa3ec8d9828711627b8d33ca1db8f4b8600",
       "canonical": "https://blygger.org/notes/tn-11/"
     },
     {
@@ -136,8 +136,8 @@
         "revision": "Promoted to TN-12 after the comment period; see section 14."
       },
       "id": "2wcgk0vrwm3wknmdnxtrdh2ecd",
-      "version": 2,
-      "source_sha256": "23695271467efb605980abcf68d7e090d1d07e71723e4fb2deb0f9dd36addb95",
+      "version": 3,
+      "source_sha256": "566df0b720e218321bae353266442c88a7b295e58136c6a9934e6622d0808463",
       "canonical": "https://blygger.org/notes/tn-12/"
     },
     {
