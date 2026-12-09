@@ -1,13 +1,14 @@
 # Blygger roadmap
 
-What is being worked on across the four Blygger repositories, in priority
+What is being worked on across the five Blygger repositories, in priority
 order: the top of the list is next. It is one list on purpose. Discussion
 happens on the linked issues, and this file only says where each item stands.
 
 - **Area** is the repository: `spec` ([blygger-spec](https://github.com/blygger/blygger-spec)),
   `studio` ([blygger-studio](https://github.com/blygger/blygger-studio), the reference client),
   `org` ([blygger-org](https://github.com/blygger/blygger-org), blygger.org and the official
-  blyg) or `com` ([blygger-com](https://github.com/blygger/blygger-com), the blygger.com directory).
+  blyg), `com` ([blygger-com](https://github.com/blygger/blygger-com), the blygger.com directory)
+  or `coauthor` ([blygger-coauthor](https://github.com/blygger/blygger-coauthor), the reference writer/editor agent).
 - **Est** is relative effort in planning-poker points (1, 2, 3, 5, 8, 13, 20, 40),
   not hours. `?` means it cannot be sized until a question is answered.
 - **Status**: `next` (up soon), `later`, `in review` (a contribution is waiting
@@ -26,6 +27,7 @@ is a different document: [docs/roadmap.md](docs/roadmap.md).
 
 | # | Item | Area | Est | Status | Open question | Link |
 |---|---|---|---|---|---|---|
+| 185 | **Coauthor** (Venkat, session 97): a reference writer/editor agent on a persistent host, granted `owner:read owner:draft` through the studio's OAuth. It writes drafts and copyedits (`suggest` or `auto`; rephrasings disclosed per #115) under the owner's byline with a whole-item generated span (tn-6 §5.6), takes jobs from other agents over MCP and REST, and reads the owner's private blyg folder (voice, config, inbox) read-only. A dependent subproject: each release declares `minStudio`. Credit moves to the agent at multi-author M5 (row 153) | coauthor | 13 | in progress: C0 done (session 97: repository, `coauthor.exe.xyz` with service user and isolation check, `vgururao/vgr-blyg`, key placed); C1, the OAuth grant, next; Telegram deferred | Editor credit at M5: a changelog convention, or an `editors` member (Fable) | [design](https://github.com/blygger/blygger-coauthor/blob/main/docs/design.md) |
 | 179 | **Extended formatting** (Venkat, session 96): `^sup^`, `~sub~`, `==highlight==` and task lists (☐/☑, read-only) in the renderer; an *Aa* row in the editor's toolbar with bold, italic, link, strike, sup, sub, highlight, task, table (skeleton or a spreadsheet paste) and image size | studio | 3 | shipped: studio 0.78.0 (session 96) | Syntax highlighting dropped (no dependency-free way); emoji shortcodes dropped | |
 | 180 | **Link previews** (Venkat, session 96): `og:description` up to 1,000 characters at a word; the avatar fallback is a small card, never the large banner; a Settings switch drops the avatar from item previews | studio | 1 | shipped: studio 0.78.0 (session 96) | Per-item choice is row 178 | |
 | 181 | **Footnotes** `[^1]` (Venkat, session 96): ids carry the item id and links are absolute (§5.2); jumps work on the item's own page | studio | 3 | waiting: Kyle on studio#39 (row 28), reminded session 96 | Today `[^1]: note` renders as a broken link | [studio#39](https://github.com/blygger/blygger-studio/issues/39) |
