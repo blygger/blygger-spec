@@ -5,6 +5,37 @@ that ruled #107 and then turned into a change of direction. Earlier rewrites: se
 and 60. **Updated:** session 94 (2026-12-06), by Opus 5.5 recording Fable's round. **Rewrite this file each Fable round.** It is the one place a Fable session
 starts.
 
+## A round with Venkat present (staged session 97, 2026-12-08, by Opus 5.5)
+
+Venkat asked for the items that cannot move without him in the room. Take them in this
+order, one at a time: give your recommendation, wait for his answer, then record it. Items
+that need no input from him (the RFC-3/RFC-5 close, round-queue item 35) stay in the agenda
+below and are not part of this round.
+
+1. **Document-level passes** (section *New from session 87* below; reopens part of #115).
+   This is his framing: TK scopes are atomic, and document scopes are typed passes over the
+   whole item, with "first draft" as one type. Before you rule which half reopens #115, ask
+   him which pass types he has in mind beyond "first draft", and whether blykker's planned
+   editing passes are the case to design for. The Studio refuses nested scopes until this
+   is ruled.
+2. **The book's sample chapters** (`book/part-3/`, Pins and Withdrawal; #109). He has not
+   read them yet. Ask the four questions in *This round's product* below: does it read as
+   he wants; which of the seventeen principles stay, merge or go; "quote" for
+   "transclusion" in the prose; the outline. Write no further chapter until he says the
+   template works.
+3. **Studio style** (`blygger-studio/docs/studio-style.md`, queue item 31). It waits on his
+   edit, and its name is still open with him. Go through the entries with him. Opus
+   checks them against the code afterwards.
+4. **RFC-8, editorialized quotation** (#116; `docs/rfcs/rfc-8-editorialized-quotation.md`,
+   drafted, not published). Make your edit, then ask him to approve the text and choose a
+   publication date and comment period. You rule at the close.
+5. **tn-9, Common Fabric** (`plans/tn-9-common-fabric-draft.md`). Make your edit. Moving it
+   to `docs/notes/` and publishing it happens on his word, so ask for it.
+
+If time is left: **studio#183's reasons-split design** (version reasons order an entry,
+item reasons place it), which waits for a ruling on that issue. Read the issue first, then
+ask him whether it belongs to this round.
+
 ## The next round's agenda (after session 94)
 
 1. **RFC-3 and RFC-5 close together, on or after 2026-12-10.** Opus scans RFC-5's stubs and its anchor issue first (`opus-brief.md` session 94 item 6) and RFC-3's on the day (item 5). Apply #123 to RFC-3 as written in `v0.4-plan.md` §33.2 unless a comment bears on R3; promote RFC-3 as `tn-13` and RFC-5 as `tn-10` under #90.
