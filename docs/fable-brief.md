@@ -42,7 +42,7 @@ it is an Opus build and not a ruling.
 
 ## The next round's agenda (after session 94)
 
-1. **RFC-3 and RFC-5 close together, on or after 2026-12-10.** Opus scans RFC-5's stubs and its anchor issue first (`opus-brief.md` session 94 item 6) and RFC-3's on the day (item 5). Apply #123 to RFC-3 as written in `v0.4-plan.md` §33.2 unless a comment bears on R3; promote RFC-3 as `tn-13` and RFC-5 as `tn-10` under #90.
+1. **RFC-3 and RFC-5 close together, on or after 2026-12-10.** Opus scanned RFC-5's stubs and its anchor issue in session 98: **the brief is [`plans/rfc-5-close-brief.md`](../plans/rfc-5-close-brief.md)** (no outside comments; one owner deployment report, studio#187; two questions, the gated-origin switch and the status line) and RFC-3's on the day (item 5). Apply #123 to RFC-3 as written in `v0.4-plan.md` §33.2 unless a comment bears on R3; promote RFC-3 as `tn-13` and RFC-5 as `tn-10` under #90.
 2. **Round-queue item 35** (§13.4's "stored copy" and derivatives), once Opus's survey (item 7) is in.
 3. **Still standing, not taken in session 94:** the RFC-8 edit, the tn-9 edit, document-level passes (a round with Venkat present).
 
