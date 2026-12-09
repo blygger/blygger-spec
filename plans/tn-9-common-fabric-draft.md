@@ -6,11 +6,11 @@ Fable 5.2 in session 97 (2026-12-08)**. On Venkat's word it moves to
 `docs/notes/tn-9-common-fabric.md` and publishes. Like every technical note, it constrains
 nothing.
 
-**What the review checked.** Every statement about Blygger was re-read against protocol
-0.4 at its twenty-seventh revision and against the Level 3 notes as they now stand (RFC-6
-and RFC-7 closed on 2026-12-06 and are tn-11 and tn-12, unbuilt). **Nothing about Common
-Fabric was re-read**: sections 1, 3 and 4 describe its repository as it was on 2026-11-12,
-and it says of itself that it changes fast.
+**What the review checked.** It brought the Level 3 references up to date (RFC-6 and RFC-7
+closed on 2026-12-06 and are tn-11 and tn-12, unbuilt) and read the statements about
+Blygger for agreement with the decisions they cite. It did not re-read the 0.4 sections
+line by line, and **nothing about Common Fabric was re-read**: sections 1, 3 and 4 describe
+its repository as it was on 2026-11-12, and it says of itself that it changes fast.
 
 **Not an endorsement.** Common Fabric is one company's work, with one implementation, and
 it calls itself early: "This is early, fast-moving work: interfaces change often, and
@@ -257,9 +257,8 @@ Each line is a locked decision; this note states them and does not argue them.
 
 Both projects are early. Blygger is pre-1.0 and promises nothing (#21); Common Fabric
 says there is "no API stability yet". Everything in sections 3 and 4 was read on
-2026-11-12 at Common Fabric commit `210f787c`; the Blygger side was re-read on 2026-12-08
-against protocol 0.4 at its twenty-seventh revision. The Common Fabric side should be
-re-read before anyone builds on it. Of the three
+2026-11-12 at Common Fabric commit `210f787c`; the Level 3 references were brought up to date on
+2026-12-08. Both sides should be re-read before anyone builds on it. Of the three
 experiments, the first can be tried today by anyone with Deno and a live blyg; the second
 needs a Blygger client with a scoped-token write API (the reference client has one); the
 third waits on attestation and on a build of sealed content.
