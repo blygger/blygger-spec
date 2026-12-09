@@ -1,15 +1,21 @@
-# RFC-6 — Sealed content and permissions: covers on the wire, keys by lock, grants as files
+# TN-11 — Sealed content and permissions: covers on the wire, keys by lock, grants as files
 
-**Request for comments · non-normative · OPEN FOR COMMENT until 2026-11-28 on
-[blyg.blygger.org](https://blyg.blygger.org/t/194zwhh5036j2fxxk5b2hw3m81/) (#66); without a blyg, comment on [blygger-spec#34](https://github.com/blygger/blygger-spec/issues/34) ·
-session 68, 2026-11-12; published session 70, 2026-11-14.** Drafted by Opus 5.5 at Venkat Rao's request from
+**Technical note · formerly RFC-6 · *unbuilt*. No client implements it. By Venkat's
+ruling of session 90 the build waits for robust private items and better CI for complex
+features.** Promoted on 2026-12-08 (session 98) after its comment period closed on
+2026-11-28; the close was ruled in session 94 (decision #122). Comments arrived as stubs of
+the blyg item
+[blyg.blygger.org/t/194zwhh5036j2fxxk5b2hw3m81/](https://blyg.blygger.org/t/194zwhh5036j2fxxk5b2hw3m81/)
+(version 2, pinned) and on
+[blygger-spec#34](https://github.com/blygger/blygger-spec/issues/34); this note is version 3
+of the same item, and section 15 says what the comments changed. Drafted by Opus 5.5 at
+Venkat Rao's request (session 68, 2026-11-12) from
 [`docs/v0.5-plan.md`](../v0.5-plan.md) (the design direction of decisions #101 and #104)
-and the Level 3 research in `plans/l3/` (R1–R7). Published together with
-[RFC-7](rfc-7-payments.md), which depends on it (#104), as Opus's draft on Venkat's word,
-and **edited by Fable 5.2 the same day (session 70, decision #106)**: section 9 opens with
-what that edit ruled, what it changed and what stays open for the comment period. Like a technical note, an RFC
-constrains nothing. When its comment period closes it becomes a technical note (#90), and
-its constructs feed the 0.5 document once they are built and exercised (#21, #43). Written
+and the Level 3 research in `plans/l3/` (R1–R7); published as RFC-6 together with
+[tn-12](tn-12-payments.md) (formerly RFC-7), which depends on it (#104); **edited by Fable
+5.2 the same day (session 70, decision #106)** and revised at the close (#122). Like every
+technical note it constrains nothing; its constructs feed the 0.5 document once they are
+built and exercised (#21, #43), and the first build is a revision trigger (#90). Written
 against protocol 0.4 at its fifteenth revision; no pre-1.0 version promises anything
 (#21).
 
@@ -17,7 +23,7 @@ against protocol 0.4 at its fifteenth revision; no pre-1.0 version promises anyt
 twenty-four questions open. Every choice this draft makes that the plan did not is marked
 *Proposal (Opus)*; a change made at the edit is marked *Fable, at the edit*. Section 9
 lists the items, each with its options, the proposal and a test that would show the
-proposal right or wrong, under a table of where each stands after the edit. Where the draft departs
+proposal right or wrong, under a table of where each stands at the close. A change made at the close is marked *at the close (#122)*. Where the draft departs
 from the plan, it says so and why (section 9 items 12, 23 and 24, and section 11).
 
 ## Summary
@@ -72,7 +78,7 @@ Venkat opened Level 3 in session 64 (#99): privacy, encryption and paid access, 
 protocol version 0.5. The session-66 round chose the first feature (#101): encrypted
 content on the wire as static files, and permission to read it granted by rule, by a
 person, or by a person's delegate. Payment is one more ground for a grant and is
-[RFC-7](rfc-7-payments.md).
+[tn-12](tn-12-payments.md).
 
 The use case (plan §1): ordinary information sharing inside an organisation, **with no
 assumed structure**. Anybody can publish to the eligible population or any segment of it,
@@ -89,10 +95,10 @@ and what goes to a person as an exception.
 - **Redaction is a main case**: a phrase inside a sentence, sealed to a narrower group
   than the sentence around it.
 
-What the existing text already rules out, and this RFC keeps (RFC-5 section 10, #93):
+What the existing text already rules out, and this note keeps (RFC-5 section 10, #93):
 per-reader bytes within one origin under any gate (C2, refused); split-horizon origins.
 What it keeps open as client territory: a redacted wire with a fuller rendition off the
-mount (C1). This RFC is the shape #93 named as where the Level 3 round starts: **C3,
+mount (C1). This note is the shape #93 named as where the Level 3 round starts: **C3,
 encrypted static content**.
 
 ## 2. Vocabulary
@@ -291,7 +297,7 @@ What follows:
   compares the decrypted plaintext it holds. Nobody needs a clear hash of sealed text.
 - **An entry key is per content, not per version.** A key bought or granted for an entry
   at version 3 still opens it at version 4 if the entry was carried. Corrections to the
-  clear text cost a reader nothing (RFC-7 recommends that corrections to sealed text be
+  clear text cost a reader nothing (tn-12 recommends that corrections to sealed text be
   free too).
 - **Stealth edits stay detectable.** A changed `ct` under the same `version` is §13.3's
   stealth edit, detectable by anyone, because ciphertext is produced once per content and
@@ -311,7 +317,7 @@ sealed**, member by member:
 | `content_md`, `content_html`, `content_hash` | clear; covers and clear text only | Level 2 display and the feed (#4) |
 | `transclusions[]`, `links[]`, `forked_from`, `generated[].sources[]` **identities** (`origin`, `id`, `version`) for a reference made in clear text; `stub_of` always | clear | Mentions verify (§15.4) and staleness works only if a stranger can read them. A stub is a public response to its target; a response whose target must stay secret is not a stub |
 | Any reference member that **carries words**: `selector`, `cited.excerpt`, `cited.author`, a directive's label | inside the plaintext when the quote or link sits in sealed text | These are sealed words in another field (R4 §3 item 1) |
-| A reference made only inside sealed text | **the publisher's choice, per reference**: clear, or inside the plaintext *(Fable, at the edit)* | Clear, it verifies and notifies, and tells everyone what the sealed words cite: in a redaction, that can name the thing redacted, and a published reference cannot be taken back. Inside, it sends no mention and nobody outside the audience learns of it. Recommended to clients: **inside for a span, clear for a wholly sealed item** (section 9, item 6) |
+| A reference made only inside sealed text | **the publisher's choice, per reference**: clear, or inside the plaintext *(Fable, at the edit)* | Clear, it verifies and notifies, and tells everyone what the sealed words cite: in a redaction, that can name the thing redacted, and a published reference cannot be taken back. Inside, it sends no mention and nobody outside the audience learns of it. Recommended to clients (revised at the close, #122, on Allethrin's comment): a reference that carries the target's words (a transclusion, a generation source) is **inside for a span and clear for a wholly sealed item**; a bare link is inside in both, since it carries no words and is only ever a notice (§15.5). Before publishing, a client SHOULD show the author the references that will be clear: for a sealed reading list, that list is its membership (section 9, item 6) |
 | `media[]` | media used only by sealed words are listed inside the plaintext; their files are encrypted | A clear image beside a sealed caption publishes the image. Encrypted media: section 3.8 |
 | `generated[]` | entries for clear generated text clear; entries for generated text inside a seal inside the plaintext | `model` and `sources` describe sealed words |
 | `author` | clear | The byline is the publication's face (#11 untouched). A sealed byline is a sealed span in the prose |
@@ -478,7 +484,7 @@ by hand, or homes its locks at a home someone else runs.
   cannot open.
 - **Challenges.** A home MAY answer a request with any HTTP challenge — 401, 402, any
   scheme — and the protocol names none. A reader that cannot satisfy one treats the
-  request as not granted. RFC-7 is how 402 is used.
+  request as not granted. tn-12 is how 402 is used.
 - **A GET with no body is a probe.** It names no recipient, so its answer cannot depend on
   who asks, and **the first answer is the same for everyone in substance**: the same
   challenge, the same offer. *Correction to the plan (§3.7, §8.2, §12.2): it is not
@@ -518,7 +524,7 @@ by hand, or homes its locks at a home someone else runs.
   the recipient while the home's ladder says so (a roster, a paid subscription).
 - **A held key keeps working.** A recipient no longer granted new epochs still holds the
   epoch keys it was given. That is a fact about keys, not a policy, and what a lapsed
-  reader is left with depends on which keys the home handed out (RFC-7 section 5:
+  reader is left with depends on which keys the home handed out (tn-12 section 5:
   holding or on demand).
 - **Whether the past is included** is a lock-to-lock grant from an epoch to the one
   before it, at the home's choice and invisible on the wire.
@@ -620,15 +626,21 @@ When a home withdraws a grant it replaces the grant file with a lapse notice:
 { "for": { "lock": "k7f3m0q9…", "epoch": 2 }, "lapsed": "2026-12-01T00:00:00Z" }
 ```
 
-A conforming reader that finds a lapse notice at a grant path it used SHOULD drop the key
-and the decrypted copies it opened with it, as it drops withdrawn content (§13.4). A plain
+A conforming reader that finds a lapse notice at a grant path it used SHOULD drop the
+key, the decrypted copies it opened with it, and whatever it computed from them: a
+search index, an embedding, a summary, an agent's memory (#122, on Allethrin's
+comment). A reader that derives from sealed plaintext therefore either records which
+entry each derivative came from, or keeps the derivative no longer than the key; an
+aggregate over many items is rebuilt without the lapsed input at its next rebuild.
+Lapse does not reach what the reader has published (section 9 item 14; nothing recalls
+a publication). It drops these as it drops withdrawn content (§13.4). A plain
 404 where a grant used to be is not a lapse — hosts fail — and a reader treats it as a
 fetch failure (§12.3). *Proposal:* a reader rechecks its grant paths when it next opens
 content under that key, and at least as often as it polls the item's origin. This is
 cooperation, said as such: it is what makes "rental" in a terms document mean something
 among conforming clients, and a non-conforming reader keeps what it holds. A home that
 gives subscribers epoch keys and means them to keep what they paid for simply never
-writes a lapse notice for past epochs (RFC-7 section 5).
+writes a lapse notice for past epochs (tn-12 section 5).
 
 ## 6. Identity
 
@@ -662,11 +674,11 @@ item 10). What it found:
    origin.** In shape B the house reads every grant. That is the same answer for the same
    reason (the origin is the accountable party), and a member who needs their own key
    needs their own origin, exactly as one who needs their own withdrawals does. tn-3
-   section 5 should say so when this RFC closes.
+   section 5 should say so once this note is built.
 2. **#35's signature proof covers only the cover.** #35 proves authorship by a detached
    signature over `content_hash`, and `content_hash` covers what a keyless reader reads.
    A signature over a sealed item's `content_hash` says nothing about the sealed words.
-   *Proposal for tn-2, not for this RFC:* a signed digest over `content_hash` followed by
+   *Proposal for tn-2, not for this note:* a signed digest over `content_hash` followed by
    each entry's `commit` in document order covers the whole version, since each
    commitment binds its content. Nothing on the wire changes; tn-2 defines what is
    signed.
@@ -674,15 +686,16 @@ item 10). What it found:
    identity merges without a verified claim.
 4. **#52 forbids a manifest key and `.well-known` for auth**, meaning the write surface:
    how a tool discovers and authenticates to a studio. Two things here are near it:
-   - **The home URL sits in each wrap, not the manifest**, and is not discovered through
-     `.well-known`. That is clear of #52's invariant 2 on any reading.
-   - **The origin's `encryption_key` is in the manifest.** It is not an auth construct:
-     it grants nothing, authenticates no one to anything, and is useless to a tool
-     wanting to publish. It is a public key for receiving confidential bytes, and it is
-     authenticated the only way anything is in this protocol, by being served from the
-     origin. The reading this draft takes is that #52's line is about the write surface
-     and does not reach it. **That is a reading of a locked decision, so it is Fable's**
-     (four-question test, Q3).
+
+    - **The home URL sits in each wrap, not the manifest**, and is not discovered through
+      `.well-known`. That is clear of #52's invariant 2 on any reading.
+    - **The origin's `encryption_key` is in the manifest.** It is not an auth construct:
+      it grants nothing, authenticates no one to anything, and is useless to a tool
+      wanting to publish. It is a public key for receiving confidential bytes, and it is
+      authenticated the only way anything is in this protocol, by being served from the
+      origin. The reading this draft takes is that #52's line is about the write surface
+      and does not reach it. **That is a reading of a locked decision, so it is Fable's**
+      (four-question test, Q3).
 
 ## 7. What is public, and what this does not protect
 
@@ -743,6 +756,7 @@ full checklist; these are its answers under this design.
 | §13.3 stealth edits | Detectable by anyone (section 3.6) |
 | §13.4 retention | Gains lapse as a retention event (section 5) |
 | §13.5 curation display | A holder displaying an imported sealed item in a public hopper page publishes it. Client policy: display the cover |
+| §13.5, §12.1 step 7 (hoppers) | Unchanged. A hopper is never sealed and no sealed construct names one. A hopper shown only to a group is the client's own presentation: no hopper feed, no entry in `hoppers`, no public page. To share a set with a group across clients, publish a sealed item (#122) |
 | §14 | Gains the disclosures of section 7 |
 | §15.4 verification | Works on clear references; a receiver classifying a repost reads the cover (item 13) |
 | §16.8 never | No follower graph: wrapped keys name locks, grants sit at unguessable paths, the live answer is never an oracle |
@@ -755,40 +769,43 @@ or at the close. Each states the options, the proposal and a **test**: the check
 would show the proposal right or wrong. Items 1–24 are the plan's §9, in its order; items
 25–27 were new in the draft; item 28 was added at the edit.
 
-### Where each item stands after the edit (Fable 5.2, session 70, decision #106)
+### Where each item stands at the close (#122)
 
-A ruling made at the edit is the position the comment period argues with, not a closed
-question: the close revises it in the light of what was said (#90). "Stands" means the
-proposal is the position; "open" means the edit did not rule, and says what would.
+The edit (Fable 5.2, session 70, decision #106) ruled most items and left the rest to the
+comment period. The close (session 94, 2026-12-06, decision #122) revised three items on
+Allethrin's comment (6, 14, 15), confirmed or fixed the four the probe was waiting on (2,
+3, 4, 11 with 28), and carried three that drew no comment as "stands, unexercised", each
+with the evidence that would settle it (18, 20, 22). Every other row is as the edit left
+it.
 
-| Item | After the edit |
+| Item | At the close |
 |---|---|
 | 1, 23 Second hash, `sealed_hash` | **Ruled as proposed**: no hash of sealed text anywhere in the clear. A hash an outsider can test a guess against is not an integrity feature |
-| 2, 19 Commitment | **Ruled as proposed**. The probe confirms the two-key case is rejected |
-| 3 Algorithms; the conformance-cost criterion | Suite: **stands, open until the probe** has run it in a browser, a Worker, Go and Python. Criterion: **ruled, option (a)**. §3's paragraph on what conformance costs describes a reader that does not decrypt, and stays true of it: such a reader ignores `sealed`, shows covers and compares commitments as strings. A reader that decrypts holds its platform's cryptography library, and the 0.5 text will say so. One suite, chosen because browsers have it, is what keeps that cost the same for every client |
-| 4 Padding | **Stands**; the bucket sizes are open to the probe's measurements |
+| 2, 19 Commitment | **Ruled; confirmed by the probe**: a real two-key AES-GCM ciphertext is rejected in every runtime (R8 finding 2) |
+| 3 Algorithms; the conformance-cost criterion | **Ruled as proposed at the close** (#122): AES-256-GCM; HPKE base mode with DHKEM(X25519, HKDF-SHA256), HKDF-SHA256, AES-256-GCM; HKDF-SHA-256; SHA-256; no negotiation; `alg` reserved. R8 ran it without flags in Node, Chromium, WebKit, workerd and Python, and its HPKE composition interoperates both ways with OpenSSL's; Go and Firefox are an acceptance check of the first build. Criterion: **ruled at the edit, option (a)**: a reader that does not decrypt stays standard-library; a reader that decrypts holds its platform's cryptography library, and the 0.5 text will say so |
+| 4 Padding | **Ruled at the close** (#122): a 256-byte floor, powers of two to 4 KiB, Padmé (Nikitin et al., 2019) above 4 KiB. Revisable until the first sealed entry is published, since the `blyg-seal-v1` label binds it. *Test:* a table of lengths and bucket sizes, matched by two implementations |
 | 5 Selector | **Ruled as proposed** |
-| 6 What stays clear | **Ruled with one change**: a reference made only in sealed text is clear or inside at the publisher's choice, with no default on the wire. The draft's "clear by default" would have had a redaction publish, in `links[]`, the identity it redacts. Recommended to clients: inside for a span, since a span exists to hide something in a public text and what it cites is the likeliest thing hidden; clear for a wholly sealed item, since that is a publication to a narrower audience and its use of other people's words is the case #44's reasoning on notification speaks to. `stub_of` is always clear |
+| 6 What stays clear | **Revised at the close on Allethrin's comment** (#122): the wire rule is unchanged (a reference made only in sealed text is clear or inside at the publisher's choice, no default on the wire; `stub_of` always clear). The client recommendation now splits by relation: a reference that carries words is inside for a span and clear for a wholly sealed item, a bare link is inside in both, and the author is shown before publishing which references will be clear (section 3.7) |
 | 7 Lock ids visible | **Ruled as proposed, for a different reason.** The draft said a home's URLs are per lock; they are not, a home serves many. The reason is that a reader who holds nothing must be able to name the lock it is asking for |
 | 8 Index and feed | **Ruled as proposed** |
 | 9 Pins | **Ruled as proposed** |
 | 10 Carve-out; #52 | **Ruled as proposed.** #52's line is about how a tool finds and authenticates to a studio's write surface. A key for receiving confidential bytes authorises nothing, and is authenticated as everything here is, by being served from the origin |
-| 11 Grant paths | **Stands**, with the lock-to-lock epoch made explicit (section 3.10); two implementations agreeing is the test |
+| 11 Grant paths | **Ruled at the close** (#122), with the encodings required: every variable-length field in an AAD or MAC input is length-prefixed (2-byte big-endian); the epoch is 4 bytes big-endian; a wrap's `key` is nonce, ciphertext, tag (60 bytes); base32 is RFC 4648, lowercase, unpadded; HKDF output is 16 bytes for a path and 32 for the request key; `at` is RFC 3339 UTC to the second; the salt is the exact string in the wrap's `home`; a grant's HPKE `info` is `"blyg-grant-v1" ‖ len ‖ subject`. The section with test vectors is held with the build (Venkat, session 90) |
 | 12 The oracle | **Ruled with a change**: section 3.11's rule, resting on item 28 |
 | 13 Mentions | **Ruled as proposed**, for clear references |
-| 14 Generation, forks, display | **Ruled as proposed** (client policy), with the mechanics of a kept seal stated (section 8, §5.6 row) |
-| 15 Lapse | **Ruled as proposed**: SHOULD, cooperation, said as such |
+| 14 Generation, forks, display | **Revised at the close on Allethrin's comment** (#122): a default never widens a source's audience. One nested layer per sealed source, or one layer where the author says one audience contains the other; refuse and ask where the author holds no lock (section 9, item 14) |
+| 15 Lapse | **Revised at the close on Allethrin's comment** (#122): lapse reaches what the reader computed from the plaintext (search index, embedding, summary, agent memory), not only the copy it stored; still a SHOULD, still cooperation (section 5). The same question for withdrawal at Level 2 is deferred to a survey |
 | 16 Post-quantum | **Ruled as proposed**: disclose, reserve `alg` |
 | 17 Conformance | **Stands**; the clauses are written when the constructs are built (#21) |
-| 18 `about` | **Stands**; the cap is open to implementers' answers (section 10) |
-| 20 The pass | **Stands**; whether readers without an origin are a real population is section 10's first question |
+| 18 `about` | **Stands, unexercised** (#122): optional, 300 code points, plain text, never a title. Settled by the first agent that must decide from `about`-else-cover on real sealed entries; the cap moves only if that agent shows it too short |
+| 20 The pass | **Stands, unexercised** (#122). Settled by the first seller whose subscribers hold no origin. PAtwater's Substack case is exactly that population, so the pass stays in the design |
 | 21 Epochs | **Ruled as proposed** |
-| 22 Terms | **Stands, and is not split out.** The item and manifest uses stay in this RFC until the close, so the construct is argued once |
+| 22 Terms | **Stands, unexercised, and is not split out** (#122): it stays here, designed once. Trigger for moving the item and manifest uses into 0.4 §16: a publisher or client asks to state a licence on public content |
 | 24 Request shape | **Stands**, with `proof` added (item 28) |
 | 25 Partial quotes | **Ruled as proposed**: whole covers only |
 | 26 Home document | **Ruled as proposed** |
 | 27 Reveal | **Ruled with a change**: an entry member `revealed`, not a reserved lock id (section 5) |
-| 28 Request proof | **New, ruled at the edit**; the MAC's exact input is open to the probe |
+| 28 Request proof | **Ruled at the edit; works as written once item 11's encodings are fixed** (#122). Its five-minute window is exercised at the build |
 
 ### Wire shape
 
@@ -842,7 +859,11 @@ proposal is the position; "open" means the edit did not rule, and says what woul
 **6. What stays clear.**
 - *Proposal:* section 3.7's table: references and counters clear, words sealed, a clear
   note never reproduces sealed content. *At the edit:* a reference made only in sealed
-  text is the publisher's choice, clear or inside (see the table above).
+  text is the publisher's choice, clear or inside (see the table above). *At the close
+  (#122), on Allethrin's comment:* the recommendation to clients splits by relation. A
+  reference that carries the target's words is inside for a span and clear for a wholly
+  sealed item; a bare link is inside in both; the author is shown, before publishing,
+  which references will be clear (section 3.7).
 - *Test:* every row of R4's audit table has an answer under the proposal, and no member
   that carries a target's words is clear when the words are sealed.
 
@@ -905,18 +926,28 @@ proposal is the position; "open" means the edit did not rule, and says what woul
 - *Test:* a sealed stub of a public item verifies on a 0.4 receiver unchanged.
 
 **14. Generation, forks and display across a boundary.**
-- *Proposal:* client policy, as #93 F3 treated quoting across an enterprise boundary.
-  The reference client's defaults, recommended to others: a generator's output from a
-  sealed source is sealed under the narrowest lock among its sources unless the author
-  says otherwise; a fork of a sealed item keeps the seal; a hopper page displays a sealed
-  import's cover.
-- *Test:* none; revisit if two clients disagree in a way a reader can see.
+- *Ruled at the close (#122), on Allethrin's comment.* Client policy, as before. **A
+  default never widens a source's audience.** A generator's output from sealed sources is
+  sealed so that only a reader who could open every sealed source can open it: one nested
+  layer per sealed source (section 3.5), each wrapped under the locks its source was
+  wrapped under, as far as the author holds them. An author who knows one audience
+  contains another may say so and use one layer. Where the author holds no lock for a
+  source, or prefers not to choose, the client refuses and asks. A fork of a sealed item
+  keeps the seal; a hopper page displays a sealed import's cover.
+- *Test:* two sources under unrelated locks, and no reader holding only one of the keys
+  can open the output.
+- *Replaced:* the draft's "sealed under the narrowest lock among its sources". Section
+  3.5 says locks are independent and "more restrictive" is not something the protocol
+  checks, so for two unrelated locks there is no narrowest one, and either guess shows one
+  source's words to the other source's audience. Each nested layer costs about 700 bytes
+  (R8 finding 4).
 
 **15. Revocation as a retention event.**
 - *Proposal:* yes, SHOULD, cooperation; the lapse notice of section 5; a 404 is not a
   lapse; recheck on next open and at least as often as polling. A reader holding a lock
   key whose later epochs lapse keeps earlier epochs unless the notice names them.
-- *Test:* a conforming reader drops a lapsed entry's plaintext and shows the cover.
+- *Test:* a conforming reader drops a lapsed entry's plaintext, shows the cover, and a
+  search for a phrase from the lapsed text finds nothing (revised at the close, #122).
 
 **16. Post-quantum.**
 - *Options:* require a hybrid KEM now; disclose and reserve `alg`.
@@ -960,7 +991,7 @@ proposal is the position; "open" means the edit did not rule, and says what woul
 
 **22. Terms.**
 - *Proposal:* the member is `terms` (`rights` reads as a grant of rights, `license` fails
-  NDAs); a `{url}` target MAY carry `sha256`; the item and manifest uses stay in this RFC,
+  NDAs); a `{url}` target MAY carry `sha256`; the item and manifest uses stay in this note,
   so the construct is designed once, and Fable may rule them apart early as a 0.4
   revision, since they are useful at Level 2 today.
 - *Test:* the construct reads correctly for CC BY on a public blyg, an NDA on a lock and a
@@ -973,7 +1004,7 @@ proposal is the position; "open" means the edit did not rule, and says what woul
 **24. The request's shape.**
 - *Proposal:* section 3.11: POST to `{home}l/{lock}` or `{home}e/{commit}` from the home
   document's templates, body `{recipient, note?, evidence?}`.
-- *Test:* the worked example of RFC-7 section 4 runs end to end against it.
+- *Test:* the worked example of tn-12 section 4 runs end to end against it.
 
 ### New in this draft
 
@@ -1003,14 +1034,14 @@ proposal is the position; "open" means the edit did not rule, and says what woul
   secret the home and the recipient already share for grant paths.
 - *Ruled:* (c), section 3.11. It needs nothing the suite lacks (X25519, HKDF, HMAC), it
   proves nothing to a third party, and it lets a home answer its own members at once,
-  which on-demand subscriptions need (RFC-7 section 5).
+  which on-demand subscriptions need (tn-12 section 5).
 - *Open:* the exact bytes under the MAC and the clock window.
 - *Test:* a request with a valid proof is answered live; the same request with the proof
   of a different key, or one six minutes old, is answered as an unproven request.
 
 ## 10. Questions for implementers
 
-1. **Readers without an origin.** Is this a real population for you? RFC-7 depends on the
+1. **Readers without an origin.** Is this a real population for you? tn-12 depends on the
    answer: the pass exists for it.
 2. **Homes.** Would you run one home per organisation, one per node, or use someone else's?
 3. **Evidence.** What would your ladder want to see: sign-on tokens, rosters, signed
@@ -1054,18 +1085,18 @@ Recorded because each will be proposed.
 
 ## 12. Relation to other documents
 
-- [`docs/v0.5-plan.md`](../v0.5-plan.md): the direction this RFC turns into a design.
-  Where they differ, this RFC says why (items 12, 23, 24, 26).
-- [RFC-7](rfc-7-payments.md): payments. It adds no wire construct; it uses the request
-  endpoint, challenges, the pass, epochs, `about` and terms from this RFC.
+- [`docs/v0.5-plan.md`](../v0.5-plan.md): the direction this note turns into a design; its section 14 records the close (#122).
+  Where they differ, this note says why (items 12, 23, 24, 26).
+- [tn-12](tn-12-payments.md), formerly RFC-7: payments. It adds no wire construct; it uses the request
+  endpoint, challenges, the pass, epochs, `about` and terms from this note.
 - `plans/l3/` R1–R7: the research. R4's audit is section 8's checklist; R7's worksheet
   dispositions are proposed in section 13.
-- [RFC-5](rfc-5-enterprise-deployment.md) (to become tn-8): one audience per origin, the
-  C1/C2/C3 classification this RFC starts from.
-- [tn-3](../notes/tn-3-groups-and-aggregation.md): groups; gains the second test of
+- [RFC-5](../rfcs/rfc-5-enterprise-deployment.md) (to become tn-10): one audience per origin, the
+  C1/C2/C3 classification this note starts from.
+- [tn-3](tn-3-groups-and-aggregation.md): groups; gains the second test of
   section 6.1.
 - tn-2 (identity, unwritten): gains the signed-digest proposal of section 6.1.
-- RFC-4 (responding from anywhere, unwritten): its handler gains a `redeem` verb (RFC-7
+- RFC-4 (responding from anywhere, unwritten): its handler gains a `redeem` verb (tn-12
   section 6).
 
 ## 13. R7's worksheet, with dispositions proposed
@@ -1095,19 +1126,49 @@ disposition for each. *All are proposals (Opus).*
 | Host observes who fetches what | Request logs, and grant-path fetches at the home | **Disclose** |
 | Compromised studio reads, publishes, adds itself to locks | It holds the keys | **Out of scope** (client security), disclosed |
 | Lost keys | A pin is kept and unreadable | **Disclose** (item 9) |
-| Third-party home operator | Holds lock keys, reads everything under them, sees requests | **Disclose** (RFC-7 section 9) |
-| Payment processor, routing nodes | Rail-specific | **Out of scope**, rail by rail (RFC-7 section 9) |
+| Third-party home operator | Holds lock keys, reads everything under them, sees requests | **Disclose** (tn-12 section 9) |
+| Payment processor, routing nodes | Rail-specific | **Out of scope**, rail by rail (tn-12 section 9) |
 
 ## 14. What happens next
 
-The two RFCs were published together on blyg.blygger.org on 2026-11-14, with a comment
-period to 2026-11-28 (#66, #104) and a `blygger-spec` issue each for people without a
-blyg (#34, #35). Fable edited both the same day (decision #106; the table at the head of
-section 9 says what was ruled and what is open), published as version 2 of each item;
-any later edit is a new version too. At the close the rulings are
-revised and the RFC is promoted as a technical note (#90). Then the build order, to be
-confirmed at the close (plan §11): the envelope and spans with keys handed over by hand
-(this alone exercises a Level 3 construct and opens the 0.5 document); origin keys,
-the home document and grant files; the request endpoint and ladder; lock-to-lock grants
-and epochs. Each step is usable without the next. A throwaway probe (R8) runs before the
-close only on Venkat's word.
+The comment period closed on 2026-11-28, and the close was ruled in session 94 (decision
+#122; reasoning in `v0.5-plan.md` section 14). This note is unbuilt. By Venkat's ruling of
+session 90 the build waits for robust private items and better CI for complex features;
+the promotion did not wait for it (#122). The intended build order is unchanged, and
+carries no date: the envelope and spans with keys handed over by hand (this alone
+exercises a Level 3 construct and opens the 0.5 document); origin keys, the home document
+and grant files; the request endpoint and ladder; lock-to-lock grants and epochs. Each
+step is usable without the next. The encodings section with test vectors (item 11) is
+written with the first build, and that build is a revision trigger for this note (#90).
+
+## 15. Comments received, and what changed
+
+Comments were read at the close (session 94, 2026-12-06). Nobody answered the questions
+for implementers in section 10 directly.
+
+**Allethrin** (Ben Mayhew, who runs the blyg-atlas reader), on
+[blygger-spec#34](https://github.com/blygger/blygger-spec/issues/34#issuecomment-7241211915),
+2026-11-28, made three points, and each changed the text:
+
+- *Item 14:* "the narrowest lock among its sources" is undefined when neither source's
+  audience contains the other, and either guess shows one source's words to the other's
+  audience. The default is now one nested layer per sealed source, or refuse and ask; his
+  proposed test is item 14's test (section 9, item 14).
+- *Lapse:* a summary, an embedding or an agent's memory can keep the words as surely as a
+  cached copy. Lapse now reaches whatever the reader computed from the plaintext (section
+  5, item 15). His second half, the same hole in §13.4's withdrawal rule at Level 2, is
+  deferred: it is a rule for every 0.4 reader, and is ruled after a survey of what readers
+  keep.
+- *References in sealed text:* recommending "clear" for a wholly sealed item publishes a
+  sealed reading list's whole membership in its links. The recommendation now splits by
+  relation, and the author is shown which references will be clear (section 3.7, item 6).
+
+**PAtwater**
+([blyg.pioneeringspirit.xyz, 2026-11-23](https://blyg.pioneeringspirit.xyz/t/7cz6jszz91z5cvj7v0fq238eb8/))
+stubbed this note's use case and proposed sealed content with payments as an alternative to
+Substack. **Venkat Rao** replied
+([venkateshrao.com, 2026-11-23](https://venkateshrao.com/blyg/t/2a35qt35fwh21tek29g4atsvx2/))
+with his lean: agent-delegated peer-to-peer micropayments and a capped budget split by
+reading. Both support the use case and tn-12's assumptions; PAtwater's case, paid
+subscribers who are readers and not publishers, is the population the pass (item 20) is
+for.

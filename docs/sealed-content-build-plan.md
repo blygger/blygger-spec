@@ -274,7 +274,14 @@ Plaintext never enters public search, the Agentic feed's shared surfaces or any 
    arrives as a lock with a roster; group-scoped tokens with it.
 4. **Lock-to-lock grants and epochs** (§3.12), rotation, lapse notices (§5).
 
-RFC-7 (payments) rides on Phase 3's endpoint and adds no studio wire.
+*Constraint for Phase 3 (#122(e)):* a hopper is never sealed. A hopper shown only to a
+group is the studio's own presentation: no hopper feed, no entry in the manifest's
+`hoppers`, no public page. A set shared with a group across clients is published as a
+sealed item (a thread whose sealed text holds the links or quotes). Session 83's "a
+notebook shared with a group is a hopper whose visibility is a group" stands as the
+studio's view only.
+
+tn-12 (payments, formerly RFC-7) rides on Phase 3's endpoint and adds no studio wire.
 
 ## 5. Open questions, for the build or the close
 
@@ -283,7 +290,11 @@ RFC-7 (payments) rides on Phase 3's endpoint and adds no studio wire.
 2. Encrypted media (§3.8) in Phase 1 or later? Recommended later: text first, media
    refused inside a seal until then.
 3. TK over sealed sources (item 14, client policy): output is sealed under the same locks
-   by default, or refused?
+   by default, or refused? **Answered at the close (#122): both, in that order.** One
+   nested layer per sealed source under the locks it was wrapped under, as far as the
+   author holds them (one layer if the author says one audience contains the other);
+   refuse and ask where the author holds no lock. A default never widens a source's
+   audience (tn-11 section 9, item 14). Recorded as an answer, not scheduled work.
 4. Whether a reader studio decrypts in the Worker (proposed: the owner's own Worker is the
    owner's machine) or also offers browser-only decryption for readers who distrust their
    host (§7's disclosure).
