@@ -7,6 +7,28 @@ Per-session development log. Non-skippable: every coding session appends an entr
 > historical and are **not** retroactively edited: sessions before 6 correctly say
 > `ygg` because that was the name at the time.
 
+## Session 98 (continued) — 2026-12-09 — coauthor's chat and queue live on the VM; inbox job; the lidar post published
+**Model:** Opus 5.5 · **Time:** ~2026-12-08 23:15 – 2026-12-09 17:50 PT, with a pause · **Committed:** yes (coauthor, vgr-blyg, spec) · **Deployed:** coauthor to `coauthor.exe.xyz` three times; two posts published on venkateshrao
+
+**What & why:**
+1. **Coauthor gets a chat and a ticket queue** (Venkat: a web interface, local or behind a password on the VM, simple commands, context awareness, Sonnet for tests, an empty voice file, tickets in a queue). Built as coauthor `3ce0bd8`, recorded in its `docs/design.md` §13:
+   - `/app`: chat plus a ticket list; `/write`, `/copyedit`, `/tickets`, `/cancel`, `/context`, `/use`, `/help`, and free text through a Sonnet router;
+   - one compact system prompt per call: rules and syntax (`prompts/`), the blyg's manifest and `/capabilities`, voice, house style, recent items, the job;
+   - local mode on `127.0.0.1:8765` with a one-time link and `claude -p` models; host mode behind a scrypt password; a $5 daily circuit breaker (exe.dev policy 7);
+   - `vgr-blyg` (`c8ce7c1`): `voice/voice.md` is a comment-only placeholder, so the default voice applies; `voice` may name a list (room for a `soul.md`).
+   Live Sonnet tests found a doubled `impyrt` prefix in `write` (fixed).
+2. **Deployed to the VM and signed in.** The password is generated into `Code/.env.keys` as `COAUTHOR_PASSWORD_VENKATESHRAO`, and only its hash is on the VM. **I printed the first one in chat; Venkat had it rotated at once** (memory `never-print-generated-secrets`: secrets go straight to the file, never the chat). The old one is refused, the new one works.
+3. **The first live draft:** `/write 3 elephant jokes` → `44b1snhrpsnvhmd1vczmb0vtwp`, a fragment, $0.01. Venkat said "go all the way to publish"; coauthor cannot (its grant is `owner:read owner:draft`), so I published it from Venkat's studio tab. The public page carries the generated marker, and the draft's comment stayed private.
+4. **"Can the coauthor not publish?"** No, by design: tn-6 §5.6 item 2 ties the byline to the token's scope, and a publish-scope token is the M5 future (agent byline with `operator`). Option offered: an owner-commanded `/publish` with `owner:publish`, whose byline consequence is a protocol question. Venkat agreed to keep it as it is for now; the question goes to Fable.
+5. **The inbox job** (coauthor `f63f3fe`, `cca820a`). The phyint lab agent left `inbox/2026-12-09_lidarcam/` (post, brief, eight media files) and Venkat asked coauthor to "Copyedit, polish and post, and link to previous post on lidar". Coauthor had no inbox reading and no media upload, so: `/inbox` lists entries and `/inbox <entry> <instructions>` pulls the blyg folder, finds related items by the instructions' content words, polishes, and code refuses any change to a number, a `media/` reference or a comment; comments move above the one `[TK]impyrt=` span (no model named: the drafting agent's is unknown); images go up inline and revision-conditional; video and sound are left out with a note. 48 tests. I read all six images (bench, meter and plots only) before the inbox went to git.
+   - The run: draft `5h870ecavkk2mnv24vy1jjnppn` (thread), six images uploaded, linked "Robotics with LIDAR" (`5vgtdm88v6cnpyxqfsxxshbqt2`, which ends "I'll write a separate full post about this"), $0.055. I read it and published it. On the public page logged out: images, link and numbers present, generated marker on, no comments.
+   - Found: the model asked the owner to upload the images that code had just uploaded; the prompt now says code does it (`cca820a`). The 24-second clip was left out: the studio takes images only, and the mp4 is gitignored in the blyg folder.
+6. **ROADMAP row 190, small video clips in R2** (Venkat): video types and a size cap, byte-range (206) serving (Safari and iOS need it), a `<video>` render with a link fallback, coauthor uploads and a `coauthor sync`. Est. 3. Open: receivers unwrap `<video>` today, and §5.4 may want a sentence (shared with row 169).
+
+**State after:** coauthor `cca820a` live on `coauthor.exe.xyz`, grant to 2027-01-08; both posts live on venkateshrao. PR 228 still waits on Kyle's review.
+
+**Open:** the `/publish` question for Fable (added to `fable-brief.md`); local mode is untested against a real grant; voice not written; coauthor's own next steps are design §12 (revise, MCP, CLI, media sync, ledger); row 190.
+
 ## Session 98 — 2026-12-08 — 0.78.1 released; tn-9, tn-11 and tn-12 published; Studio style checked; 0.79.0 is PR 228
 **Model:** Opus 5.5 · **Time:** ~21:03–23:10 PT · **Committed:** yes (spec, org, studio) · **Deployed:** studio 0.78.1 to venkateshrao, PI and blyg.blygger.org, then migration 0069 on all three; blygger.org twice; tn-9, tn-11, tn-12 and the 0.78.1 announcement on blyg.blygger.org
 

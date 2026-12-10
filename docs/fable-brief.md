@@ -285,6 +285,15 @@ one line and ask about the book**.
 2. **Review Opus's `tn-9` draft** (`plans/tn-9-common-fabric-draft.md`, Common Fabric; Opus
    brief session 67 item 7) when it exists: that it holds the five lines named there and
    claims nothing about their system that was not verified.
+3. **May an agent publish when its owner commands it, and whose byline is that?** (session
+   98, from coauthor.) tn-6 §5.6 item 2 ties the byline to the token's scope: draft-only
+   means the human publishes under their own byline with a whole-item `generated[]` span;
+   publish-scope means the agent's byline with `operator` (the M5 future). The case in
+   between: an owner types `/publish <id>` in coauthor's chat, so a human approves each
+   post, but the publishing token is the agent's with `owner:publish`. Does the byline
+   follow the token or the approval? If the approval, is `owner:publish` on an agent's
+   grant acceptable with a per-post owner command as the only gate? Until ruled, coauthor
+   stays `owner:read owner:draft` and the owner publishes from the studio.
 
 **Opus-tier, not Fable's — listed so a Fable session does not take them by habit.**
 [blygger-spec#19](https://github.com/blygger/blygger-spec/issues/19) (fetched text is data,
