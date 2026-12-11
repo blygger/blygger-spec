@@ -17,17 +17,25 @@ rmSync(dir, { recursive: true, force: true });
 const put = (p, t) => { mkdirSync(dirname(join(dir, p)), { recursive: true }); writeFileSync(join(dir, p), t); };
 put("blyg.json", m.text);
 const fetchedOrigin = m.url.replace(/blyg\.json$/, "");
-// §6.1: the manifest's feed, items, item and pin locate the surface, resolved against the
-// manifest's URL; a key that is absent keeps the fixed path under the origin, as before. item
-// and pin are RFC 6570 level-1 templates, expanded before resolving so that new URL() never
-// sees (and percent-encodes) the braces. The snapshot is still written in the fixed layout,
-// which is what checkSite() reads.
+// §6.1: the manifest's feed, items, item and pin locate the surface; a key that is absent means
+// its fixed path. Present or not, the value is resolved against the fetched origin (the
+// manifest's URL minus its file name), so one base serves every key. item and pin are RFC 6570
+// level-1 templates, expanded before resolving so that new URL() never sees (and
+// percent-encodes) the braces. An expression the key does not define (any {…} in feed or
+// items, which are not templates) is left as written and reported, never expanded to an empty
+// string. The snapshot is still written in the fixed layout, which is what checkSite() reads.
 const manifest = JSON.parse(m.text);
 const pct = (v) => encodeURIComponent(String(v)).replace(/[!'()*]/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase());
+const warned = new Set();
 const at = (key, fallback, vars = {}) => {
   const v = typeof manifest[key] === "string" ? manifest[key] : null;
-  const t = (v ?? fallback).replace(/\{(\w+)\}/g, (_, k) => (k in vars ? pct(vars[k]) : ""));
-  return new URL(t, v ? m.url : origin).href;
+  const t = (v ?? fallback).replace(/\{([^{}]*)\}/g, (expr, k) => {
+    if (Object.hasOwn(vars, k)) return pct(vars[k]);
+    const msg = `warning: manifest ${key} ${JSON.stringify(v)} contains ${expr}, which ${key} does not define; left as written`;
+    if (!warned.has(msg)) { warned.add(msg); console.error(msg); }
+    return expr;
+  });
+  return new URL(t, fetchedOrigin).href;
 };
 put("feed.xml", (await get(at("feed", "feed.xml"))).text);
 const idx = await get(at("items", "items/index.json"));

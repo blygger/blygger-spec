@@ -234,7 +234,9 @@ export async function check(crawlPath = join(HERE, "out", "crawl.json")) {
         else if (p.status === 200) add("live.page", "pass", `${p.url} → 200${p.final_url && p.final_url !== p.url ? " (via redirect)" : ""}`, at);
         else add("live.page", "fail", `page ${p.url} → ${p.status || "network error"}`, at);
         if (p.status === 200) {
-          const want = new URL(`items/${id}.json`, o.identity).href;
+          // The item document is where the crawl fetched it: its manifest's `item` template may
+          // place it outside the identity (§6.1); without one, that is items/{id}.json.
+          const want = r.url;
           if (p.alt_json.some((h) => h === want)) add("live.page-alt-json", "pass", "rel=alternate JSON → item document", at);
           else if (p.alt_json.length) add("live.page-alt-json", "warn", `rel=alternate JSON points at ${p.alt_json[0]}, not ${want}`, at);
           else add("live.page-alt-json", "warn", "no <link rel=alternate type=application/json> — a Webmention naming this page cannot be verified (§15.4 step 1)", at);

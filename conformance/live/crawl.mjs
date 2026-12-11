@@ -15,6 +15,26 @@ import { linkTags, parseFeed, parseOpml, parseLinkHeader, resolveUrl } from "./l
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
+// §6.1: the manifest's feed, items, item and pin keys locate the surface; a key that is absent
+// means its fixed path. Present or not, the value is resolved against the identity (§12.2: the
+// manifest's URL minus its last segment), so one base serves every key, and an absolute value
+// ignores it. item and pin are RFC 6570 level-1 templates ({id}; {id} and {n}), expanded
+// before resolving so that new URL() never sees (and percent-encodes) the braces. An
+// expression the key does not define (any {…} in feed or items, which are not templates) is
+// left as written and reported through `warn`, never expanded to an empty string. o is a
+// crawl origin record: { identity, manifest }. report.mjs uses this too, for links to
+// documents the crawl did not fetch.
+const pct = (v) => encodeURIComponent(String(v)).replace(/[!'()*]/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase());
+export function surfaceUrl(o, key, fallback, vars = {}, warn = () => {}) {
+  const v = typeof o.manifest?.[key] === "string" ? o.manifest[key] : null;
+  const t = (v ?? fallback).replace(/\{([^{}]*)\}/g, (expr, name) => {
+    if (Object.hasOwn(vars, name)) return pct(vars[name]);
+    warn(`${o.identity}: manifest ${key} ${JSON.stringify(v)} contains ${expr}, which ${key} does not define; left as written`);
+    return expr;
+  });
+  return resolveUrl(t, o.identity);
+}
+
 export async function crawl(opts = {}) {
   const cfg = {
     directory: "https://blygger.com/",
@@ -165,17 +185,14 @@ export async function crawl(opts = {}) {
   }
 
   const abs = (o, rel) => resolveUrl(rel, o.identity);
-
-  // §6.1: the manifest's feed, items, item and pin keys locate the surface, resolved against the
-  // manifest's URL; a key that is absent keeps the fixed path under the identity, as before.
-  // item and pin are RFC 6570 level-1 templates, expanded before resolving so that new URL()
-  // never sees (and percent-encodes) the braces.
-  const pct = (v) => encodeURIComponent(String(v)).replace(/[!'()*]/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase());
-  const surface = (o, key, fallback, vars = {}) => {
-    const v = typeof o.manifest?.[key] === "string" ? o.manifest[key] : null;
-    const t = (v ?? fallback).replace(/\{(\w+)\}/g, (_, k) => (k in vars ? pct(vars[k]) : ""));
-    return v ? resolveUrl(t, o.manifest_url) : abs(o, t);
+  // Each unexpected expression is reported once per crawl, not once per item.
+  const warned = new Set();
+  const warn = (msg) => {
+    if (warned.has(msg)) return;
+    warned.add(msg);
+    process.stderr.write(`warning: ${msg}\n`);
   };
+  const surface = (o, key, fallback, vars = {}) => surfaceUrl(o, key, fallback, vars, warn);
 
   async function fetchItem(o, id) {
     if (o.items[id]) return o.items[id];
