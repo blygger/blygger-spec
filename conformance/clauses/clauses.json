@@ -1,7 +1,7 @@
 {
  "source": "docs/protocol-v0.4.md",
  "spec_version": "0.4",
- "spec_lines": 3574,
+ "spec_lines": 3596,
  "invariants": [
   {
    "id": "I1",
@@ -1037,8 +1037,8 @@
    "depth": 3,
    "line": 2657,
    "mode": "normative",
-   "end_line": 2747,
-   "n_lines": 91,
+   "end_line": 2752,
+   "n_lines": 96,
    "counts": {
     "MUST": 2,
     "SHOULD": 4,
@@ -1050,9 +1050,9 @@
    "id": "15.5",
    "heading": "What a verified mention is, and is not",
    "depth": 3,
-   "line": 2748,
+   "line": 2753,
    "mode": "normative",
-   "end_line": 2769,
+   "end_line": 2774,
    "n_lines": 22,
    "counts": {
     "MUST": 2,
@@ -1065,9 +1065,9 @@
    "id": "15.6",
    "heading": "Plain mentions",
    "depth": 3,
-   "line": 2770,
+   "line": 2775,
    "mode": "normative",
-   "end_line": 2778,
+   "end_line": 2783,
    "n_lines": 9,
    "counts": {
     "MUST": 1,
@@ -1080,9 +1080,9 @@
    "id": "15.7",
    "heading": "Withdrawal and static deployments",
    "depth": 3,
-   "line": 2779,
+   "line": 2784,
    "mode": "normative",
-   "end_line": 2791,
+   "end_line": 2796,
    "n_lines": 13,
    "counts": {
     "MUST": 0,
@@ -1095,9 +1095,9 @@
    "id": "16",
    "heading": "Ruled, deferred, and reserved constructs (non-normative)",
    "depth": 2,
-   "line": 2792,
+   "line": 2797,
    "mode": "pending",
-   "end_line": 2802,
+   "end_line": 2807,
    "n_lines": 11,
    "counts": {
     "MUST": 0,
@@ -1110,9 +1110,9 @@
    "id": "16.1",
    "heading": "The human half of a citation — `cited` (promoted to §5.9, 2026-09-28)",
    "depth": 3,
-   "line": 2803,
+   "line": 2808,
    "mode": "pending",
-   "end_line": 2811,
+   "end_line": 2816,
    "n_lines": 9,
    "counts": {
     "MUST": 0,
@@ -1125,9 +1125,9 @@
    "id": "16.1a",
    "heading": "`cited` on a plain-web stub (promoted to §10.6, 2026-10-06)",
    "depth": 3,
-   "line": 2812,
+   "line": 2817,
    "mode": "pending",
-   "end_line": 2823,
+   "end_line": 2828,
    "n_lines": 12,
    "counts": {
     "MUST": 0,
@@ -1140,9 +1140,9 @@
    "id": "16.2",
    "heading": "Plain internal links — `[[id]]` (promoted to §10.1, 2026-09-28)",
    "depth": 3,
-   "line": 2824,
+   "line": 2829,
    "mode": "pending",
-   "end_line": 2833,
+   "end_line": 2838,
    "n_lines": 10,
    "counts": {
     "MUST": 0,
@@ -1155,9 +1155,9 @@
    "id": "16.3",
    "heading": "Remote generation sources (promoted to §5.7 and §15.4, 2026-10-17)",
    "depth": 3,
-   "line": 2834,
+   "line": 2839,
    "mode": "pending",
-   "end_line": 2850,
+   "end_line": 2855,
    "n_lines": 17,
    "counts": {
     "MUST": 0,
@@ -1170,9 +1170,9 @@
    "id": "16.4",
    "heading": "Partial quotation (promoted to §10.1–§10.3, 2026-10-03) and titles (closed)",
    "depth": 3,
-   "line": 2851,
+   "line": 2856,
    "mode": "pending",
-   "end_line": 2876,
+   "end_line": 2881,
    "n_lines": 26,
    "counts": {
     "MUST": 1,
@@ -1185,9 +1185,9 @@
    "id": "16.5",
    "heading": "Transitive staleness (resolved 2026-09-28: there is no such thing)",
    "depth": 3,
-   "line": 2877,
+   "line": 2882,
    "mode": "pending",
-   "end_line": 2892,
+   "end_line": 2897,
    "n_lines": 16,
    "counts": {
     "MUST": 0,
@@ -1200,9 +1200,9 @@
    "id": "16.6",
    "heading": "The write surface (never normative; the companion note is TN-4)",
    "depth": 3,
-   "line": 2893,
+   "line": 2898,
    "mode": "pending",
-   "end_line": 2925,
+   "end_line": 2930,
    "n_lines": 33,
    "counts": {
     "MUST": 0,
@@ -1215,9 +1215,9 @@
    "id": "16.6a",
    "heading": "Client source discovery — `generator_url` (promoted to §6.1, 2026-09-28)",
    "depth": 3,
-   "line": 2926,
+   "line": 2931,
    "mode": "pending",
-   "end_line": 2932,
+   "end_line": 2937,
    "n_lines": 7,
    "counts": {
     "MUST": 0,
@@ -1230,9 +1230,9 @@
    "id": "16.6b",
    "heading": "Identity, groups, and agents (ruled; technical notes, never protocol)",
    "depth": 3,
-   "line": 2933,
+   "line": 2938,
    "mode": "pending",
-   "end_line": 2954,
+   "end_line": 2959,
    "n_lines": 22,
    "counts": {
     "MUST": 0,
@@ -1245,9 +1245,9 @@
    "id": "16.6c",
    "heading": "Generated changelog notes (promoted to §5.2, 2026-10-06)",
    "depth": 3,
-   "line": 2955,
+   "line": 2960,
    "mode": "pending",
-   "end_line": 2973,
+   "end_line": 2978,
    "n_lines": 19,
    "counts": {
     "MUST": 0,
@@ -1260,9 +1260,9 @@
    "id": "16.6d",
    "heading": "Discovery through references (ruled; no construct; the one candidate stays closed)",
    "depth": 3,
-   "line": 2974,
+   "line": 2979,
    "mode": "pending",
-   "end_line": 2994,
+   "end_line": 2999,
    "n_lines": 21,
    "counts": {
     "MUST": 1,
@@ -1275,9 +1275,9 @@
    "id": "16.6e",
    "heading": "The manifest locates the surface (promoted to §4, §5.8, §6.1, §12 and §15, 2026-10-17)",
    "depth": 3,
-   "line": 2995,
+   "line": 3000,
    "mode": "pending",
-   "end_line": 3012,
+   "end_line": 3017,
    "n_lines": 18,
    "counts": {
     "MUST": 0,
@@ -1290,9 +1290,9 @@
    "id": "16.6f",
    "heading": "A fork of a thread descends from the pinned document (promoted to §5.6 rule 6, 2026-10-06)",
    "depth": 3,
-   "line": 3013,
+   "line": 3018,
    "mode": "pending",
-   "end_line": 3028,
+   "end_line": 3033,
    "n_lines": 16,
    "counts": {
     "MUST": 0,
@@ -1305,9 +1305,9 @@
    "id": "16.7",
    "heading": "Reserved",
    "depth": 3,
-   "line": 3029,
+   "line": 3034,
    "mode": "pending",
-   "end_line": 3039,
+   "end_line": 3044,
    "n_lines": 11,
    "counts": {
     "MUST": 0,
@@ -1320,9 +1320,9 @@
    "id": "16.8",
    "heading": "What will never appear",
    "depth": 3,
-   "line": 3040,
+   "line": 3045,
    "mode": "pending",
-   "end_line": 3048,
+   "end_line": 3053,
    "n_lines": 9,
    "counts": {
     "MUST": 0,
@@ -1335,9 +1335,9 @@
    "id": "16.9",
    "heading": "Pinned-entry members — `pinned_at` and `cid` (ruled 2026-10-17; awaiting a build)",
    "depth": 3,
-   "line": 3049,
+   "line": 3054,
    "mode": "pending",
-   "end_line": 3080,
+   "end_line": 3085,
    "n_lines": 32,
    "counts": {
     "MUST": 1,
@@ -1350,9 +1350,9 @@
    "id": "16.10",
    "heading": "Author-sized images (ruled 2026-10-17; awaiting a build)",
    "depth": 3,
-   "line": 3081,
+   "line": 3086,
    "mode": "pending",
-   "end_line": 3095,
+   "end_line": 3100,
    "n_lines": 15,
    "counts": {
     "MUST": 0,
@@ -1365,9 +1365,9 @@
    "id": "16.11",
    "heading": "Responding from anywhere (ruled 2026-10-19; studio work and an RFC, no construct)",
    "depth": 3,
-   "line": 3096,
+   "line": 3101,
    "mode": "pending",
-   "end_line": 3114,
+   "end_line": 3119,
    "n_lines": 19,
    "counts": {
     "MUST": 0,
@@ -1380,9 +1380,9 @@
    "id": "16.12",
    "heading": "Hopper feeds and the `hoppers` manifest key (promoted to §2, §4, §6.1, §12, §13.5 and §13.6, 2026-11-01)",
    "depth": 3,
-   "line": 3115,
+   "line": 3120,
    "mode": "pending",
-   "end_line": 3148,
+   "end_line": 3153,
    "n_lines": 34,
    "counts": {
     "MUST": 0,
@@ -1395,9 +1395,9 @@
    "id": "16.13",
    "heading": "Origin succession — `moved_from` (ruled 2026-11-01; awaiting a build)",
    "depth": 3,
-   "line": 3149,
+   "line": 3154,
    "mode": "pending",
-   "end_line": 3204,
+   "end_line": 3209,
    "n_lines": 56,
    "counts": {
     "MUST": 0,
@@ -1410,9 +1410,9 @@
    "id": "16.14",
    "heading": "Syndication — `syndication` (promoted to §5 and §5.10, 2026-11-20)",
    "depth": 3,
-   "line": 3205,
+   "line": 3210,
    "mode": "pending",
-   "end_line": 3233,
+   "end_line": 3238,
    "n_lines": 29,
    "counts": {
     "MUST": 0,
@@ -1425,9 +1425,9 @@
    "id": "16.15",
    "heading": "List structure in a partial bake (promoted to §10.2 and §5.6, 2026-11-21)",
    "depth": 3,
-   "line": 3234,
+   "line": 3239,
    "mode": "pending",
-   "end_line": 3242,
+   "end_line": 3247,
    "n_lines": 9,
    "counts": {
     "MUST": 0,
@@ -1440,13 +1440,13 @@
    "id": "16.16",
    "heading": "A web page as a generation source (ruled 2026-11-22; awaiting a gate run)",
    "depth": 3,
-   "line": 3243,
+   "line": 3248,
    "mode": "pending",
-   "end_line": 3266,
-   "n_lines": 24,
+   "end_line": 3273,
+   "n_lines": 26,
    "counts": {
-    "MUST": 0,
-    "SHOULD": 1,
+    "MUST": 1,
+    "SHOULD": 0,
     "MAY": 0
    },
    "lowercase_modals": 0
@@ -1455,10 +1455,10 @@
    "id": "17",
    "heading": "Revision history (non-normative)",
    "depth": 2,
-   "line": 3267,
+   "line": 3274,
    "mode": "skip",
-   "end_line": 3574,
-   "n_lines": 308,
+   "end_line": 3596,
+   "n_lines": 323,
    "counts": {
     "MUST": 0,
     "SHOULD": 0,
@@ -1476,7 +1476,7 @@
    "promoted_to": [
     "5.9"
    ],
-   "line": 2803
+   "line": 2808
   },
   {
    "section": "16.1a",
@@ -1486,7 +1486,7 @@
    "promoted_to": [
     "10.6"
    ],
-   "line": 2812
+   "line": 2817
   },
   {
    "section": "16.2",
@@ -1496,7 +1496,7 @@
    "promoted_to": [
     "10.1"
    ],
-   "line": 2824
+   "line": 2829
   },
   {
    "section": "16.3",
@@ -1507,7 +1507,7 @@
     "5.7",
     "15.4"
    ],
-   "line": 2834
+   "line": 2839
   },
   {
    "section": "16.4",
@@ -1518,7 +1518,7 @@
     "10.1",
     "10.3"
    ],
-   "line": 2851
+   "line": 2856
   },
   {
    "section": "16.5",
@@ -1526,7 +1526,7 @@
    "status": "closed",
    "note": "resolved 2026-09-28: there is no such thing",
    "promoted_to": [],
-   "line": 2877
+   "line": 2882
   },
   {
    "section": "16.6",
@@ -1534,7 +1534,7 @@
    "status": "never",
    "note": "never normative; the companion note is TN-4",
    "promoted_to": [],
-   "line": 2893
+   "line": 2898
   },
   {
    "section": "16.6a",
@@ -1544,7 +1544,7 @@
    "promoted_to": [
     "6.1"
    ],
-   "line": 2926
+   "line": 2931
   },
   {
    "section": "16.6b",
@@ -1552,7 +1552,7 @@
    "status": "never",
    "note": "ruled; technical notes, never protocol",
    "promoted_to": [],
-   "line": 2933
+   "line": 2938
   },
   {
    "section": "16.6c",
@@ -1562,7 +1562,7 @@
    "promoted_to": [
     "5.2"
    ],
-   "line": 2955
+   "line": 2960
   },
   {
    "section": "16.6d",
@@ -1570,7 +1570,7 @@
    "status": "closed",
    "note": "ruled; no construct; the one candidate stays closed",
    "promoted_to": [],
-   "line": 2974
+   "line": 2979
   },
   {
    "section": "16.6e",
@@ -1584,7 +1584,7 @@
     "12",
     "15"
    ],
-   "line": 2995
+   "line": 3000
   },
   {
    "section": "16.6f",
@@ -1594,7 +1594,7 @@
    "promoted_to": [
     "5.6"
    ],
-   "line": 3013
+   "line": 3018
   },
   {
    "section": "16.7",
@@ -1602,7 +1602,7 @@
    "status": "reserved",
    "note": "",
    "promoted_to": [],
-   "line": 3029
+   "line": 3034
   },
   {
    "section": "16.8",
@@ -1610,7 +1610,7 @@
    "status": "never",
    "note": "",
    "promoted_to": [],
-   "line": 3040
+   "line": 3045
   },
   {
    "section": "16.9",
@@ -1618,7 +1618,7 @@
    "status": "ruled",
    "note": "ruled 2026-10-17; awaiting a build",
    "promoted_to": [],
-   "line": 3049
+   "line": 3054
   },
   {
    "section": "16.10",
@@ -1626,7 +1626,7 @@
    "status": "ruled",
    "note": "ruled 2026-10-17; awaiting a build",
    "promoted_to": [],
-   "line": 3081
+   "line": 3086
   },
   {
    "section": "16.11",
@@ -1634,7 +1634,7 @@
    "status": "closed",
    "note": "ruled 2026-10-19; studio work and an RFC, no construct",
    "promoted_to": [],
-   "line": 3096
+   "line": 3101
   },
   {
    "section": "16.12",
@@ -1649,7 +1649,7 @@
     "13.5",
     "13.6"
    ],
-   "line": 3115
+   "line": 3120
   },
   {
    "section": "16.13",
@@ -1657,7 +1657,7 @@
    "status": "ruled",
    "note": "ruled 2026-11-01; awaiting a build",
    "promoted_to": [],
-   "line": 3149
+   "line": 3154
   },
   {
    "section": "16.14",
@@ -1668,7 +1668,7 @@
     "5",
     "5.10"
    ],
-   "line": 3205
+   "line": 3210
   },
   {
    "section": "16.15",
@@ -1679,7 +1679,7 @@
     "10.2",
     "5.6"
    ],
-   "line": 3234
+   "line": 3239
   },
   {
    "section": "16.16",
@@ -1687,7 +1687,7 @@
    "status": "ruled",
    "note": "ruled 2026-11-22; awaiting a gate run",
    "promoted_to": [],
-   "line": 3243
+   "line": 3248
   }
  ],
  "clauses": [
@@ -8804,7 +8804,7 @@
    ],
    "text": "**The item document's final URL MUST be exactly `{origin}items/{id}.json` for the document's own `origin` and `id`** (revision of 2026-10-06, decision #61; scheme and host compared case-insensitively, default port dropped, trailing slash of `origin` normalized).",
    "label": null,
-   "line": 2668,
+   "line": 2673,
    "block_kind": "list",
    "side": "receiver",
    "side_basis": "override",
@@ -8832,7 +8832,7 @@
    ],
    "text": "A mention that verified before and fails now becomes **gone**; the receiver SHOULD keep the record with that status rather than deleting it, so that a stubber who withdraws and later republishes is recognized rather than treated as new.",
    "label": null,
-   "line": 2714,
+   "line": 2719,
    "block_kind": "list",
    "side": "receiver",
    "side_basis": "subject 'receiver'",
@@ -8854,7 +8854,7 @@
    ],
    "text": "A 0.3 receiver reports such a mention as **failed**, which is correct for it, and a sender SHOULD read that failure as the receiver's version, not as an error of its own.",
    "label": null,
-   "line": 2720,
+   "line": 2725,
    "block_kind": "para",
    "side": "sender",
    "side_basis": "subject 'sender'",
@@ -8879,7 +8879,7 @@
    ],
    "text": "After the relation is found, a receiver SHOULD classify a `stub` or `transclusion` mention whose source document carries **no words of its own** as a **repost**: strip from its `content_md` every transclusion directive line, each attached partial-selection blockquote (§10.1), labels and whitespace; if nothing remains, it is a repost.",
    "label": null,
-   "line": 2731,
+   "line": 2736,
    "block_kind": "para",
    "side": "receiver",
    "side_basis": "subject 'receiver'",
@@ -8910,7 +8910,7 @@
    ],
    "text": "A publisher MAY display verified mentions of an item publicly — a \"responses\" list on a permalink page — and if it does, that is **per-item curation** under §13.5: a shown list with attribution and links to the origin, publicity being a property of the list, never of the mention.",
    "label": null,
-   "line": 2750,
+   "line": 2755,
    "block_kind": "para",
    "side": "publisher",
    "side_basis": "subject 'publisher'",
@@ -8934,7 +8934,7 @@
    ],
    "text": "A receiver MUST NOT publish one automatically, and MUST NOT put one in the feed, the archive index, or any item document; they add no manifest vocabulary.",
    "label": null,
-   "line": 2750,
+   "line": 2755,
    "block_kind": "para",
    "side": "receiver",
    "side_basis": "subject 'receiver'",
@@ -8958,7 +8958,7 @@
    ],
    "text": "Notices are held apart: they MUST NOT appear in a responses list, MAY be shown as \"linked from\" or \"reposted by\" with attribution under §13.5 like any display, and SHOULD go to a low-priority queue rather than the response signal (the reference client's *ignyr*, §13.2).",
    "label": null,
-   "line": 2759,
+   "line": 2764,
    "block_kind": "para",
    "side": "receiver",
    "side_basis": "section §15.5 default",
@@ -8987,7 +8987,7 @@
    ],
    "text": "A receiver MAY accept mentions whose source is not a blyg item document, verified the W3C way (the source page contains the target URL), and if it does MUST hold them **apart** from structurally verified mentions as a lower class — never in the same signal, never displayed as a response — because link verification is exactly the check that trackback spam defeated.",
    "label": null,
-   "line": 2772,
+   "line": 2777,
    "block_kind": "para",
    "side": "publisher",
    "side_basis": "subject 'page'",
@@ -9009,7 +9009,7 @@
    ],
    "text": "It may still *send* — a static export is produced by some dynamic studio, which can send at export time — but is not REQUIRED to.",
    "label": null,
-   "line": 2787,
+   "line": 2792,
    "block_kind": "para",
    "side": "client",
    "side_basis": "subject 'studio'",
@@ -9033,7 +9033,7 @@
    ],
    "text": "The wish behind the question — a leading heading shown as the item's linked title — needs nothing from the wire: the RECOMMENDED derivation's excerpt half already begins with the heading when there is one, and how a client renders its own pages is presentation. §5.3's reader rule stands: readers MUST NOT extract a title from content, because a reader inventing structure the publisher did not assert is the failure that rule exists to prevent.",
    "label": "Titles — closed 2026-09-28: no title field, at any version",
-   "line": 2868,
+   "line": 2873,
    "block_kind": "list",
    "side": "reader",
    "side_basis": "subject 'readers'",
@@ -9057,7 +9057,7 @@
    ],
    "text": "A client MAY show, as presentation, that an item it quotes has itself gone stale on something — the nested `data-blyg-*` attributes (§10.2) plus one fetch per layer are enough — but that is a reading aid, not staleness of the quoting document.",
    "label": null,
-   "line": 2879,
+   "line": 2884,
    "block_kind": "para",
    "side": "client",
    "side_basis": "subject 'client'",
@@ -9084,7 +9084,7 @@
    ],
    "text": "The normative text — SHOULD emit, MUST NOT gate, no maintenance declaration ever — is there.",
    "label": null,
-   "line": 2928,
+   "line": 2933,
    "block_kind": "para",
    "side": "unknown",
    "side_basis": "no actor, no section default",
@@ -9107,7 +9107,7 @@
    ],
    "text": "An agent's byline SHOULD name an operator; that convention lives in the identity note.",
    "label": "Agents",
-   "line": 2948,
+   "line": 2953,
    "block_kind": "list",
    "side": "unknown",
    "side_basis": "no actor, no section default",
@@ -9129,7 +9129,7 @@
    ],
    "text": "A reader MAY walk these — the chain in a snapshot, the `stub_of` chain to its root, its own verified mentions, its subscriptions' blogrolls — and MAY order what it finds by any local heuristic, provided nothing derived is published (the no-metrics rule).",
    "label": null,
-   "line": 2976,
+   "line": 2981,
    "block_kind": "para",
    "side": "reader",
    "side_basis": "subject 'reader'",
@@ -9153,7 +9153,7 @@
    ],
    "text": "*Forward* discovery — who has responded to an item you did not publish — is deliberately not on the wire: verified mentions are studio signals (§15.5), and a publisher's public responses list is presentation that readers MUST NOT parse as protocol.",
    "label": null,
-   "line": 2984,
+   "line": 2989,
    "block_kind": "para",
    "side": "reader",
    "side_basis": "subject 'readers'",
@@ -9177,7 +9177,7 @@
    ],
    "text": "**Considered for 0.4 and kept closed (2026-09-28):** an OPTIONAL per-item curated responses surface in the blogroll's shape — opt-in per item, structurally verified sources only, no completeness claim, never re-emitting content.",
    "label": null,
-   "line": 2984,
+   "line": 2989,
    "block_kind": "para",
    "side": "unknown",
    "side_basis": "no actor, no section default",
@@ -9199,7 +9199,7 @@
    ],
    "text": "Plain (non-structural) mentions — MAY, held apart (§15.6).",
    "label": null,
-   "line": 3033,
+   "line": 3038,
    "block_kind": "list",
    "side": "unknown",
    "side_basis": "no actor, no section default",
@@ -9224,7 +9224,7 @@
    ],
    "text": "Two OPTIONAL members on a changelog entry that carries `\"pinned\": true`, ruled on the pace-layered feed (blygger-studio 0.42.0; RFC-3) and on [blygger-spec#13](https://github.com/blygger/blygger-spec/issues/13).",
    "label": null,
-   "line": 3051,
+   "line": 3056,
    "block_kind": "para",
    "side": "unknown",
    "side_basis": "no actor, no section default",
@@ -9248,7 +9248,7 @@
    ],
    "text": "A reader MAY fetch the pinned document from IPFS when the origin does not serve it, and treats what it fetches as the origin's own pinned file.",
    "label": null,
-   "line": 3061,
+   "line": 3066,
    "block_kind": "list",
    "side": "reader",
    "side_basis": "subject 'reader'",
@@ -9272,7 +9272,7 @@
    ],
    "text": "A third party that mirrors pinned bytes is within §13.4 — the origin serves them forever, so the mirror never exceeds the origin's promise — and MUST NOT mirror unpinned versions.",
    "label": null,
-   "line": 3061,
+   "line": 3066,
    "block_kind": "list",
    "side": "unknown",
    "side_basis": "no actor, no section default",
@@ -9298,7 +9298,7 @@
    ],
    "text": "A client MAY therefore take a URL from anywhere — a bookmarklet, a share sheet, a browser extension — resolve it (§12 for the origin, the page's JSON alternate for the item, §5.8), hold the item as a one-off snapshot with no subscription, and open a stub with the quote.",
    "label": null,
-   "line": 3098,
+   "line": 3103,
    "block_kind": "para",
    "side": "client",
    "side_basis": "subject 'client'",
@@ -9325,7 +9325,7 @@
    ],
    "text": "A publisher that moves SHOULD redirect its manifest permanently, SHOULD redirect the rest of its surface (feed, index, pages), and SHOULD keep serving at the old origin the item documents it published there: a pinned document's bytes carry the old `origin`, and §8 promised those bytes.",
    "label": null,
-   "line": 3158,
+   "line": 3163,
    "block_kind": "list",
    "side": "publisher",
    "side_basis": "subject 'publisher'",
@@ -9351,7 +9351,7 @@
    ],
    "text": "**The successor's acknowledgement:** OPTIONAL manifest member `moved_from`, an array of former identity origins (§12.2 strings).",
    "label": "The successor's acknowledgement",
-   "line": 3168,
+   "line": 3173,
    "block_kind": "list",
    "side": "unknown",
    "side_basis": "no actor, no section default",
@@ -9377,7 +9377,7 @@
    ],
    "text": "When the manifest fetched there lists the old identity in `moved_from`, the reader SHOULD tell the user and offer to follow; a redirect without the acknowledgement is reported as a discrepancy, as §12.2's `site` rule already asks.",
    "label": "Readers",
-   "line": 3177,
+   "line": 3182,
    "block_kind": "list",
    "side": "reader",
    "side_basis": "subject 'reader'",
@@ -9404,7 +9404,7 @@
    ],
    "text": "An origin listed in the receiver's own `moved_from` is read as naming the receiver: under §15.3 step 1 that is membership by its own published data (decision #84), and the target is matched after substituting the receiver's identity for the former one — which works where the publisher kept its origin-relative paths, as it SHOULD. §15.4 step 4's relation check accepts a reference whose `origin` is a former identity.",
    "label": "Receivers",
-   "line": 3188,
+   "line": 3193,
    "block_kind": "list",
    "side": "publisher",
    "side_basis": "subject 'publisher'",
@@ -9434,7 +9434,7 @@
    ],
    "text": "Published references stay as made; a republish re-resolves against the reader's current record (§10.2) and names the new identity, and MAY re-send its mentions.",
    "label": null,
-   "line": 3196,
+   "line": 3201,
    "block_kind": "list",
    "side": "reader",
    "side_basis": "subject 'reader'",
@@ -9452,16 +9452,17 @@
    "section": "16.16",
    "heading": "A web page as a generation source (ruled 2026-11-22; awaiting a gate run)",
    "status": "pending",
-   "level": "SHOULD",
+   "level": "MUST",
    "keywords": [
-    "RECOMMENDED"
+    "RECOMMENDED",
+    "REQUIRED"
    ],
-   "text": "`cited` follows §5.9's rules; `retrieved` is RECOMMENDED, since the page has no version.",
+   "text": "`cited` is RECOMMENDED on such an entry — the page has no version, so the frozen label and its date are the only record of what was read — and when present it follows §5.9's rules unchanged, `retrieved` REQUIRED (twenty-fourth revision, decision #119).",
    "label": null,
-   "line": 3258,
+   "line": 3263,
    "block_kind": "para",
-   "side": "unknown",
-   "side_basis": "no actor, no section default",
+   "side": "publisher",
+   "side_basis": "subject 'page'",
    "decisions": [],
    "decisions_nearby": [],
    "refs": [
@@ -9472,8 +9473,8 @@
     "cited",
     "retrieved"
    ],
-   "fp": "49376f3ef0c5",
-   "id": "P-16.16-01"
+   "fp": "d23cdaecab13",
+   "id": "P-16.16-02"
   }
  ]
 }

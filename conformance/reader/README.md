@@ -26,6 +26,17 @@ in `content_html` (#105, sixteenth revision), the published text of a
 tangled thread (#112, eighteenth revision) and list structure in a partial
 bake (#114, twenty-first revision). Every fixture records both.
 
+**Current as of the twenty-fifth revision** (`fcb4bd5`, 2026-11-28). Each
+fixture keeps the revision it was written from, which is its provenance and
+not a staleness marker: nothing the suite renders has moved since. Between
+the twenty-first revision and the twenty-fifth, the only sections to change
+are §2 and §10.2 (#118, the twenty-third revision, which cases 111 and 112
+cover), §16.16 (#117 and #119, a ruled shape in `generated[].sources[]`,
+which no reader resolves), §15.4 (#120, how a receiver locates an item
+document's alternate link, which is verification and not rendering) and §17.
+Checked by comparing the two texts section by section, not by reading the
+revision history.
+
 ## Running
 
 No install step. Node 20 or later (`/usr/local/bin/node` on the project
@@ -199,6 +210,20 @@ items are retained past withdrawal only when curated into a hopper (a MAY in
 §13.4), outbound fetches need `ALLOW_PRIVATE_FETCH` because the fake origins
 answer from Miniflare rather than DNS, and Miniflare 5 needs its options
 converted.
+
+## Results at blygger-studio 0.75.0
+
+112 pass, 0 fail, 0 warn, against 112 fixtures (2026-11-28, studio `3e018c4`,
+tagged v0.75.0). No fixture changed: the suite's expectations are current as of
+the spec's twenty-fifth revision (see **Snapshot** above), so this run measures
+four studio releases, 0.72.0 through 0.75.0, against unchanged fixtures.
+
+Run with `STUDIO_DIR` against a throwaway worktree at the tag, not against the
+project machine's `blygger-studio` checkout: that checkout's `node_modules`
+dated from 2026-11-06 and could not build 0.75.0 at all (`src/math-render.ts`:
+`Could not resolve "temml"`, plus 17 drifted versions). The adapter needs a
+checkout whose dependencies match the version under test — reach for
+`STUDIO_DIR` rather than reinstalling a shared one.
 
 ## Results at blygger-studio 0.71.0
 
