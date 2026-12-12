@@ -352,7 +352,10 @@
       "notes": {
         "first": "Three new RFCs explained: a verification budget, unbundled origins, and retrieval over a client's own history.",
         "revision": "Post revised; see the source history."
-      }
+      },
+      "id": "20exh8ffq152jdz9xa2e0btnk6",
+      "version": 1,
+      "source_sha256": "e1a1877553b56e71ec298e0b878df53ff6ddd3b469ae7f673e15f2619c50be2f"
     }
   ]
 }
