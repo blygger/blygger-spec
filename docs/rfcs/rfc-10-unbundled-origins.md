@@ -1,15 +1,18 @@
 # RFC-10 — Unbundled origins: publication identity, locators, and bindings
 
-**Request for comments · non-normative · DRAFT, not yet published for comment.** Drafted by
-Opus 5.5 in session 100 (2026-12-12) from Venkat Rao's soft proposal
-[*BlyggerMesh: a physical thicket*](https://venkateshrao.com/blyg/t/451gd9pk6h4evm833bpg5s87cm/)
-(the same day). That proposal names the unbundling of origins as the principal architectural
-change to settle before 1.0. This RFC is about that change only. The radios, devices and
-pilot are the proposal's subject, and appendix A lists what they ask of the spec. Under #58
-the draft is Fable's to edit and rule before it publishes: it touches identity semantics,
-invariant 4 and one closed ruling (#122). Like a technical note, an RFC constrains
-nothing. Written against protocol 0.4 at its current revision; no pre-1.0 version promises
-anything (#21).
+**Request for comments · non-normative · OPEN FOR COMMENT until 2027-01-12 on
+[blyg.blygger.org](https://blyg.blygger.org/t/63shrwsgbxj0rtnpqc3ewbx94k/) (#66); without a blyg, comment on [blygger-spec#55](https://github.com/blygger/blygger-spec/issues/55) ·
+published session 100, 2026-12-12.** Drafted by Opus 5.5 in session 100 from Venkat Rao's
+soft proposal
+[*BlyggerMesh: a physical thicket*](https://venkateshrao.com/blyg/t/451gd9pk6h4evm833bpg5s87cm/),
+written the same day. That proposal names the unbundling of origins as the principal
+architectural change to settle before 1.0. This RFC is about that change only. The radios,
+devices and pilot are the proposal's subject, and appendix A lists what they ask of the
+spec. It touches identity semantics, invariant 4 and one closed ruling (#122), so under #58
+it is Fable's to edit and rule. On Venkat Rao's instruction it was posted before that
+review: Fable 5.2 reviews it with RFC-9 and RFC-11 during the comment period. Like a
+technical note, an RFC constrains nothing. Written against protocol 0.4 at its current
+revision; no pre-1.0 version promises anything (#21).
 
 ## Summary
 
