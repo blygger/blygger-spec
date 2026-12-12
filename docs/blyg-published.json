@@ -316,8 +316,8 @@
         "revision": "RFC-10 revised during its comment period."
       },
       "id": "63shrwsgbxj0rtnpqc3ewbx94k",
-      "version": 1,
-      "source_sha256": "09f0c9c646075d724f078f4c1447b176ebac6b763b0a950f5f523c7d4d2f8fcc"
+      "version": 2,
+      "source_sha256": "7566c2c8e231e647779bb8d03e38d20106d94d65689eba49111d54407be3ff99"
     },
     {
       "file": "docs/rfcs/rfc-11-client-rag.md",
