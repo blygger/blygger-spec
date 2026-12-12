@@ -327,7 +327,9 @@
         "first": "RFC-11 open for comment until 2027-01-12.",
         "revision": "RFC-11 revised during its comment period."
       },
-      "id": "5h5gjfwevr882mfzv6w7grxvy5"
+      "id": "5h5gjfwevr882mfzv6w7grxvy5",
+      "version": 1,
+      "source_sha256": "898a8c1088126ab6da21855cff92e99d97ad1b1cc45eaa59bffb9fa5de8567b4"
     },
     {
       "file": "docs/notes/tn-9-common-fabric.md",
