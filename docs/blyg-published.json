@@ -315,7 +315,19 @@
         "first": "RFC-10 open for comment until 2027-01-12.",
         "revision": "RFC-10 revised during its comment period."
       },
-      "id": "63shrwsgbxj0rtnpqc3ewbx94k"
+      "id": "63shrwsgbxj0rtnpqc3ewbx94k",
+      "version": 1,
+      "source_sha256": "09f0c9c646075d724f078f4c1447b176ebac6b763b0a950f5f523c7d4d2f8fcc"
+    },
+    {
+      "file": "docs/rfcs/rfc-11-client-rag.md",
+      "model": "claude-opus-5-5",
+      "pin": true,
+      "notes": {
+        "first": "RFC-11 open for comment until 2027-01-12.",
+        "revision": "RFC-11 revised during its comment period."
+      },
+      "id": "5h5gjfwevr882mfzv6w7grxvy5"
     },
     {
       "file": "docs/notes/tn-9-common-fabric.md",
