@@ -116,9 +116,9 @@ and publish still cannot disagree. The index only finds candidates.
      - **changed** (beyond near-same): one decision-model call (§4);
      - **blocking** (*passage-missing*, *unresolvable*): never re-baked, listed for the
        owner (§5).
-  4. **Publish** every refreshable thread as one train: consecutive publishes **≤ 2 s
-     apart**, the studio's design constraint for mechanical acts
-     (`first-refusal-plan.md` §8.2). Each publish is `refreshItemOperation`'s path,
+  4. **Publish** every refreshable thread as one train: consecutive publishes **about a second
+     apart**, a guided target the run records as its largest gap; readers tolerate 15 s
+     (`first-refusal-plan.md` §8.2, amended by RFC-9 in session 100). Each publish is `refreshItemOperation`'s path,
      unchanged:
      - it refuses a thread with unpublished edits, which is skipped and counted;
      - its note is generated, e.g. "Quotes refreshed: 3" (no flag state in any public note: #121 as confirmed, session 94), carrying
@@ -227,7 +227,7 @@ Mostly statistics, then the flag list:
    alone fixes the tab. It can ship as a patch release ahead of the daemon.
 3. **The daemon without the model:**
    - every change is treated as *not judged* and flagged;
-   - the run record, the train constraint (a test: consecutive publishes ≤ 2 s);
+   - the run record, the train's largest gap, recorded, not asserted (RFC-9 tier 2);
    - bounds and settings;
    - e2e: a run re-bakes, the feed shows the train, and a subscriber node backgrounds it.
 4. **The judgement:** the decision call, the labels, the budget path, the flag list with
@@ -471,7 +471,8 @@ byline, among other editorial tasks.
 5. **Flags:** every quote a run changes leaves exactly one open flag holding the old and
    new text; no flag without a re-bake; dismiss closes it. Step 3 marks each *not judged*.
 6. **Bounds:** per-origin mentions per run stay under the cap, and the excess defers;
-   publishes in a run are at most 2 s apart.
+   the run records its largest gap between publishes (a guided target since RFC-9,
+   not a law).
 7. **When it runs:** a run starts exactly when the setting and clock say it is due;
    manual mode only on Run now.
 8. **Classes:** every blocking quote has exactly one class, and the list shows it.

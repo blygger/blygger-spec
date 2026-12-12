@@ -303,7 +303,9 @@
         "first": "RFC-9 open for comment until 2027-01-12.",
         "revision": "RFC-9 revised during its comment period."
       },
-      "id": "67k63zfevsh05ryw3fkdw4j00m"
+      "id": "67k63zfevsh05ryw3fkdw4j00m",
+      "version": 1,
+      "source_sha256": "162d10f371eec019c86d3f4d852d4bea1e8a63651fb1d12b870eac612fee6c6e"
     },
     {
       "file": "docs/notes/tn-9-common-fabric.md",

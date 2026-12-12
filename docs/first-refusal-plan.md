@@ -189,7 +189,7 @@ mode too (Q3).
 
 - **Tangle publish** already sends parts first and the thread last (§7), and 77% land
   within 2 s. Make it a guarantee: one publish request writes all parts and the thread, and
-  the studio checks the spread. A test asserts spread ≤ 2 s on a 20-part tangle.
+  the studio checks the spread. A test asserts spread ≤ 2 s on a 20-part tangle. *Amended session 100 (RFC-9): a guided target, measured, not a test (§8.2).*
 - **Batch updates of stale transclusions** (ROADMAP row 170, when it is designed) publish
   each run as one burst inside the fast band, so a reader sees them as `batch`. That is a
   constraint on row 170's design, not a build here.
@@ -294,6 +294,12 @@ resolution, on the three Venkat-run nodes, and sets the numbers from that.
   train, and none of the slow mode.
 - **Design constraint** on the studio's own mechanical acts (tangle publish, stale-transclusion
   refresh runs, any future batch): consecutive items ≤ **2 s** apart, asserted by a test.
+  **Amended session 100 (RFC-9):** this is a tier-2 *guided target*, not a tested guarantee
+  ([RFC-9](rfcs/rfc-9-verification-budget.md) §6). Batches publish in tight bursts,
+  about a second apart. The leeway is the reader's 15 s band. Each refresh run records its
+  largest gap between publishes, and no test asserts the bound. Enforcing it would have meant
+  committing a whole train before any post-publish work, plus a durable record of mentions
+  still owed, all to prevent a display quirk.
   The studio already does about 1 s per part, so 2 s is met today and leaves seven times
   headroom inside the detection band.
 - Both are studio constants with the measurement that set them in their comments. Neither
@@ -359,8 +365,8 @@ other blyg's run. It never reaches into feed sorting.
 - **Name:** "Machine burst threshold" (`machine_burst_gap_s`), in Settings → Reading,
   default **15** seconds, whole seconds from 2 to 60. It replaces the constant
   `MACHINE_GAP_MS` in §8.2 and is read by the grouping stage only. The publisher's 2 s
-  constraint stays a constant enforced by a test: it is a promise about this studio's own
-  output, not a reading preference.
+  figure stays a constant: it describes this studio's own output, not a reading preference.
+  Since session 100 it is a guided target that is measured but not asserted (§8.2, RFC-9).
 - **Help text,** with numbers from the measurement and its date:
 
   > Items a blyg publishes closer together than this count as one machine burst (a
