@@ -296,6 +296,16 @@
       "source_sha256": "741d47f4a8e16fe88d757c9d5cf044974b8b81c16199622e1134dafbfb05209e"
     },
     {
+      "file": "docs/rfcs/rfc-9-verification-budget.md",
+      "model": "claude-opus-5-5",
+      "pin": true,
+      "notes": {
+        "first": "RFC-9 open for comment until 2027-01-12.",
+        "revision": "RFC-9 revised during its comment period."
+      },
+      "id": "67k63zfevsh05ryw3fkdw4j00m"
+    },
+    {
       "file": "docs/notes/tn-9-common-fabric.md",
       "model": "claude-opus-5-5+claude-fable-5-2",
       "pin": true,
