@@ -2,17 +2,32 @@
 
 **Request for comments · non-normative · OPEN FOR COMMENT until 2027-01-12 on
 [blyg.blygger.org](https://blyg.blygger.org/t/63shrwsgbxj0rtnpqc3ewbx94k/) (#66); without a blyg, comment on [blygger-spec#55](https://github.com/blygger/blygger-spec/issues/55) ·
-published session 100, 2026-12-12.** Drafted by Opus 5.5 in session 100 from Venkat Rao's
-soft proposal
+published session 100, 2026-12-12 · version 2, the same day.** Drafted by Opus 5.5 in
+session 100 from Venkat Rao's soft proposal
 [*BlyggerMesh: a physical thicket*](https://venkateshrao.com/blyg/t/451gd9pk6h4evm833bpg5s87cm/),
 written the same day. That proposal names the unbundling of origins as the principal
 architectural change to settle before 1.0. This RFC is about that change only. The radios,
 devices and pilot are the proposal's subject, and appendix A lists what they ask of the
-spec. It touches identity semantics, invariant 4 and one closed ruling (#122), so under #58
-it is Fable's to edit and rule. On Venkat Rao's instruction it was posted before that
-review: Fable 5.2 reviews it with RFC-9 and RFC-11 during the comment period. Like a
-technical note, an RFC constrains nothing. Written against protocol 0.4 at its current
-revision; no pre-1.0 version promises anything (#21).
+spec. Like a technical note, an RFC constrains nothing. Written against protocol 0.4 at its
+current revision; no pre-1.0 version promises anything (#21).
+
+**What changed in version 2.** Version 1 was posted before review. Fable 5.2's first-pass
+round on it the same day
+([`docs/reviews/2026-12-12-fable-first-pass-rfc-9-11.md`](https://github.com/blygger/blygger-spec/blob/main/docs/reviews/2026-12-12-fable-first-pass-rfc-9-11.md))
+found the identity / locator / binding model sound and its framing not. It named three
+show-stoppers and six further comments, and Venkat Rao asked for them folded in. Version 2:
+- **Scope:** replaces "one new version before 1.0" with a **staged plan** (section 6).
+- **Readers:** makes checking key-rooted identities an **opt-in capability**, not a duty on
+  every reader (section 5.1).
+- **What is signed:** says it exactly, including documents rewritten in place (section 3.4).
+- **Withdrawal:** adds a section on withdrawal and retention (section 4).
+- **The two big asks:** narrows the ask on #122, and corrects the argument about invariant 4
+  (section 8).
+- **Hazards:** adds rules for upgrade capture, forked key logs, pins off the web, and
+  references to a blyg with no web address.
+
+Version 1 stays pinned and citable. Fable's detailed review and the ruling come after the
+close.
 
 ## Summary
 
@@ -24,21 +39,20 @@ revision; no pre-1.0 version promises anything (#21).
   - a **publication identity** that belongs to the blyg and never changes;
   - **locators**, typed addresses where its files can be fetched, which come and go;
   - a **binding**, a record signed by the identity that says which locators are current.
-- **Trust moves from location to signature.** A key-rooted blyg signs what it publishes,
-  so a document is believed because it verifies under the identity's key, wherever it came
-  from: a web host, a mirror, a radio relay or a phone that carried it.
-- **The identity is self-certifying and can rotate keys.** It is derived from an
-  inception record, not from a single key, so a blyg can replace a lost or retired key
-  without changing its name.
-- **Today's origins stay valid.** A web origin is a *web-rooted* identity: authenticated
-  by where it was fetched, exactly as now. A web origin may upgrade, once and irreversibly,
-  to a key-rooted identity that keeps its URL as a locator. Every 0.4 document stays a
-  valid document.
-- **People stay out.** This authenticates publications, not persons. Invariant 4's refusal
-  of personal identity stands; its sentence "DNS is the namespace" does not.
-- **It is a new protocol version by #43,** since readers and receivers must verify
-  signatures and resolve identities. It is meant to land before 1.0, so that 1.0 doesn't
-  freeze a model where a blyg is its address.
+- **Trust can move from location to signature.** A key-rooted blyg signs its surface, so
+  a document verifies wherever it came from: a web host, a mirror, a radio relay or a
+  phone that carried it.
+- **Verifying signatures is a capability, not a baseline duty.** A reader that doesn't
+  opt in reads every blyg as it does today. That keeps the conformance-cost rule (§3,
+  #103) intact.
+- **Web-rooted identity is permanent and first-class.** Today's origins stay valid
+  forever. A web blyg may also publish a key identity beside its origin.
+- **Signatures don't defeat withdrawal.** Signed heads expire. Carried unpinned content
+  lapses with them, and pinned bytes may travel indefinitely: §13.4's own line.
+- **People stay out.** The key authenticates a publication, never a person.
+- **Staged.** Before 1.0, only what is additive: the ideas named in the 1.0 text, the
+  shapes ruled in §16, and optional keys on web blygs. Key-only blygs and radio transports
+  come in a later version, gated on a BlyggerMesh pilot.
 
 ## 1. Why
 
@@ -56,69 +70,56 @@ The proposal is a forcing function, but the strain already shows on the web:
   with the address. #88 answered it with two statements and a receiver-side substitution
   (§16.13), which is unbundling done by hand, for one move at a time.
 - **Relocated surfaces.** #51 let the manifest name where its files live, and #84 had to
-  separate "known by membership" from "known by location" because the two had come apart
-  for templated blygs. #87 then had to pin the manifest's fixed name to the identity,
-  because three parties held only the identity and needed somewhere to fetch it.
+  separate "known by membership" from "known by location" for templated blygs. #87 then
+  had to pin the manifest's fixed name to the identity.
 - **Copies elsewhere.** `syndication` (§5.10) lists copies on other networks, and `cid`
   (§16.9) names pinned bytes on IPFS. Both are locators in all but name, and readers can
   trust neither copy except by going back to the origin.
-- **Pins outliving hosts.** A pin is an "irrevocable hosting promise" (§8), but the
-  promise is made by an address. When the domain lapses, the promise and the means of
-  checking it lapse together, even when the bytes survive in a hundred readers' stores.
-
-Each of these was solved locally. The proposal asks for the general solution, and it's
-cheaper to adopt before 1.0 than after.
+- **Pins outliving hosts.** A pin is a hosting promise made by an address (§8). When the
+  domain lapses, the promise and the means of checking it lapse together, even when the
+  bytes survive in a hundred readers' stores.
 
 ## 2. What the 0.4 text binds together
 
 | Where | What the origin string does today |
 |---|---|
 | Invariant 4 | "The only authenticated entity is the publishing client at its domain. DNS is the namespace." |
+| Invariant 2, #4 | Every blyg feed is valid RSS, and L0 is the floor any blyg meets |
 | §12.2, #17 | Subscription identity = the manifest's final fetch URL minus its last segment |
 | §5.9 references | `origin` names the target's identity, and is also where to fetch it |
 | §5.1, §13.1 | An id is scoped to the origin it was learned from |
-| §10.2 bake | `data-blyg-origin` records the quoted identity in the HTML |
+| §8, #8 | A pin is "200 forever" at a URL; unpinned history is withheld |
+| §13.4, #18(c) | A reader may retain only what the origin still serves |
+| §13.5, #12 | Imported items are never re-emitted |
 | §15.4 step 2, #61 | A stranger's document is believed only if served at `{origin}items/{id}.json` |
-| §15.3 step 1, #84 | A target is the receiver's by its own published data (already membership, not location) |
-| §8 | A pin is a promise made by the origin and checked by fetching from it |
-| #87 | `{identity}blyg.json` MUST serve the manifest, so that identity alone finds the surface |
-| §16.13, #88 | A move is an HTTP redirect plus `moved_from`; a reader follows only on both |
+| #87 | `{identity}blyg.json` MUST serve the manifest |
+| §16.13, #88 | A move is an HTTP redirect plus `moved_from` |
 | tn-11 §6, #122 | An origin MAY publish one key, for encryption only: "never a signing key" |
-
-The last row matters most. The sealed-content round refused origin signing keys
-deliberately. Section 7 says why this RFC asks Fable to revisit that refusal, and what of
-it survives.
 
 ## 3. The model
 
 ### 3.1 Publication identity
 
-A key-rooted blyg's identity is a **self-certifying identifier**: the hash of a small
-**inception record** the blyg signs when it is created. The record names:
+A key-rooted identity is a **self-certifying identifier**: the hash of a small
+**inception record** the blyg signs when the identity is created. The record names:
 - the current **root key**;
-- a commitment to the **next** root key (the digest of a key not yet used, KERI's
-  pre-rotation);
+- a commitment to the **next** root key (pre-rotation);
 - optionally, a **recovery** key.
 
-Nothing about the identity depends on DNS, a host, a device or a directory. Anyone holding
-the inception record can check that it hashes to the identifier and is signed by the key
-it names.
+Anyone holding the record can check that it hashes to the identifier and is signed by the
+key it names. Nothing depends on DNS, a host, a device or a directory. A name derived from
+the record rather than from one key can rotate keys without changing. A name anchored in a
+directory would put a service in the path of every resolution, against invariant 1.
 
-Why not just a key (libp2p Peer IDs, `did:key`, Nostr pubkeys, SSB feed ids)? A name that
-*is* a key dies with the key. A blyg is meant to outlive devices, and a lost or compromised
-key would otherwise end the identity and orphan every reference to it.
+**This is not content-addressed identity.** §16.8 and #2 refuse ids derived from content,
+because editing changes content but not identity. An inception record is never edited.
+Item ids stay random (§5.1), and the identifier names the publication, not an item.
 
-Why not a directory-anchored identifier (`did:plc`)? It puts one service in the path of
-every resolution. Invariant 1's whole point is that anything that can serve files can
-serve a blyg.
-
-**The identity belongs to the blyg, not the device.** One device may host several blygs.
-A blyg may move between devices by carrying its keys, or by delegating (section 4).
-
-**Spelling.** One string form, compared byte for byte, as §12.2 already requires of
-origins. #71 (received conventions) argues for an existing scheme over a new one. The
-candidates are a KERI autonomic identifier spelled as a DID (`did:keri`, or the
-web-anchored `did:webs`), or `did:peer`. Section 9 asks.
+**Spelling: the smallest self-certifying profile that can be stated as a property.** #71
+favours an existing method, and #103 favours a rule checkable without a resolver library.
+Full KERI (`did:keri`, `did:webs`) brings CESR encoding and witness machinery that a
+reader shouldn't need. The lean is a minimal profile, with one encoding and Ed25519 only,
+spelled as a DID if an existing method fits it exactly. Question 1 asks.
 
 ### 3.2 Locators
 
@@ -134,230 +135,251 @@ as a URI whose scheme names a **transport profile**:
 | `ipfs://` | Content-addressed retrieval of signed bytes (generalizes `cid`) |
 
 A **transport profile** says how to request the same five resources the 0.4 surface
-already defines: the manifest, the archive index, an item document, a pinned version and
-the change signal (on the web, the feed). It also says how mentions are delivered over
-it, if they are. The spec defines what the resources *are* and how they verify. Profiles
-are separate documents, and the HTTPS profile is today's text.
-
-This generalizes #51, which made paths templated, and #14, which made mounts free. The
-precedent for typed, self-describing addresses is libp2p's multiaddr, and the precedent for
-separating name from address is the Host Identity Protocol (HIP, RFC 7401) and LISP
-(RFC 9300), from which the proposal's word "locator" comes.
+defines: the manifest, the archive index, an item document, a pinned version and the
+change signal. It also says how mentions are delivered, if they are. The spec defines what
+the resources are and how they verify. Profiles are separate documents, and the HTTPS
+profile is today's text.
 
 ### 3.3 The binding
 
-A **binding** is a record signed by the identity that lists the blyg's current locators.
-It carries:
-- a sequence number: the higher number wins;
-- an optional expiry;
-- for each locator, optionally the profile version and a priority.
+A **binding** is a record signed by the identity that lists its current locators. It
+carries a sequence number (higher wins), an expiry, and, for each locator, optionally a
+profile version and a priority. It travels in the manifest and can be announced alone.
 
-It travels in the manifest and can also be announced on its own. It is the one object a
-reader needs to get from "I know this identity" to "I can fetch it".
-
-Precedents:
-- IPNS records: a name signs its current value, with a sequence number and validity;
-- Nostr's NIP-65: a key's signed list of its relays;
-- the AT Protocol: a DID document names the PDS that hosts a repository.
+Precedents: IPNS records, Nostr's NIP-65 relay lists, and AT Protocol DID documents
+naming a PDS.
 
 **Losing a locator is not a move.** A blyg whose web address lapses publishes a new
-binding without it. References name the identity, so nothing that cites the blyg breaks.
-§16.13's two-statement protocol shrinks to what it was really for, a blyg changing its
-*name*. Section 6 covers that, and makes it rare.
+binding without it, and references that name the identity keep working. That applies only
+to references that carry the identity, which section 5.3 limits until the later version.
 
-### 3.4 Content authentication
+### 3.4 What is signed
 
-On untrusted transports, a document has to carry its own proof. The proposal is:
+Version 1 said "one signature per publish event". That was wrong, because the spec rewrites
+documents in place with no publish event: the pin flag (§8), `pinned_at` and `cid` (#73,
+#74), and `syndication` (#98, "never worth a version"). Version 2 says this instead:
 
-- **One signature per publish event.** The identity, through a publishing key it has
-  delegated (section 4), signs a **state head**: the archive index's bytes as served
-  (§6.2), extended with each item's document hash. An item document or pinned file then
-  verifies by hash against a signed head. A pin's hash is exactly what `cid` already names.
-- **Sign bytes, not JSON.** The signature covers the exact bytes served, the same
-  discipline as `content_hash` (§5.1, "the hash is over the bytes served") and #35's
-  refusal of JSON canonicalization. A relay carries the bytes verbatim, and a byte it
-  changes fails the check.
-- **A withdrawn endcap is signed like any version,** so withdrawal (§9) reaches readers
-  who never touch the web. This matters more off the web than on it: a relayed copy that
-  outlives its withdrawal must be detectably stale. That comes from the head's sequence
-  number, not from a fetch.
-- **Small heads for small radios.** A LoRa frame holds at most 255 bytes, and a mesh
-  packet's payload holds less. An **announcement** therefore carries only the identity,
-  the head's sequence number and digest, and a signature, and the rest is fetched on
-  request. The fields an announcement may carry are a profile's business. That it must
-  verify against the identity is the spec's.
+- **A signed head per change to the surface, not per publish.** A **head** lists each
+  item document's hash **as served**, plus the manifest's. It is signed whenever any of
+  those bytes change, whether by a publish, a pin, a `cid` or a syndication entry. A
+  document whose bytes don't match the newest head the reader holds is stale or forged.
+- **Whole document bytes, never a subset.** Signing only what `content_hash` covers would
+  leave `stub_of`, `transclusions[]`, `links[]` and `generated[]` unsigned. Those are what
+  §15.4 reads to verify a mention, and what a reader trusts about provenance. The hash
+  covers the exact bytes served, as `content_hash` does (§5.1), with no JSON
+  canonicalization (#35).
+- **Pinned files verify by hash.** A pin's bytes never change (§8), so its hash in any head
+  verifies it forever. That hash is what `cid` already names.
+- **Heads carry an expiry** (section 4).
+- **Announcements are small.** A LoRa frame holds at most 255 bytes, and a mesh packet's
+  payload holds less. An announcement carries the identity, the head's sequence number and
+  digest, and a signature. The rest is fetched on request. The encoding belongs to a
+  profile; that it verifies against the identity belongs to the spec.
 
-**What a signature does not claim.** A signature by the blyg's key says this blyg
-published these bytes, and nothing about which person wrote them. `author` stays opaque
-(#11), and #35's proofs of personal authorship stay a practice, not protocol.
+**What a signature does not claim.** It says this publication published these bytes. It
+says nothing about which person wrote them. `author` stays opaque (#11), and #35's proofs
+stay a practice.
 
-## 4. Keys: root, delegation, rotation, recovery
+## 4. Withdrawal and retention
 
-The main cost of the model is here. Section 9 asks the most questions about it.
+Location-authenticated text is deniable once withdrawn: after the origin stops serving it,
+a kept copy proves nothing. A signature convinces everyone, permanently. tn-11 §3.11 made
+its request proof a MAC precisely because a MAC "convinces the home and nobody else".
+Version 1 didn't face this, and it touches #8, #18(c) with §13.4, and #12 with §13.5.
+Version 2's positions:
 
-- **Two levels.** The **root key** signs only the inception record, rotations, bindings
-  and delegations. **Publishing keys** sign state heads. The binding (or a delegation
-  record it names) lists the publishing keys currently valid, each with a validity window.
-  So a window gateway, a field node or a hosted studio holds a publishing key, never the
-  root. A stolen gateway is revoked by the next binding, and the blyg goes on. This is the
-  AT Protocol's split between rotation keys and the signing key, without its directory.
-- **Rotation.** The root rotates by a signed rotation event that reveals the pre-committed
-  next key and commits to a new one. Readers keep a short key-event log per identity, and
-  the log is small: one entry per rotation, not per publish.
-- **Compromise.** An attacker who steals the current root still can't rotate, because the
-  next key was committed in advance. The owner rotates to the committed key, and readers
-  accept the event with the longest valid log. If both the root and the pre-committed next
-  key are lost and there is no recovery key, the identity is over. The blyg can start again
-  under a new identity, and nothing cryptographic links the two. The design states this
-  rather than inventing an escrow.
-- **Where keys live is the client's business.** This includes hardware tokens, an exe.dev
-  VM, a phone's secure enclave or a microcontroller's flash. The wire sees only public keys
-  and signatures.
+1. **Heads expire.** Each head carries an expiry, and a publisher re-signs before it
+   lapses. A reader treats a document as current only under an unexpired head.
+2. **Carried unpinned content lapses with its head.** A relay, cache or phone may carry a
+   blyg's unpinned bytes only while the head that covers them is unexpired. After that,
+   carrying them is re-emission (§13.5), and a reader may no longer retain them unless it
+   is the blyg's own subscriber, holding them under §13.4's rules.
+3. **Pinned bytes may be carried indefinitely.** A pin is the publisher's promise that the
+   bytes are public for good (§8). This is §13.4's line restated: what the publisher
+   promises forever may be held forever.
+4. **The endcap is signed** and carried like any version. "Detectably stale" holds only for
+   a reader that later hears a newer head. A reader that never does falls back on expiry:
+   an expired head means "not known to be current", never "current".
+5. **The residual cost, stated honestly.** Expiry limits *carrying*, not *provability*.
+   Someone who kept a signed unpinned version can still prove, after withdrawal, that the
+   blyg published it. That is a real loss of deniability compared with today. A blyg that
+   doesn't want it can stay web-rooted, since signing is optional for web blygs
+   (section 6). Question 4 asks whether the cost is acceptable.
 
-## 5. Web compatibility
+## 5. Readers, receivers, and references
 
-Every 0.4 blyg is web-rooted, and stays valid.
+### 5.1 Verification is a capability
 
-- **Two identity kinds.** A *web-rooted* identity is an origin string, authenticated by
-  where it was fetched: today's §12.2, word for word. A *key-rooted* identity is the
-  self-certifying identifier, authenticated by signature. Readers support both. Nothing
-  forces a web blyg to adopt keys before 1.0, and section 9 asks whether 1.0 should.
-- **The upgrade.** A web origin becomes key-rooted by publishing in its manifest an
-  inception record and a binding that lists its own URL as a locator. Readers that fetch
-  the manifest from that URL see both statements at once, which is the same trust basis as
-  #88's redirect: only the origin's controller can serve them there. From then on:
-  - the URL is an alias of the identity, and every 0.4 reference that names it still
-    resolves;
-  - receivers match it exactly as #88 step 4 already substitutes a former origin.
+§3 (#103) admits a reader rule only if a standard library can meet it, and it lists
+SHA-256, not signatures. So checking a key-rooted identity is a **capability a reader opts
+into**, as Level 3 decryption is under #99. It is never a baseline duty.
+- A reader without the capability reads a web blyg's key members as unknown members and
+  ignores them, by the ignore-unknown rule. It authenticates the blyg by location, as
+  today.
+- A reader with the capability verifies signatures and may accept copies from other
+  locators.
 
-  **The upgrade is one-way.** A later manifest without the binding is treated as a
-  hijack or a failure, never as a downgrade, or the upgrade would protect nothing.
-- **References.** A reference to a key-rooted blyg (§5.9) carries a new member, `ident`,
-  and keeps `origin` as a locator hint. A 0.4 reader ignores `ident` and fetches `origin`
-  as today, so it degrades to today's behaviour. The baked HTML gains `data-blyg-ident`
-  beside `data-blyg-origin`.
-- **The feed stays RSS on the web.** Invariant 2 is about the web locator, and it holds
-  there. Other profiles need their own change signal, which on a radio is the announcement.
+### 5.2 Receivers may rank key-only senders lower
 
-## 6. What changes in the spec
+A domain is owned by a reachable party and costs something. #38's origin-level
+attribution, #93's compelled removal and #28's per-host rate limit all rest on that. A key
+is controlled but not accountable in the same way, and is free to mint. A receiver MAY
+therefore hold mentions from key-only senders as a lower class, as §15.6 holds plain
+mentions. This matters only after the later version (section 6).
 
-| Section | Change |
-|---|---|
-| Invariant 4 | "The only authenticated entity is the publication: a web origin by where it is fetched, or a key-rooted identity by its signature. Personal identity is never in the protocol." "DNS is the namespace" goes. |
-| §4, §6.1 | The surface becomes five resources defined independently of transport. The HTTPS profile is today's text, and the manifest carries the inception record and the binding. |
-| §5.1, §13.1 | Ids are scoped to the identity, not the locator where they were learned |
-| §5.9, §10.2 | `ident` on references, `data-blyg-ident` in bakes |
-| §6.2 | The state head: the index plus document hashes, signed |
-| §8 | A pin is the identity's promise. Any locator may serve the bytes, and they verify by hash under a signed head. |
-| §9 | The signed endcap. Staleness of a relayed copy comes from the head's sequence number. |
-| §12 | Resolution gains a step: from an identity to its binding to a locator. A URL still resolves as today and may reveal a key-rooted identity. |
-| §15.4 step 2 | For a key-rooted source, *verifies under the identity's key* replaces *served at the identity's URL*. The template detour of #61 and its third fetch go away. |
-| §15 | Mention delivery becomes a per-profile service. The Webmention endpoint is the HTTPS profile's. |
-| §16.13 | A locator change is not a move. `moved_from` stays only for web-rooted moves and for the upgrade. |
-| New | Key events and delegation records, with their verification rules |
+### 5.3 References
 
-## 7. Locked decisions this touches
+§5.9 requires `origin` on a remote reference, and §12.2 compares it byte for byte. In the
+staged plan every key-rooted blyg still has a web origin, so a reference carries `origin`
+exactly as today. `ident` beside it is OPTIONAL, ignored by readers without the
+capability. What a reference to a blyg with **no** web locator holds, and which locator it
+names when there are several, is left to the later version. Question 6 asks.
 
-Fable rules on these, and the RFC states its case for each.
+### 5.4 The upgrade: no capture, no silent forks
 
-- **Invariant 4 and #11, "DNS is the namespace".** The invariant's purpose is to keep
-  personal identity off the wire and to make the accountable party the publisher. Both
-  survive: the identity names a publication, and a key is as accountable as a domain
-  (more, since a domain can be lost to a registrar while a key is lost only by its owner).
-  What goes is the claim that names must come from DNS.
-- **#17 and #61, identity and trust by location.** Kept, word for word, for web-rooted
-  identities. Generalized for key-rooted ones: the "location test" was always a proxy
-  for "these bytes are the publisher's", and a signature is that claim made directly.
-- **#122 and tn-11 §6, "never a signing key".** The refusal had two reasons:
-  - a per-author key would make people addressable;
-  - a signature on a request would give every origin a signing key that the design
-    didn't need.
+- **Capture.** A web blyg that publishes an inception record binds itself to a key.
+  Whoever controls the manifest for an hour could do that, and locking readers to that key
+  would turn a brief compromise into permanent capture. So a reader treats a new or
+  changed inception record exactly as §12.2 treats an identity change: user-confirmed, never
+  automatic. A record must also have been served consistently for a settling period before
+  a reader treats the binding as one-way. The period is the client's, like every timing
+  quantity (#123).
+- **Forked key logs.** Two valid rotation histories for one identity (a stolen root key and
+  the owner's rotation, or a partition) are surfaced as a suspected history rewrite (§13.3,
+  #18(b)). They never resolve silently. "The longest valid log" from version 1 is
+  withdrawn: without witnesses and first-seen ordering, which a partitioned radio network
+  lacks, it isn't safe.
 
-  The first reason stands: the key is the publication's, one per blyg, never in `author`.
-  The second was true of sealed content and isn't true here, because untrusted transports
-  can't work without one. The proposal is to keep tn-11's encryption key separate and add
-  signing keys under the root. tn-11's grant paths are unaffected.
+### 5.5 What a pin means off the web
+
+§8 rule 1 promises "200 forever" at a URL. An identity with no host can promise
+*verifiability* (the bytes, wherever found, check out forever) but not *availability*. The
+staged plan keeps §8 unchanged: a pin is still availability at the web locator, and adds
+verifiability. Whether a key-only blyg's pin means verifiability alone, and what that does
+to §13.4's retention test and §5.6's lineage rule, is left to the later version. Question 5
+asks.
+
+## 6. The staged plan
+
+| Step | What | Grade |
+|---|---|---|
+| **1** | The 1.0 text names *publication identity* and *locator* as separate ideas, inside #109's rewrite. A web origin is one kind of identity that is also its locator. | Text only |
+| **2** | `ident`, the inception record, the binding and the signed head go into §16 as ruled shapes (#42), with section 4's withdrawal rules | Ruled, not normative |
+| **3** | A web-rooted blyg MAY publish them. A reader that ignores them stays correct, so this is a revision by #43. It is exercised on two live nodes, with one reader that has the capability verifying signed copies fetched from a second locator. | Revision, then normative per #21 |
+| **4** | Key-only blygs, transport profiles beyond HTTPS, references without a web origin, pins off the web, and the §15.4 replacement for key-rooted senders | A later protocol version, gated on a BlyggerMesh pilot with a second implementation |
+
+1.0 forecloses less than version 1 feared: `ident` beside `origin` is additive after any
+freeze. The step that can't wait is step 1, so that 1.0's text doesn't define a blyg *as*
+its address.
+
+## 7. What changes in the spec, by step
+
+| Section | Steps 1–3 | Step 4 |
+|---|---|---|
+| Invariant 4 | "The only authenticated entity is the publication." "DNS is the namespace" becomes "a web origin's namespace is DNS; a key-rooted identity is self-certifying." Personal identity stays out. | — |
+| §2 | *Publication identity*, *locator*, *binding*, *head* defined | — |
+| §5.9, §10.2 | OPTIONAL `ident`; `data-blyg-ident` in bakes | `origin` for key-only blygs |
+| §6.1 | OPTIONAL inception record, binding, head in the manifest | — |
+| §8 | Pins also verify by hash | Pins off the web |
+| §9, §13.4, §13.5 | Section 4's rules for heads, expiry and carried bytes | — |
+| §12 | A resolved manifest may reveal a key identity; the upgrade is user-confirmed with a settling period | Resolution from an identity to its binding to a locator |
+| §13.3 | Forked key logs are a suspected rewrite | — |
+| §15.4 | Unchanged | Signature verification for key-only senders; a lower class allowed |
+| §16.13 | Unchanged | A locator change is not a move |
+| Invariant 2, #4 | Unchanged: every blyg in steps 1–3 has a web feed | A key-only blyg has no RSS feed and no L0 floor: a new conformance kind outside L0–L3, or a profile's own floor |
+
+## 8. Locked decisions this touches
+
+- **Invariant 4 and #11, "DNS is the namespace".** The load-bearing clauses are "identity
+  is never in the protocol" and "the only authenticated entity is the publication". #11's
+  "DNS remains the namespace" was written against a shared namespace of people
+  (`user@server`). A self-certifying publication identifier is neither shared nor
+  personal, so #11's purpose survives. Version 1 argued that "a key is as accountable as a
+  domain". That argument is withdrawn: a key is controlled, not accountable (section 5.2).
+  The case rests on two conditions instead. Web-rooted identity stays a permanent
+  first-class kind, and receivers may rank key-only senders lower.
+- **#122 and tn-11 §6, "never a signing key".** Narrowed, not reversed. tn-11 §6's sentence
+  stands for the **encryption** key, which still signs nothing (#101's second condition,
+  and rejected design 11). A **separate publication signing key** is admissible on the same
+  two conditions transposed: one per publication, never in `author`, and it claims
+  publication, never authorship. That depends on section 4 holding. One correction to
+  version 1: tn-11's grant paths are unaffected only while a web locator exists, since the
+  home document, grant files and request endpoint are authenticated by location.
+- **#17 and #61, identity and trust by location.** Unchanged for web-rooted identities, and
+  for every reader without the capability.
+- **#8, #18(c), #12: withdrawal, retention, re-emission.** Section 4.
+- **#2 and §16.8, no content-addressed identity.** Not violated (section 3.1).
+- **Invariant 2 and #4, the RSS floor.** Untouched by steps 1–3. Step 4 must answer it
+  (section 7).
 - **#1, the static file contract.** It survives as "a file contract over any transport".
-  The files are the same five resources, a blyg still needs only something that can serve
-  bytes, and on a radio that something is a microcontroller.
-- **#87, the fixed name.** Holds for the HTTPS profile, and for the same reason: a party
-  holding a web locator needs somewhere to start.
-- **#88, succession.** It shrinks, as section 3.3 says.
+- **#87, the fixed name.** Holds for the HTTPS profile.
+- **#88, succession.** Unchanged until step 4, when a locator change stops being a move.
 
-## 8. Positions held
+## 9. Positions held
 
-1. Identity, locator and binding are three separate wire concepts, and references name
-   identities.
-2. A key-rooted identity is self-certifying, derived from an inception record with
-   pre-rotation, and needs no directory or DNS.
-3. Signatures cover served bytes, once per publish event, through a signed state head.
-   Item documents and pins verify by hash.
-4. Root and publishing keys are separate, and devices hold only publishing keys.
-5. Web-rooted identities stay valid indefinitely, and the upgrade to key-rooted is
-   one-way.
-6. Transport profiles are separate documents. The spec defines resources and verification,
-   not radios.
-7. Personal identity stays out: the key authenticates a publication, not an author.
-8. This is a new protocol version by #43, scheduled before 1.0.
+1. Identity, locator and binding are three separate concepts, and the 1.0 text names them.
+2. A key-rooted identity is self-certifying, from an inception record with pre-rotation,
+   in the smallest profile that can be stated as a property, Ed25519 only.
+3. Signed heads cover whole document bytes as served, are re-signed on every change to the
+   surface, and expire.
+4. Carried unpinned content lapses with its head; pinned bytes may be carried indefinitely.
+5. Verifying signatures is a capability a reader opts into, never a baseline duty.
+6. Web-rooted identity is permanent and first-class. A web blyg's key is optional.
+7. The upgrade to a key is user-confirmed with a settling period; forked key logs surface
+   as a suspected rewrite.
+8. A separate publication signing key, one per publication, never in `author`; tn-11's
+   encryption key still signs nothing.
+9. Personal identity stays out.
+10. Staged: steps 1–3 before 1.0 as text, ruled shapes and a revision; step 4 in a later
+    version after a BlyggerMesh pilot.
 
-## 9. Questions for comment
+## 10. Questions for comment
 
-1. **Spelling.** Adopt an existing self-certifying DID method (`did:keri`, `did:webs`,
-   `did:peer`), or a Blygger-specific scheme with the same properties? #71 leans toward
-   adopting one, provided it can be verified with a standard library (the rule from
-   session 29).
-2. **Algorithms.** Ed25519 only at first (WebCrypto, Go, every microcontroller library)?
-   Or secp256k1 too, for interop with Nostr and Ethereum-derived `ids` (tn-6)? Each added
-   algorithm is a conformance cost (#103). One known gap: Python's standard library has no
-   Ed25519, so a Python reader would need a dependency to verify. The session-29 rule asks
-   that a normative rule be satisfiable from a standard library, and Fable should weigh
-   this gap against it.
-3. **1.0 and keys.** Should 1.0 require new blygs to be key-rooted, or keep web-rooted as
-   a permanent first-class kind? The first makes the medium transport-independent by
-   default. The second keeps "anything that can serve files" true for someone with only a
-   static host and no wish to hold a key.
-4. **What is signed.** Is a signed state head per publish enough, or do relays need
-   self-verifying single items, each signed, so that one document can travel alone? The
-   second costs a signature per version and helps radios most.
-5. **Revocation reach.** A revoked publishing key's signatures from before revocation:
-   valid, or suspect? The answer decides whether a stolen gateway's past output must be
-   republished.
-6. **Locality.** Should a geographic position or radio footprint be a manifest member, or
-   left entirely to profiles? The proposal treats locality as first-class. This RFC leaves
-   it out, because nothing in verification depends on it.
-7. **Mirrors.** With signatures, a third party can serve a blyg's bytes verifiably. Should
-   a binding be able to list mirrors the blyg didn't run? Or are such copies retention
-   (§13.4, #74), outside the binding?
-8. **Relation to RFC-4** (responding from anywhere). Does a key-rooted identity give
-   RFC-4 its "find the reader's studio" answer, through the reader's own binding?
+1. **Spelling.** Which existing DID method, if any, fits a minimal self-certifying profile
+   exactly? If none does, is a Blygger-specific spelling with the same properties
+   acceptable under #71?
+2. **Algorithms.** Ed25519 only? Python's standard library has no Ed25519, which is one
+   reason verification is a capability and not a duty (section 5.1). Is that enough, or
+   does the gap argue against keys at all?
+3. **Signing-key placement.** Is "root key offline, publishing keys on devices, delegations
+   listed in the binding" the right split? Or is it too much machinery for step 3, where
+   one key per web blyg might do?
+4. **Deniability.** Section 4 position 5: is the loss of deniability for signed unpinned
+   versions acceptable, given that signing stays optional for web blygs?
+5. **Pins off the web.** Verifiability alone, or must a key-only blyg name a locator that
+   promises availability?
+6. **References without a web origin.** What does `origin` hold for a key-only blyg, and
+   which of several locators does a reference name?
+7. **Expiry and settling quantities.** Client values set by measurement (#123), or a
+   protocol floor?
+8. **Locality.** Should a position or radio footprint ever be a manifest member, or stay
+   entirely in profiles?
+9. **Relation to RFC-4** (responding from anywhere). Does a reader's own key identity give
+   RFC-4 its "find the reader's studio" answer?
 
 ## Appendix A. What BlyggerMesh asks of the spec, and what it doesn't
 
-| Proposal section | Needs from the spec | Stays outside |
-|---|---|---|
-| §2 identity–locator bindings | This RFC, sections 3–5 | Key storage on devices |
-| §3 "publication rather than messaging" | Nothing new: items, versions, pins and threads as they are | — |
-| §3 discovery without connection | Announcements that verify against an identity (§3.4) | Packet encoding, airtime, rate limits |
-| §3 locality first-class | Question 6 | Direct and relayed encounters are a reader's observation |
-| §5 window gateway | Publishing keys delegated by the root (§4) | Firmware, Wi-Fi provisioning |
-| §6 announcements | The minimum verifiable content: identity, head sequence, digest, signature | The compact encoding: the radio profile |
-| §7 "carry cached data onward" | Self-verifying bytes, signed endcaps (§3.4) | Mule scheduling |
-| §8 larger artifacts | Hash-verified retrieval over any locator (§8 pins, `cid`) | Wi-Fi wake-up, BPv7 |
-| §13 authentication from untrusted relays | Section 3.4: the proposal's hardest open issue is this RFC's core | — |
+| Proposal section | Needs from the spec | Stays outside | Step |
+|---|---|---|---|
+| §2 identity–locator bindings | Sections 3, 5 | Key storage on devices | 1–3 |
+| §3 publication rather than messaging | Nothing new | — | — |
+| §3 discovery without connection | Announcements that verify (§3.4) | Packet encoding, airtime, rate limits | 4 |
+| §3 locality first-class | Question 8 | Direct vs relayed encounters | — |
+| §5 window gateway | Publishing keys, if question 3 keeps them | Firmware, Wi-Fi provisioning | 3–4 |
+| §7 carry data onward | Signed bytes, expiry, pinned bytes carried forever (section 4) | Mule scheduling | 4 |
+| §8 larger artifacts | Hash-verified retrieval over any locator | Wi-Fi wake-up, BPv7 | 4 |
+| §13 authentication from untrusted relays | Sections 3.4 and 4 | — | 3–4 |
 
 **Not opened:** a radio profile in the spec, any vendor dependency, personal identity,
-person-to-person messaging. The proposal itself says it is "a publication and interaction
-layer", not a networking protocol, and the spec should stay one level above that again.
+person-to-person messaging.
 
 ## Appendix B. Precedents
 
-- **Name separate from address:** HIP (RFC 7401); LISP (RFC 9300); Named Data Networking,
-  where every data packet is signed and named by content, not location.
-- **Self-certifying names:** libp2p Peer IDs; `did:key`; SSB feed ids; Nostr public keys.
-  All of these are a single key and can't rotate. KERI autonomic identifiers have
-  pre-rotation.
-- **Signed locator records:** IPNS records; Nostr NIP-65 relay lists; AT Protocol DID
-  documents naming a PDS.
+- **Name separate from address:** HIP (RFC 7401); LISP (RFC 9300); Named Data Networking.
+- **Self-certifying names:** libp2p Peer IDs, `did:key`, SSB feed ids and Nostr public
+  keys, each a single key that can't rotate; KERI autonomic identifiers, with
+  pre-rotation and witnesses.
+- **Signed locator records:** IPNS records; Nostr NIP-65; AT Protocol DID documents.
 - **Signed histories verified at relays:** AT Protocol repository commits; SSB logs.
 - **Store and forward:** Bundle Protocol v7 (RFC 9171).
 - **Typed addresses:** libp2p multiaddr.
