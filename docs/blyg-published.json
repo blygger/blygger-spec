@@ -365,7 +365,10 @@
       "notes": {
         "first": "What shipped in studio 0.79.0, 0.79.1 and 0.80.0: replies that say what they answer, quote refresh, posts shown as written.",
         "revision": "Post revised; see the source history."
-      }
+      },
+      "id": "00je0zdh8tqkgte2pqafsach0w",
+      "version": 1,
+      "source_sha256": "132fe624c914759fbc00403e705647b0fc5335c680da0f2495dc8eae408ca7af"
     }
   ]
 }
