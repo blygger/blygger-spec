@@ -1,13 +1,13 @@
 {
  "area": "clauses",
  "title": "Clause register & traceability",
- "generated_at": "2026-11-28T23:40:46+00:00",
+ "generated_at": "2026-12-13T04:41:10+00:00",
  "checks": [
   {
    "id": "register.counts",
    "title": "Clause register extracted",
    "status": "info",
-   "detail": "289 normative clauses (MUST 145, SHOULD 84, MAY 60) in 47 sections; 16 pending §16 sentences; 120 decisions; 461 tests joined from other areas. Side split: publisher 151, reader 85, client 23, sender 15, receiver 14, unknown 1",
+   "detail": "294 normative clauses (MUST 146, SHOULD 87, MAY 61) in 47 sections; 16 pending §16 sentences; 126 decisions; 461 tests joined from other areas. Side split: publisher 154, reader 85, client 23, receiver 16, sender 15, unknown 1",
    "spec_refs": [],
    "decisions": []
   },
@@ -15,7 +15,7 @@
    "id": "coverage.must",
    "title": "MUST clauses with a test",
    "status": "warn",
-   "detail": "49/145 MUST clauses have a clause-level test; 79 more are covered only at section level; 17 have no test at all. (Decision #48: every MUST is a failable clause, so every MUST wants a test.)",
+   "detail": "49/146 MUST clauses have a clause-level test; 80 more are covered only at section level; 17 have no test at all. (Decision #48: every MUST is a failable clause, so every MUST wants a test.)",
    "spec_refs": [],
    "decisions": [
     "#48"
@@ -424,8 +424,8 @@
   {
    "id": "coverage.must.15.4",
    "title": "§15.4 Structural verification — MUST coverage",
-   "status": "pass",
-   "detail": "All 2 MUST clauses tested.",
+   "status": "warn",
+   "detail": "1/3 MUST clauses untested at clause level: C-15.4-09 (section-level coverage only: C-15.4-09)",
    "spec_refs": [
     "§15.4"
    ],
@@ -463,7 +463,7 @@
    "id": "refs.dangling.document",
    "title": "§ references to headings that do not exist (whole document)",
    "status": "warn",
-   "detail": "§19.2 on line 3216",
+   "detail": "§19.2 on line 3248",
    "spec_refs": [
     "§19.2"
    ],
@@ -473,7 +473,7 @@
    "id": "decisions.cited",
    "title": "Decision numbers cited in normative text exist",
    "status": "pass",
-   "detail": "The spec cites 36 decisions by number in keyword sentences: #19, #29, #32, #40, #46, #49, #53, #54, #55, #56, #57, #59, #61, #62, #64, #65, #69, #70, #71, #73, #74, #76, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87, #95, #96, #98. The other 84 are linked only through the sections their records name.",
+   "detail": "The spec cites 36 decisions by number in keyword sentences: #19, #29, #32, #40, #46, #49, #53, #54, #55, #56, #57, #59, #61, #62, #64, #65, #69, #70, #71, #73, #74, #76, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87, #95, #96, #98. The other 90 are linked only through the sections their records name.",
    "spec_refs": [],
    "decisions": [
     "#19",
@@ -518,7 +518,7 @@
    "id": "decisions.grounding",
    "title": "How each locked decision reaches the living spec",
    "status": "info",
-   "detail": "normative 94, pending (§16 only) 8, token-only 9, none 9. A decision is 'normative' when a normative clause cites it or sits in a section its record names; 'token-only' when the only link is a shared wire token such as `stub_of`.",
+   "detail": "normative 100, pending (§16 only) 8, token-only 9, none 9. A decision is 'normative' when a normative clause cites it or sits in a section its record names; 'token-only' when the only link is a shared wire token such as `stub_of`.",
    "spec_refs": [],
    "decisions": []
   },
@@ -804,7 +804,7 @@
    "id": "decisions.chains",
    "title": "Amend / supersede / refine chains between decisions",
    "status": "info",
-   "detail": "34 edges (21 parsed from the records, 13 curated). #6 ← #99 amends; #9 ← #26 amends; #10 ← #104 amends; #13 ← #28 refines; #14 ← #16 amends, #51 amends, #22 resolves, #17 refines; #15 ← #21 amends, #23 amends; #16 ← #22 resolves; #20 ← #37 refines; #21 ← #23 refines, #43 refines, #42 refines; #23 ← #43 refines; #24 ← #25 refines; #27 ← #50 refines; #31 ← #52 refines; #32 ← #79 reverses; #33 ← #44 resolves, #45 resolves; #36 ← #38 extends; #38 ← #39 extends; #41 ← #47 resolves; #43 ← #49 corrects; #49 ← #55 refines; #50 ← #79 amends; #51 ← #87 amends; #67 ← #90 amends; #68 ← #10 amends, #107 amends; #89 ← #113 amends; #103 ← #82 supersedes",
+   "detail": "37 edges (24 parsed from the records, 13 curated). #6 ← #99 amends; #9 ← #26 amends; #10 ← #104 amends; #13 ← #28 refines; #14 ← #16 amends, #51 amends, #22 resolves, #17 refines; #15 ← #21 amends, #23 amends; #16 ← #22 resolves; #20 ← #37 refines; #21 ← #23 refines, #43 refines, #42 refines; #23 ← #43 refines; #24 ← #25 refines; #27 ← #50 refines; #31 ← #52 refines; #32 ← #79 reverses; #33 ← #44 resolves, #45 resolves; #36 ← #38 extends; #38 ← #12 amends, #39 extends; #41 ← #47 resolves; #43 ← #49 corrects; #49 ← #55 refines; #50 ← #79 amends; #51 ← #87 amends; #67 ← #90 amends; #68 ← #10 amends, #107 amends; #89 ← #113 amends; #97 ← #12 amends, #123 amends; #103 ← #82 supersedes",
    "spec_refs": [],
    "decisions": [
     "#6",
@@ -832,7 +832,19 @@
     "#67",
     "#68",
     "#89",
+    "#97",
     "#103"
+   ]
+  },
+  {
+   "id": "decisions.one-sided.12-38",
+   "title": "#38 does not record that #12 amends it",
+   "status": "warn",
+   "detail": "#12 says it amends #38, but #38's record never mentions #12; a reader of #38 alone gets the pre-amend rule.",
+   "spec_refs": [],
+   "decisions": [
+    "#12",
+    "#38"
    ]
   },
   {
@@ -844,6 +856,17 @@
    "decisions": [
     "#10",
     "#68"
+   ]
+  },
+  {
+   "id": "decisions.one-sided.12-97",
+   "title": "#97 does not record that #12 amends it",
+   "status": "warn",
+   "detail": "#12 says it amends #97, but #97's record never mentions #12; a reader of #97 alone gets the pre-amend rule.",
+   "spec_refs": [],
+   "decisions": [
+    "#12",
+    "#97"
    ]
   },
   {
@@ -891,6 +914,17 @@
    ]
   },
   {
+   "id": "decisions.one-sided.123-97",
+   "title": "#97 does not record that #123 amends it",
+   "status": "warn",
+   "detail": "#123 says it amends #97, but #97's record never mentions #123; a reader of #97 alone gets the pre-amend rule.",
+   "spec_refs": [],
+   "decisions": [
+    "#123",
+    "#97"
+   ]
+  },
+  {
    "id": "terms.bold-not-in-glossary",
    "title": "Bold terms in normative clauses that §2 Terminology does not define",
    "status": "warn",
@@ -922,12 +956,13 @@
    "id": "lint.lowercase-modals",
    "title": "Sentences in normative sections using lowercase must/should/required",
    "status": "warn",
-   "detail": "5 sentences read like obligations but carry no RFC 2119 keyword, so a conformance suite cannot see them. Most in: §14 (2), §5.2 (1), §8.4 (1), §15.3 (1). Full list in out/analysis.json → lowercase_modals.",
+   "detail": "6 sentences read like obligations but carry no RFC 2119 keyword, so a conformance suite cannot see them. Most in: §14 (2), §5.2 (1), §8.4 (1), §15.3 (1), §15.4 (1). Full list in out/analysis.json → lowercase_modals.",
    "spec_refs": [
     "§5.2",
     "§8.4",
     "§14",
-    "§15.3"
+    "§15.3",
+    "§15.4"
    ],
    "decisions": []
   },
@@ -980,7 +1015,7 @@
    "id": "density.sections",
    "title": "Keyword density per section",
    "status": "info",
-   "detail": "Densest: §13.1 40.0/100 lines, §5.4 28.6/100 lines, §12.3 27.3/100 lines, §5 21.6/100 lines, §5.3 18.4/100 lines. Normative sections of 12+ lines with no keyword at all: §6.2 Archive index — `items/index.json` (19 lines), §10.4 Snapshot independence (22 lines).",
+   "detail": "Densest: §13.1 40.0/100 lines, §5.4 28.6/100 lines, §12.3 27.3/100 lines, §5 21.6/100 lines, §5.8 18.6/100 lines. Normative sections of 12+ lines with no keyword at all: §6.2 Archive index — `items/index.json` (19 lines), §10.4 Snapshot independence (22 lines).",
    "spec_refs": [],
    "decisions": []
   },

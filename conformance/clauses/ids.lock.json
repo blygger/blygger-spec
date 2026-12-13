@@ -447,6 +447,16 @@
    "section": "5.7",
    "text": "Generated output may carry a directive on a line of its own, which transcludes at publish like any other (§10.1); the publisher MUST close the `blyg-tk-gen` wra"
   },
+  "C-5.7-14": {
+   "fp": "063d8dc7a763",
+   "section": "5.7",
+   "text": "**Sources survive a composing pass:** a span rewritten by a later generation SHOULD keep the sources its entry named, and a span that absorbs others SHOULD carr"
+  },
+  "C-5.7-15": {
+   "fp": "0132cda06ae7",
+   "section": "5.7",
+   "text": "A publisher's software SHOULD NOT remove an entry except by the author's own decision that the words are no longer the generator's; that judgement, like rule 10"
+  },
   "C-5.8-01": {
    "fp": "5c5c4886cc69",
    "section": "5.8",
@@ -481,6 +491,11 @@
    "fp": "f580c8a666d6",
    "section": "5.8",
    "text": "**`page` MAY be absolute** (new in 0.4; promoted from the 0.3 text's §16.6e)."
+  },
+  "C-5.8-08": {
+   "fp": "a6615df2fcd6",
+   "section": "5.8",
+   "text": "A publisher SHOULD write this element so that §15.4 step 1's rules find it: no `>` inside any attribute value of the tag, no character reference in `href` other"
   },
   "C-5.9-01": {
    "fp": "62cdbf4ceb52",
@@ -1467,6 +1482,16 @@
    "fp": "e9cd2b23471d",
    "section": "15.4",
    "text": "After the relation is found, a receiver SHOULD classify a `stub` or `transclusion` mention whose source document carries **no words of its own** as a **repost**"
+  },
+  "C-15.4-09": {
+   "fp": "d0402a0f316e",
+   "section": "15.4",
+   "text": "A receiver MUST locate a link written within these rules, and takes the first such element in document order."
+  },
+  "C-15.4-10": {
+   "fp": "45fc96d26d52",
+   "section": "15.4",
+   "text": "It MAY read more of HTML than this."
   },
   "C-15.5-01": {
    "fp": "5a5e321463f2",
