@@ -7,6 +7,24 @@ Per-session development log. Non-skippable: every coding session appends an entr
 > historical and are **not** retroactively edited: sessions before 6 correctly say
 > `ygg` because that was the name at the time.
 
+## Session 100 — 2026-12-12 — studio 0.79.0, 0.79.1 and 0.80.0 shipped; RFCs 9–11 posted; studio views render posts as written
+**Model:** Opus 5.5 (Fable 5.2 for one first-pass round, by sub-agent) · **Time:** day-long, across several context windows, to ~17:37 PT · **Committed:** yes · **Deployed:** studio 0.79.0, 0.79.1 and 0.80.0 to venkateshrao, blyg.blygger.org and PI (migrations 0071–0074); blygger.org twice
+
+**What & why:**
+- **0.79.0 (PR 228) and 0.79.1 (PR 235) shipped.** Kyle's review of 228 and an independent reviewer (spawned at Venkat's request) found real bugs; all fixed with oracle extensions and red/green checks before merge. Kyle had asked that the 2 s train bound be enforced. Venkat ruled it a guideline, not a guarantee: enforcing it meant restructuring the run plus a durable "mentions owed" ledger, all to prevent a display quirk. Refresh runs now record `largestGapMs`, and the plans were amended. 235 was still based on 228's branch after 228 merged; it was retargeted to main before merging, or it would have landed on the dead branch. Main's first Check on the 228 merge failed in a formatting partition's teardown after all its tests passed; a full re-run passed (a flake).
+- **RFC-9 (verification budget), RFC-10 (unbundled origins, from Venkat's BlyggerMesh proposal) and RFC-11 (client RAG, drafted by a sub-agent)** were posted before review, on Venkat's instruction, with a plain-language post. A Fable 5.2 first-pass round (`docs/reviews/2026-12-12-fable-first-pass-rfc-9-11.md`): RFC-9 and RFC-11 are sound. RFC-10 had three show-stoppers: baseline signature checking against #103; "one signature per publish" ignoring in-place document rewrites; withdrawal unacknowledged. Its verdicts are posted on #54–56, and RFC-10 v2 folds them in (staged plan, opt-in verification, expiring heads, #122 narrowed rather than reversed).
+- **0.80.0 (PR 242)**, the batch Venkat asked for:
+  - "in response to" links a page, not JSON (`remote_pages`, migration 0074; Jenna's and Mike Casey's blygs showed it; Venkat's own blyg never did, because his stubs start from imported items);
+  - select-to-quote in Reading (this reverses 0.31.0's removal, minus the pill);
+  - a blockquote button. It lives in its own module, because the formatting oracles' baseline rebuilds against main's `format-shortcuts.ts`, and a new export there broke every baseline partition in CI.
+  - a fix to a 0.79.1 regression that the `item-lifecycle` oracle's random seed found (a restored copy kept empty record slots);
+  - **studio views render posts as written.** Jenna reported a flattened strikethrough. The audit found the deeper cause: a plain-text excerpt habit I introduced in session 77 (`textContent.slice`). It had no reason outside genuinely plain destinations. Venkat ruled that nothing in the studio context is text-only. Every studio preview now renders the poster's own words as HTML, quoted blocks excluded, via `src/excerpt-html.ts`. Plain text stays for feed and page titles, meta descriptions, frozen captions and share text, with `~~ ^ ~ $ [image]` marks. API: `excerptHtml`/`labelHtml`, contract 7.7.0, SDK 0.33.0.
+- **CI timing corrected:** a whole Check run is about 15 minutes, not 2 h. I had quoted 2 h all session from a stale note; the memory is fixed. Ecosystem: Blyglet (blyglet.com, `djinna/blyg-ios`, open) credited to Jenna Dixon, with author and homepage fields added to the renderer. A "what shipped today" post thanks @kyle, @aneesh, @jenna and @mikecasey.
+
+**State after:** studio main `04feec7` = v0.80.0, tagged, released and announced, and live on three nodes (New Nature untouched, still on its own version). blygger.org is deployed with RFCs 9–11 on /rfcs/ and the Blyglet entry. RFCs 9–11 are open to 2027-01-12. Today's scratch worktrees are removed.
+
+**Open threads:** the Fable detailed review of RFCs 9–11 after 2027-01-12; whether to revise RFC-9 and RFC-11 to Fable's first-pass points before then. Quote refresh step 4 (the decision-model judgement) is not built. PRs 236 (Kyle's Oracles 0.0.7), 216 (conflicting) and 241 (Renovate, failing) are untriaged. The 0.80.0 CHANGELOG title doesn't name "rendered as written". `blygger-spec/CLAUDE.md` carry-overs are stale but held: that file carries Venkat's uncommitted devops edit. Jenna's Blyglet has the same flattened-strikethrough preview; she has not been told, on Venkat's word.
+
 ## Session 99 — 2026-12-10 — PR 230 merged; PR 228 refreshed and held for Kyle; PR 216 asked to split; the Watchtower SSD post published through coauthor
 **Model:** Opus 5.5 · **Time:** ~14:45–15:30 PST · **Committed:** yes (spec, studio PR branch, vgr-blyg) · **Deployed:** no; one post published on venkateshrao
 
