@@ -52,7 +52,7 @@ The editor's tool row has a new button that puts `>` before the selected lines: 
 
 - **@kyle** reviewed the 0.79 work closely enough to find problems that would have lost an editor's unsaved words. He also built the testing framework that caught a regression in today's batch before it shipped.
 - **@aneesh** reported the generated-text bug with eleven careful cases, all of which are now tests, and pointed out that replies didn't read as replies.
-- **@jenna** reported the struck-through text, with screenshots from the studio and from Blyglet, and her own blyg showed the JSON citation links.
+- **@jenna** reported the struck-through text, with screenshots from the studio and from Blyglet, the iPhone client she makes, and her own blyg showed the JSON citation links.
 - **@mikecasey**, whose blyg showed the citation bug a second time and made the cause clear.
 - Venkat Rao asked for each of today's features and decided what shipped.
 
