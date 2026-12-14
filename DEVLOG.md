@@ -9,7 +9,7 @@ Per-session development log. Non-skippable: every coding session appends an entr
 
 ## Session 102 — 2026-12-14 — Loose ends: blockquote icon, more/less like this, multi-pick picker; video clips built, paused at the gap check
 
-**Model:** Opus 5.5 (Fable consulted once by sub-agent) · **Time:** 2026-12-14 11:23 PT to 13:18 PT · **Committed:** yes, local only (studio `main` three commits; studio branch `feat/video-clips`, one WIP commit; spec: this entry) · **Deployed:** no · **Paused** by Venkat mid-task, not wrapped up
+**Model:** Opus 5.5 (Fable consulted once by sub-agent) · **Time:** 2026-12-14 11:23 PT to 13:25 PT · **Committed:** yes, local only (studio `main` three commits; studio branch `feat/video-clips`, one WIP commit; spec: this entry) · **Deployed:** no · Video paused by Venkat mid-task; session wrapped up
 
 **What & why:**
 - **Startup:** blygger.com contact field: 94 submissions, 76 since the field (2026-09-28), 37 with a contact (49%), 34 distinct, 32 of them emails (counts only, nothing printed). Web updater paused until Kyle answers on studio#243.
@@ -26,7 +26,7 @@ Per-session development log. Non-skippable: every coding session appends an entr
 - **Video, not built:** coauthor clip upload and `coauthor sync`; iPhone `.mov` (QuickTime) is refused; untested on a real phone; `API_BODY_LIMIT` (8 MB) bounds a clip, by design.
 - **Release:** the three main commits plus video go out as the next batch; nothing pushed (ask first).
 - My test draft `7qxn5bkdnnvcbjjsjsaqxev2bb` (empty) is still on Venkat's node; discard on his yes.
-- New: spec#51 (patwater, spare-token protocol) needs a reply; blygger-com PRs 12–14 (Renovate security bumps) to merge; census found `vgururao/vgr-blyg` (skip it: config, not a client); `blygger-org` census output uncommitted.
+- New: spec#51 (patwater, spare-token protocol) needs a reply; blygger-com PRs 12–14 (Renovate security bumps) to merge; census found `vgururao/vgr-blyg` (skip it: config, not a client); `blygger-org` census output restored (no blygger-org work this session). ROADMAP rows 198, 199 added, row 190 updated.
 
 ## Session 101 — 2026-12-13 — Web install and updates: plan posted, platform settled by experiment, update engine steps 1–3b built under oracles
 
