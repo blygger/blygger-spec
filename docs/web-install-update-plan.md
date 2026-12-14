@@ -132,8 +132,12 @@ Today each release ships `blygger-worker-X.Y.Z.tar.gz` (bundled `worker.js`, `mi
    SHA-256. Workers verify Ed25519 with WebCrypto, so the updater Worker checks it without dependencies.
    The public key is pinned in the engine. Key generation and custody follow
    the maintainers' key policy (Venkat generates; the private key lives only in a GitHub Actions
-   secret for the release job and in `.env.keys`). **Decision for Venkat** (§10, Q2): sign, or rely on
-   GitHub's HTTPS and checksums alone for the first version.
+   secret for the release job and in `.env.keys`). Signed from phase 1 (§10, Q2).
+   **Key handover:** the signature carries a key id, and the engine and every updater Worker hold a
+   *list* of trusted public keys from day one. A change of lead or a rotation is then a release, signed
+   by the old key, that adds the new key, and a later release that drops the old one. No owner has to
+   reinstall, and the private key never has to be handed over. The signing key, not the Cloudflare
+   account, is the one thing in this design that outlives a change of maintainer.
 5. **`stock-fingerprints.json`** — the SHA-256 of `worker.js` for this release, so the engine can tell a
    stock install from a modified one (§5.4).
 
@@ -153,12 +157,12 @@ Today each release ships `blygger-worker-X.Y.Z.tar.gz` (bundled `worker.js`, `mi
 4. Engine fetches and verifies the release (§4), then runs the plan: create D1 → apply all migrations
    (§5.3) → create R2 bucket → upload version with bindings and generated `COOKIE_SECRET` → set cron
    triggers → deploy → enable `workers.dev` or attach the custom domain → health check (§5.5).
-5. **The engine never sees the owner password.** It sets a one-time **setup code** secret and hands the
-   code to the owner's browser in the URL fragment of the final redirect; the Studio's first-run page
-   requires it and then has the owner choose a password (the studio-set password of ROADMAP row 18,
-   decision of session 43: a salted hash in D1). Until row 18 ships, the fallback is that the owner
-   types `OWNER_PASSWORD` into the installer page and the engine passes it straight to the secret API
-   without logging it; that fallback is marked temporary.
+5. **Owner password: pass-through.** The owner types `OWNER_PASSWORD` into the installer page and the
+   engine passes it straight to the secret API, never logging or storing it (law U9). This is the
+   design, not a stopgap (§10 Q4): the job's token already gives the engine more power than the
+   password does. When ROADMAP row 18 (studio-set password, a salted hash in D1) ships on its own
+   schedule, the installer can switch to a one-time setup code handed to the owner's browser in the
+   final redirect's URL fragment, so the owner chooses the password on the Studio's first-run page.
 6. Engine records an **install record** in the Studio's own D1 (`installer_meta`: account id, script
    name, D1 id, R2 bucket, domain, release, engine version). Nothing about the install is kept centrally
    beyond an anonymous job log (step names, durations, outcome; no account id, no domain).
@@ -305,11 +309,12 @@ the **full tier**: it can lose or corrupt data and it handles credentials.
 
 ### 7.3 Keeping the fake honest
 
-- **Live contract suite** (nightly in CI and before each release of the engine) runs a small fixed set
-  of histories against a sandbox Cloudflare account: the row 3–7 experiments, made permanent. If real
-  Cloudflare and the fake disagree on any observation, the fake is wrong and the release is blocked.
-  Account and token: a dedicated sandbox account with an API token stored as a CI secret
-  (**decision for Venkat**, §10, Q3).
+- **Live contract suite** runs a small fixed set of histories against real Cloudflare: the row 3–7
+  experiments, made permanent as `scripts/probe-cf-deploy.ts`. If real Cloudflare and the fake disagree
+  on any observation, the fake is wrong and the release is blocked. **Run by hand before each engine
+  release** with a maintainer's `wrangler login`, on throwaway resources it deletes (§10, Q3). No
+  Cloudflare credential is held in CI. A sandbox account with a CI-held token, for a nightly run, is
+  added only when it becomes necessary; the expected trigger is phase 5, when updates run unattended.
 - **Wrangler as reference:** the engine's upload metadata for a release must equal the metadata captured
   from Wrangler (§4.1) modulo installation ids; its migration ledger must be read back identically by
   `wrangler d1 migrations list`.
@@ -333,7 +338,7 @@ the **full tier**: it can lose or corrupt data and it handles credentials.
 - `GET {mount}/api/install-info` (owner; install record, running version, stock fingerprint).
 - `installer_meta` table (migration).
 - Update notice: **Update** button, last update outcome, auto-update toggle and status.
-- First-run page with setup code (depends on row 18, studio-set password).
+- Later, once row 18 ships: a first-run page that takes the setup code (§5.1 step 5).
 - Release build: `upload-metadata.json`, `migrations.json`, compatibility fields, signature,
   `stock-fingerprints.json`; migration class headers and their CI check.
 
@@ -347,7 +352,7 @@ the **full tier**: it can lose or corrupt data and it handles credentials.
 | 1 | Release artifacts (§4) and the N-1 gate | CI produces and verifies them on a tag; N-1 passes for the current release |
 | 2 | Engine: planner, driver, FakeCloudflare, model, oracles U1–U10 | Oracles and gap check green; live contract suite agrees with the fake |
 | 3 | Manual updates: hosted service, Studio button, `api/health`, `api/install-info`, `npm run cf-update` | A real stock install updated from two releases back on a sandbox account; venkateshrao node updated by the button |
-| 4 | Install: hosted installer, setup-code first run (row 18), Deploy button side path, `blygger.org/start/` | A person with only a browser installs; Playwright run green |
+| 4 | Install: hosted installer (password pass-through), Deploy button side path, `blygger.org/start/` | A person with only a browser installs; Playwright run green |
 | 5 | Automatic updates: updater Worker, minted token, delay window, gradual deploy | Two consecutive releases auto-applied on a sandbox install; a deliberately failing release rolled back |
 
 Phases 1 and 2 are the bulk of the work and can run in parallel. Phase 3 is where operators feel it, and
@@ -359,11 +364,20 @@ it reaches today's stock installs; source installs with patches stay on `npm run
 
 **For Venkat**
 
-1. Which Cloudflare account owns `install.blygger.org` and the public OAuth client?
-2. Sign releases from phase 1 (recommended; mandatory before phase 5), or checksums only at first?
-3. A dedicated sandbox Cloudflare account for the live contract suite, with a CI-held API token?
-4. Does row 18 (studio-set password, recovery code) move ahead of phase 4, or does the installer ship
-   with the temporary pass-through?
+1. ~~Which Cloudflare account owns `install.blygger.org` and the public OAuth client?~~ **Ruled
+   2026-12-13: Venkat's personal account** (where `blyg.blygger.org` already runs). Not a lock-in: no
+   installed Studio stores our client id or a token from us, so a successor creates a new OAuth client in
+   their own account, re-verifies the domain and redeploys; the `blygger.org` zone can be moved between
+   accounts. Making a client public is permanent, but only for that client.
+2. ~~Sign releases from phase 1, or checksums only at first?~~ **Ruled 2026-12-13: sign from phase 1.**
+3. ~~A sandbox Cloudflare account with a CI-held token for the live suite?~~ **Ruled 2026-12-13:
+   manual until necessary.** An API token can be scoped to an account but not to particular Workers,
+   so a CI-held token in the personal account could reach every live Worker there.
+4. ~~Does row 18 move ahead of phase 4?~~ **Ruled 2026-12-13: only if logically necessary, and it is
+   not.** During a job the engine already holds a token that can read and write the Worker and its D1,
+   so seeing the password it passes straight to the secret API adds no power it lacks. The pass-through
+   (never logged, never stored) is the design, not a stopgap; §5.1 step 5's setup code becomes an
+   improvement for when row 18 ships on its own schedule.
 
 **For Kyle (oracle design)**
 
