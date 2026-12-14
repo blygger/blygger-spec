@@ -7,6 +7,27 @@ Per-session development log. Non-skippable: every coding session appends an entr
 > historical and are **not** retroactively edited: sessions before 6 correctly say
 > `ygg` because that was the name at the time.
 
+## Session 102 — 2026-12-14 — Loose ends: blockquote icon, more/less like this, multi-pick picker; video clips built, paused at the gap check
+
+**Model:** Opus 5.5 (Fable consulted once by sub-agent) · **Time:** 2026-12-14 11:23 PT to 13:18 PT · **Committed:** yes, local only (studio `main` three commits; studio branch `feat/video-clips`, one WIP commit; spec: this entry) · **Deployed:** no · **Paused** by Venkat mid-task, not wrapped up
+
+**What & why:**
+- **Startup:** blygger.com contact field: 94 submissions, 76 since the field (2026-09-28), 37 with a contact (49%), 34 distinct, 32 of them emails (counts only, nothing printed). Web updater paused until Kyle answers on studio#243.
+- **Blockquote button is a speech bubble** (studio `7c93e51`). Venkat thought quote/unquote was broken; it worked, and he had been pressing the indent button, whose icon looked like the quote bar.
+- **More / less like this replaces thumbs** (`5c17793`). The thumbs read as a like sent to the author; they are a private reader signal, never on the wire and read by nothing yet (4 up, 0 down on Venkat's node; 431 logged interactions). Trend-line arrows (a bare ↗ is the studio's stub/open glyph), a toast "· private, never sent", the same words on signals, More, Settings and the swipe. Stored data, routes and `thumb_*` kinds unchanged. 52 e2e pass.
+- **Picker multi-select** (`4358fad`): a click checks a row, checks survive new queries, **insert N** inserts in the order checked: links one per line, quotes a blank line apart, sources a space apart in a TK instruction (`paletteInsertMany`). Enter inserts the checked rows or, with none, the highlighted one. 27 unit, 77 e2e pass.
+- **Studio main checkout's `node_modules` refreshed** (`npm ci --legacy-peer-deps`): UI typecheck 85 errors → 0; the carry-over is done.
+- **Video clips (ROADMAP row 190), on `feat/video-clips` (`0495189`, WIP).** Fable's ruling: admit `<video>` on import by **redrawing** it (https or relative src from the element or its first `<source>`, https poster, integer size, always `controls preload="metadata" playsinline`, no autoplay/loop/muted; no usable src → unwrap; `audio` stays unwrapped); a §5.4 advisory sentence ("a reader that cannot draw a media type links to it") for Fable and Venkat to record with row 190 or 169, not Opus's build; the range path is leak-class. Built: mp4/webm upload sniffed by bytes; byte ranges in `serveMedia` (206, 416, `If-Range`, `If-None-Match`), only after the visibility check (`src/media-range.ts`); `![alt](x.mp4)` renders `<video>` with the link inside; unplaced clip attachments render as players on pages and in the feed, never the social image; editor upload accepts clips. **Venkat's addition:** the limits are settings, `videoClipMb` (default 7) and `videoClipsMax` (default 100, 0 = off), contract 7.8.0, SDK 0.34.0. Size, not duration, is the limit. **Found:** the media route's file pattern refused any extension with a digit, so a published `.mp4` 404'd; the media visibility oracle gained an mp4 lifecycle and range-read histories, RED on the old pattern, GREEN on the fix (17/17). My deviation from Fable, recorded: a relative video src is admitted like an image's (it resolves against the reader's own origin); never http.
+
+**State after:** studio `main` is 3 commits ahead of origin, not pushed. `feat/video-clips` has the WIP commit; 16 video tests pass. The worker suite and the picker's formatting oracle run were still running when work paused (results not read).
+
+**Open threads:**
+- **Video, next:** close the gap check on `serveMedia` + `src/media-range.ts`: **93 gaps** (log of the run in the session's temp dir; rerun `npm run test:oracles:gaps -- --runtime worker --files test/media-visibility-security.oracle.test.ts --source src/index.ts,src/media-range.ts`). About 45 in `media-range.ts` and 42 in the new range lines are this session's; 48 in older `serveMedia` lines predate it. CI's worker gap job only mutates `src/oauth-storage.ts`, so `src/index.ts` was never gap-checked. Design-grammar trigger fired (≥3 gaps in one function): do the card first. Venkat to choose how far to take it (all 93, today's only, or file the rest for Kyle).
+- **Video, not built:** coauthor clip upload and `coauthor sync`; iPhone `.mov` (QuickTime) is refused; untested on a real phone; `API_BODY_LIMIT` (8 MB) bounds a clip, by design.
+- **Release:** the three main commits plus video go out as the next batch; nothing pushed (ask first).
+- My test draft `7qxn5bkdnnvcbjjsjsaqxev2bb` (empty) is still on Venkat's node; discard on his yes.
+- New: spec#51 (patwater, spare-token protocol) needs a reply; blygger-com PRs 12–14 (Renovate security bumps) to merge; census found `vgururao/vgr-blyg` (skip it: config, not a client); `blygger-org` census output uncommitted.
+
 ## Session 101 — 2026-12-13 — Web install and updates: plan posted, platform settled by experiment, update engine steps 1–3b built under oracles
 
 **Model:** Opus 5.5 · **Time:** 2026-12-13 19:47 PT to 2026-12-14 09:50 PT, across several context windows · **Committed:** yes (spec: plan doc, this entry; studio: branch `feat/web-install`, local) · **Deployed:** no

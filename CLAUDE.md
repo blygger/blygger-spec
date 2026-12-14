@@ -250,6 +250,7 @@ Venkat, session 88: every issue, PR, branch and worktree in flight gets a short 
 | **gap job** | studio#188 | — | — | filed session 89 for Kyle: Check runs the gap check on a PR's changed owned lines |
 | **CI time** | studio#221 | — | — | filed session 94 for Kyle: `reader-oracles` (~1 h 50 m) in required Check makes every PR and release wait ~2 h; ROADMAP row 177 |
 | **gap job** (PR) | studio#216 | Kyle's | — | held (session 93) until Kyle answers about moving `reader-oracles` (~2 h) out of required Check |
+| **video clips** | ROADMAP row 190 | `feat/video-clips` (local, `0495189` WIP) | main checkout | built and tested; paused at the gap check (93 gaps in `serveMedia` + `src/media-range.ts`, 48 of them older); contract 7.8.0, SDK 0.34.0 |
 | **web updater** | studio#243 (plan, Kyle tagged) | `feat/web-install` (local, `6247840`) | `wt-install` (session-101 scratchpad, own `node_modules`) | engine steps 1–3b built under oracles: migrations, code update, release check, target by database proof; next the job runner, then Studio changes, then the hosted service; plan `docs/web-install-update-plan.md` |
 | **refresh daemon** | PR 228 (0.79.0) | `feat/reply-context` (old head kept as local `backup/reply-context-pre-0781-rebase`) | `wt-reply` (session-96 scratchpad, real `node_modules`) | the 0.79.0 batch: replies, quote refresh and editorial queue, Stale Refs, stored bylines, Studio style; CI green on `0409f02`, then main merged in (`a73a60a`) for the 0.78.1 CHANGELOG fix; waiting on Kyle's review (`owner:editorial`, four oracles); merge, deploy (0071, 0072; bookmarks first) and release each need Venkat's yes |
 
@@ -271,10 +272,11 @@ Venkat, session 88: every issue, PR, branch and worktree in flight gets a short 
 
 Delete an entry once it is done or Venkat says to drop it. An empty list means say nothing.
 
+- **Next session first (from session 102, 2026-12-14, paused mid-task): video clips (row 190).** Studio `main` is 3 local commits ahead (blockquote icon, more/less like this, picker multi-select); `feat/video-clips` holds the video WIP. Ask Venkat how far to close the 93 gaps (DEVLOG session 102 open threads), then: design grammar for `serveMedia`, close gaps, full suite, e2e, commit, and ask before pushing. The web updater is paused until Kyle answers on studio#243. Also: reply on spec#51, merge blygger-com PRs 12–14, discard test draft `7qxn5bkdnnvcbjjsjsaqxev2bb` on his yes.
+
 - **Next session first (from session 101, 2026-12-14): the web updater.**
   - **Waiting on Venkat:** U10 stock detection by build-time self-report (`docs/web-install-update-plan.md` §5.4); whether to push studio `feat/web-install` (four commits, local).
   - **Next to build:** the job runner; Studio changes (`installer_proof` endpoint, `api/health`, install info, Update button); the hosted service, which needs the phase-0 OAuth client and Venkat signed in to the Cloudflare dashboard in Chrome.
-  - **Main checkout's `node_modules` is stale** (`@tanstack/oracles` 0.0.0 against the lockfile's 0.0.1): the gap check refuses there. Run `npm ci --legacy-peer-deps` when no other session is using it.
   - **Two stale authored discard mutants** no longer match `src/model.ts` (`publish-records-no-source`, `source-stored-always-null-marker`): two open gaps in every Studio oracle run.
   - Live probes: `scripts/probe-cf-d1.ts` and `scripts/probe-cf-workers.ts` on the branch, run by hand with `CF_PROBE_ACCOUNT` and `CF_PROBE_TOKEN` from `npx wrangler auth token`.
 
