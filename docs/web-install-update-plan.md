@@ -59,6 +59,9 @@ Each row was settled by experiment against Venkat's personal Cloudflare account 
 | 11 | Token lifetime, refresh tokens | Undocumented for self-managed clients. Discovery advertises `offline_access` and the `refresh_token` grant. Wrangler's first-party token: ~1 h access token plus a refresh token. | Docs, Wrangler config; phase 0 |
 | 12 | Deploy to Cloudflare button | Exists. Provisions D1/R2 from `wrangler.jsonc`, runs migrations from the `deploy` script, **but clones the repo into the user's GitHub/GitLab account** and builds there. Fine for technical users; not the default. | Docs |
 | 13 | Temporary accounts ("claim deployments") | Exist, 60-minute claim window. D1 capped at 100 MB, **R2 not supported**, platform keeps no access after claim. Not usable: the Studio needs R2. | Docs |
+| 14 | Does `keep_bindings` keep what is serving? | **No.** It copies from the newest *uploaded* version, deployed or not, and works for every type (`plain_text`, `d1`, `r2_bucket`, secrets). A type not listed is dropped without an error; a binding sent explicitly replaces a kept one. After a rollback, or an operator's `wrangler versions upload`, keeping everything inherits the wrong version's settings. Hence §5.2's rule (session 101). | Live, 2026-12-14 |
+| 15 | Do D1's HTTP API and comments behave as the engine assumes? | **Yes.** `INSERT … RETURNING` returns its row (the lock); a block comment holding `;` and `--` inside a string are fine; a last statement with no semicolon before a comment works with the engine's `\n;\n` join (Wrangler itself fails on such a file). A column added with a trailing comment breaks SQLite's schema text in every tool. | Live (`scripts/probe-cf-d1.ts`, 8/8) |
+| 16 | Does a deploy serve at once? | **No.** A deploy or rollback took up to ~90 s to answer on workers.dev. The health check must wait for the new release to answer, or it rolls back healthy releases. | Live (`scripts/probe-cf-workers.ts`, 5/5) |
 
 Rows 2, 10 and 11 need a test OAuth client, which needs a signed-in dashboard session: phase 0 (§9)
 finishes them with a script (`scripts/probe-cf-oauth.ts`, below) and records the results here.
@@ -186,6 +189,13 @@ Today each release ships `blygger-worker-X.Y.Z.tar.gz` (bundled `worker.js`, `mi
 6. Destructive migrations (class `destructive`) need an explicit second confirmation naming them, and the
    engine shows the bookmark id with the one-line restore command.
 
+**As built (session 101, studio branch `feat/web-install`):** the target is found by a **database proof**, not
+by `install-info` and route matching: the Studio writes a one-time token into its own D1 (`installer_proof`)
+at its owner's request, and the engine takes the one Worker whose serving versions bind a database holding
+it (`src/installer/target.ts`). The update sends the serving version's readable bindings back explicitly and
+keeps only secrets, and proceeds only when the newest uploaded version is the serving one or the engine's own
+upload based on it; otherwise it refuses before any write (`src/installer/update-worker.ts`; row 14).
+
 ### 5.3 Migrations
 
 - **Ledger:** Wrangler's `d1_migrations` table, unchanged, so `npm run upgrade` and the engine can take
@@ -212,6 +222,11 @@ or local extensions: the engine refuses and points to `npm run upgrade`. **Adopt
 whose running code is byte-identical to a stock release (an operator who never patched) is updatable;
 `installer_meta` is created on first update from the observed bindings, with the owner confirming each
 identified resource.
+
+**Proposed session 101, waiting on Venkat:** a hash of the serving code cannot identify a stock install,
+because source installs bundle their own code and would never match. Instead the Studio reports at build
+time whether it carries local patches, local extensions or local models, and the engine refuses any that
+reports one. Self-reported; a false report harms only the reporting install.
 
 ### 5.5 Health check and rollback
 

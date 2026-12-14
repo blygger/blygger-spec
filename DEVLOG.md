@@ -7,6 +7,34 @@ Per-session development log. Non-skippable: every coding session appends an entr
 > historical and are **not** retroactively edited: sessions before 6 correctly say
 > `ygg` because that was the name at the time.
 
+## Session 101 — 2026-12-13 — Web install and updates: plan posted, platform settled by experiment, update engine steps 1–3b built under oracles
+
+**Model:** Opus 5.5 · **Time:** 2026-12-13 19:47 PT to 2026-12-14 09:50 PT, across several context windows · **Committed:** yes (spec: plan doc, this entry; studio: branch `feat/web-install`, local) · **Deployed:** no
+
+**What & why:**
+- **Landscape check** of a ChatGPT summary on browser-based install and update. Public self-managed OAuth clients exist since 2026-06-03 (private by default, public after DNS verification, permanent). Temporary accounts lack R2. The Deploy button needs the user's GitHub. `api.cloudflare.com` refuses browser CORS, so the engine runs server-side.
+- **Plan written and posted:** `docs/web-install-update-plan.md`, studio#243 (Kyle tagged). Venkat ruled: Q1 his personal Cloudflare account (not lock-in: no install stores our client id); Q2 sign releases from phase 1, with a list of trusted keys named by id so a change of maintainer is a release; Q3 live contract suite by hand until necessary (a CI token can reach every Worker in an account); Q4 row 18 is not logically necessary, so the installer passes the owner password straight through. Venkat chose **updates first**, installer later.
+- **Platform settled live** on throwaway resources in the personal account, all deleted:
+  - R2, D1, Versions and Deployments through the API;
+  - `keep_bindings` preserves secrets only when listed, and versions are snapshots that a rollback restores;
+  - D1 `/query` requests are atomic, and the ledger agrees with Wrangler.
+  - **`keep_bindings` copies from the newest uploaded version, not the serving one** (plan §2 row 14). Venkat approved the resulting rule: send the serving version's readable bindings, keep only secrets, refuse when a newer version exists that the engine did not make from the serving one.
+- **Engine built** on studio branch `feat/web-install` (`src/installer/`), each step oracle-first (red on a stub, then green) with authored mutants and a live probe:
+  1. migrations over D1 HTTP (`migrate.ts`): 4 laws. The oracle found a race in the first lock; the lock is now one `INSERT … RETURNING`. `scripts/probe-cf-d1.ts` passes 8/8.
+  2. the code update (`update-worker.ts`): 3 laws, Wrangler's commands between updates. Venkat's update-step laws gained one clause, that the serving version runs the release's compatibility date and flags. `scripts/probe-cf-workers.ts` passes 5/5.
+  3. signed release check (`release.ts`, U8), and the target by database proof (`target.ts`, U6).
+  Every runnable mutant on the owned code is killed. One unobservable mutant (the `extractable` flag on a verify-only key) is reported as a framework limitation.
+
+**State after:** studio `feat/web-install` = `6247840` (four commits on `3a40582`), not pushed. Its scratchpad worktree has its own `node_modules`; the main checkout's is stale. Spec: plan updated with rows 14–16 and the as-built notes. ROADMAP row 173 updated.
+
+**Open threads:**
+- **Waiting on Venkat:** U10 stock detection by build-time self-report (plan §5.4), and whether to push the branch.
+- **Next to build:** the job runner (lock, release check, target, D1 bookmark, migrations holding back destructive ones, update, health with propagation wait); Studio changes (`installer_proof` endpoint and table, `api/health`, install info with the stock report, Update button); the hosted service, which needs the phase-0 OAuth client and Venkat signed in to the Cloudflare dashboard in Chrome.
+- **Found on main, not fixed:**
+  - the main checkout's `node_modules` has `@tanstack/oracles` 0.0.0 where the lockfile pins 0.0.1, so the gap check refuses there (`npm ci --legacy-peer-deps` when no session is using it);
+  - two authored discard mutants (`publish-records-no-source`, `source-stored-always-null-marker`) no longer match `src/model.ts`, leaving two open gaps in every Studio oracle run.
+- Kyle's answers to plan §10 Q5–8. spec#57 (Aneesh, live crawl too slow) and the untriaged PRs from session 100 are still open.
+
 ## Session 100 — 2026-12-12 — studio 0.79.0, 0.79.1 and 0.80.0 shipped; RFCs 9–11 posted; studio views render posts as written
 **Model:** Opus 5.5 (Fable 5.2 for one first-pass round, by sub-agent) · **Time:** day-long, across several context windows, to ~17:37 PT · **Committed:** yes · **Deployed:** studio 0.79.0, 0.79.1 and 0.80.0 to venkateshrao, blyg.blygger.org and PI (migrations 0071–0074); blygger.org twice
 
