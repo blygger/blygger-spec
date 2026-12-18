@@ -66,6 +66,10 @@ Seeds come from three places, in order:
   almost nothing. Unpinned-version probes are capped (2 per item, 12 per
   origin) and chosen deterministically so `--offline` reruns hit the cache.
 - A full cold crawl of ~20 blygs is ~2,700 requests and takes ~5 minutes.
+  **That no longer holds:** on 2026-12-12, with 50+ blygs listed and the
+  fetchers following each manifest (#47, #50), a cold crawl passed 47 minutes
+  and 11,800 requests without finishing. Don't run a full crawl as part of a
+  toolkit refresh; see [#57](https://github.com/blygger/blygger-spec/issues/57).
 
 ## What is checked
 

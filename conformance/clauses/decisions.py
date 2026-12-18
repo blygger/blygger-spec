@@ -108,7 +108,7 @@ def parse(claude_md: Path) -> list[dict]:
         start = next(i for i, l in enumerate(lines) if l.startswith("## Locked decisions"))
     except StopIteration:
         sys.exit("no '## Locked decisions' heading in CLAUDE.md")
-    entries, cur = [], None
+    entries, cur, blank = [], None, False
     for i in range(start + 1, len(lines)):
         l = lines[i]
         if l.startswith("## "):
@@ -117,7 +117,12 @@ def parse(claude_md: Path) -> list[dict]:
         if m:
             cur = {"number": int(m.group(1)), "line": i + 1, "raw": m.group(2)}
             entries.append(cur)
-        elif cur and l.strip():
+            blank = False
+        elif not l.strip():
+            blank = True
+        elif cur and blank:
+            break  # a fresh paragraph that is not a numbered entry: the list ended
+        elif cur:
             cur["raw"] += " " + l.strip()
 
     out = []
@@ -192,6 +197,14 @@ def main(argv=None) -> int:
     ver = ver or SPEC_VERSION
     DOC_HINTS = doc_hints(ver)
     ds = parse(args.claude_md)
+    # Guard against the one-line index: a trimmed CLAUDE.md keeps the headings
+    # and moves the full text elsewhere, which would silently write a register
+    # stripped of dates, rationale and relations.
+    bold = sum(1 for d in ds if d["text"].lstrip().startswith("**"))
+    if ds and bold * 2 < len(ds):
+        sys.exit(f"{args.claude_md}: the locked-decision list reads as a one-line index "
+                 f"({bold} of {len(ds)} entries carry a bold headline). Point --claude-md at "
+                 "the full list, e.g. a file written by `git show origin/main:CLAUDE.md`.")
     args.out.write_text(json.dumps({"source": "CLAUDE.md", "spec_version": ver, "decisions": ds}, indent=1, ensure_ascii=False) + "\n")
     nrel = sum(len(d["relations"]) for d in ds)
     print(f"decisions: {len(ds)} (#{ds[0]['number']}–#{ds[-1]['number']}), {nrel} amend/supersede-type edges")

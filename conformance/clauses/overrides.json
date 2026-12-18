@@ -44,7 +44,8 @@
   "P-16.6e-01": ["C-6.1-08"],
   "P-16.6e-02": ["C-6.1-09"],
   "P-16.6e-03": ["C-5.8-07"],
-  "P-16.6f-01": ["C-5.6-11"]
+  "P-16.6f-01": ["C-5.6-11"],
+  "P-16.16-01": ["P-16.16-02"]
  },
  "decision_classes": {
   "_doc": "Why a decision has no (or only indirect) normative clause. process = governs the project, not the wire; note = lives in a technical note, never protocol; studio = client-side by design; refusal = a decision NOT to add something; vocabulary = spelling of tokens; deferred = pushed to a later level; foundational = stated as a §1 invariant rather than as clauses.",

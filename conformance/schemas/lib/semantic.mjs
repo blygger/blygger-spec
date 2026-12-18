@@ -191,14 +191,23 @@ rule("transclusions.baked-wrappers", "each entry has a matching baked blockquote
   return errs;
 });
 
-rule("selector.matches-bake", "a partial's baked <p> lines equal selector.exact", ["§10.2"], ["#49"], "warn", (d) => {
+// Text content per §10.2 and #118: block boundaries at the start and end tags of
+// block elements, inline tags dropped, whitespace collapsed within each run.
+// A partial bake's lines may be <p> or, since #114, <li> in a <ul>/<ol>.
+const BLOCK_TAG = /<\/?(?:p|li|ul|ol|blockquote|div|h[1-6]|pre|figure|figcaption|table|tr|td|th|hr|br)\b[^>]*>/gi;
+const textContent = (html) =>
+  html.split(BLOCK_TAG)
+    .map((run) => decode(run.replace(/<[^>]*>/g, "")).replace(/\s+/g, " ").trim())
+    .filter(Boolean)
+    .join("\n");
+
+rule("selector.matches-bake", "a partial's baked text content (its <p> or <li> lines) equals selector.exact", ["§10.2"], ["#49", "#114", "#118"], "warn", (d) => {
   if (d.kind !== "thread") return [];
   const w = bakedWrappers(d.content_html || "");
   const errs = [];
   (d.transclusions || []).forEach((e, i) => {
     if (!e.selector || !w[i]) return;
-    const paras = [...w[i].inner.matchAll(/<p>([\s\S]*?)<\/p>/g)].map((m) => decode(m[1]));
-    if (paras.join("\n") !== e.selector.exact) errs.push(`#${i}: baked text ≠ selector.exact`);
+    if (textContent(w[i].inner) !== e.selector.exact.replace(/[^\S\n]+/g, " ").split("\n").map((l) => l.trim()).filter(Boolean).join("\n")) errs.push(`#${i}: baked text ≠ selector.exact`);
   });
   return errs;
 });
