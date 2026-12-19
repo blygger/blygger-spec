@@ -294,6 +294,13 @@ one line and ask about the book**.
    follow the token or the approval? If the approval, is `owner:publish` on an agent's
    grant acceptable with a per-post owner command as the only gate? Until ruled, coauthor
    stays `owner:read owner:draft` and the owner publishes from the studio.
+   **Overtaken for one case (Venkat, 2026-12-19, session 103):** scheduled digests publish
+   themselves, with no per-post approval. A digest configured `publish: true` adds
+   `owner:publish` to its blyg's grant and publishes once the studio's preview accepts the
+   text (coauthor design §15). It publishes under the grant's byline, which is the owner's
+   today. Every other coauthor job still drafts only. Still open for Fable: whether that
+   byline is right for unattended generated posts (tn-6 §5.6 item 2), and whether the
+   per-config gate is enough.
 
 **Opus-tier, not Fable's — listed so a Fable session does not take them by habit.**
 [blygger-spec#19](https://github.com/blygger/blygger-spec/issues/19) (fetched text is data,
