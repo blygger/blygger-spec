@@ -7,6 +7,24 @@ Per-session development log. Non-skippable: every coding session appends an entr
 > historical and are **not** retroactively edited: sessions before 6 correctly say
 > `ygg` because that was the name at the time.
 
+## Session 105 — 2026-12-20 to 2026-12-21 — studio 0.81.0 (video clips) released; the Pack B lab post; Kyle's grant design accepted; blygger.com deployed
+
+**Model:** Opus 5.5 · **Time:** 2026-12-20 to 2026-12-21 ~14:00 PT, with breaks · **Committed:** yes (studio, spec, org, com, coauthor, devops) · **Deployed:** studio 0.81.0 to venkateshrao, PI and blyg.blygger.org; blygger.com; blygger.org · **Published:** the Pack B lab post on venkateshrao; the 0.81.0 announcement on blyg.blygger.org
+
+**What & why:**
+1. **Startup.** Venkat: name every numbered thing with an alias. spec#51 (spare-token protocol) counts as answered by him; reactive from here. The session-102 test draft was already gone. The coauthor VM keeps `ANTHROPIC_KEY_BLYGS_VENKATESHRAO` although it uses the exe.dev gateway (devops `362be7c`, local-only repo).
+2. **The Pack B lab post** (phyint lab agent) went through the coauthor VM. The agent didn't know blyg syntax, so its pasted quote became a native partial transclusion (`![[id]]` plus `> passage`). Tagged into the Physical Intelligence hopper and published as `67rbbtt7xs93qv478xrpj90xm4`; checked logged out (page 200, quote renders as an excerpt of v1, 7 images 200). Coauthor to-dos (`2d1cb8b`, `a8c43c1`): add blyg markup to blyg-unaware drafts; act on hopper requests and add to existing hoppers on its own initiative. **Venkat later allowed `owner:manage` for that** (hopper membership only, `082711b`).
+3. **Video clips, row 190: the gap check closed, 76 → 0** (a rerun found 76, not 93). Two new laws Venkat approved: `media-byte-range` (RFC 9110 §14 single ranges, If-Range strong only, If-None-Match wins, `Accept-Ranges`) and `media-inert` (SVG sandbox, nosniff), in `test/media-range.oracle.test.ts`; `media-visibility-security` strengthened (URL forms, lost bytes answer 404, cache lifetimes, a token without `owner:private` can't read a private item's media). `serveMedia` simplified (exact `r2_key` match replaces the digest regex). **One bug:** a reversed range at or past the end answered 416 instead of the whole file. e2e `video-clips.spec.ts` added. A CI-only type failure (`sanitize.ts` `Element` under `tsconfig.oracles`) was mine: `npm run typecheck` runs four configs.
+4. **0.81.0 released** (PR 246, merge `a490cfe`, tag `v0.81.0`): clips, more/less like this, multi-pick picker, blockquote icon. Main's first Check failed on a tree identical to the green PR head: a mobile e2e timeout, and a formatting-baseline random seed that timed out and then reached `newlineAfterSelectedCode`, undeclared in `editor-browser-mixed` (a real, older model gap). Whole-Check rerun green. Deployed to three nodes (no migrations); verified by a live 206 with `Accept-Ranges` on each. Announced: `3njbf3v52rx323m2h7wxc6z2sn`, with the iPhone `.mov` note. studio#221 (CI time) closed: ~15 min.
+5. **iPhone `.mov`**: not accepted today (QuickTime, HEVC by default). Options (a)/(b)/(c) in CHANGELOG and ROADMAP row 201; no decision.
+6. **studio#245 (grant lifetimes):** Kyle proposed dropping the fixed deadline: `offline_access` grants end on revoke, revoke-all, `COOKIE_SECRET` rotation or 90 days without a refresh; native session stays 30 days; no per-grant session (provider 1.7.28 lets an offline refresh token outlive its session; he tested it on the real routes). Venkat accepted; reply posted. Coauthor checked: it refreshes without `scope`, so it keeps `offline_access`. **The VM grant's early end (session 104) is explained:** grants are dated from the sign-in, not consent.
+7. **blygger.com:** PR 14 (hono, security) squash-merged; deployed with PRs 12–13 (tests 78/78, no migrations; four routes 200).
+8. **blygger.org:** census curated (skip `vgururao/vgr-blyg`, private coauthor folder; `avalidurl/avalidurl`, a profile README listing its owner's blyg posts); deployed with roadmap rows 198–201; regenerated output committed (`58bb7e6`, `b8d0aaf`).
+
+**State after:** studio main `a490cfe` = 0.81.0 on three nodes; blygger.com and blygger.org deployed; coauthor `082711b`, spec, org pushed.
+
+**Open threads:** the `editor-mixed` undeclared state (small PR); coauthor hopper support, then Venkat re-consents; Kyle builds studio#245 (grants still end 2027-01-08 local, 2027-01-20 VM until then); 4 Dependabot alerts on blygger-spec; row 201 choice; web updater waits on studio#243.
+
 ## Session 104 — 2026-12-19 to 2026-12-20 — a roundup post, the Dec 20 lab post through local coauthor, grants renewed, issue 245 (year-long grants)
 
 **Model:** Opus 5.5 · **Time:** 2026-12-19 ~13:10 PT to 2026-12-20 ~21:00 PT, with breaks · **Committed:** yes (coauthor, vgr-blyg, spec) · **Deployed:** — · **Published:** two posts on venkateshrao
