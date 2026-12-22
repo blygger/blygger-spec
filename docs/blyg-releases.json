@@ -421,6 +421,11 @@
       "id": "3njbf3v52rx323m2h7wxc6z2sn",
       "version": 1,
       "source_sha256": "7b8cefabc3104bd81de9d8d785ed00b35d7775d47f7a0d0ae9c11b04f5c672b6"
+    },
+    "0.82.0": {
+      "id": "254yzmwdsdt8rmaqsyx9mk3xdr",
+      "version": 1,
+      "source_sha256": "2da9f4e1eca630451bd0e0fdf90803da370d88ffcf118b3d3752bf833dfbeb45"
     }
   }
 }
