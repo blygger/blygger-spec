@@ -426,6 +426,11 @@
       "id": "254yzmwdsdt8rmaqsyx9mk3xdr",
       "version": 1,
       "source_sha256": "2da9f4e1eca630451bd0e0fdf90803da370d88ffcf118b3d3752bf833dfbeb45"
+    },
+    "0.82.1": {
+      "id": "0jpeq0c4cz6b0y7per6775aqw8",
+      "version": 1,
+      "source_sha256": "be55c03bf3f8dfef9f061e925a9dc74b04faf597cd3d989dadc1a425a8c53677"
     }
   }
 }
