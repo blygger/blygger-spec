@@ -7,6 +7,46 @@ Per-session development log. Non-skippable: every coding session appends an entr
 > historical and are **not** retroactively edited: sessions before 6 correctly say
 > `ygg` because that was the name at the time.
 
+## Session 107 — 2026-12-23 — RFC-12 (Kyle's update command) drafted and reviewed; web-install work re-scoped; Blygger Sandbox account
+**Model:** Opus 5.5 · **Time:** ~11:33–15:10 PT · **Committed:** yes · **Deployed:** —
+
+**What & why:** Kyle Mathews replied on studio#243 with a complete RFC: "an update command for Studio, and the road to automatic updates". It reorders session 101's plan:
+- phase 0: platform probes on a sandbox account;
+- phase 1: `npx @blygger/studio-update`, signing in through Wrangler;
+- phase 2: the hosted Update button, with OAuth per job;
+- phase 3: browser sign-up (row 173 proper);
+- phases 4–5: automatic updates through an updater Durable Object, with a staged rollout.
+
+The engine is a reconcile loop around a pure planner (`plan(...)` → Step/Wait/Done/Held/Refused). It keeps its own engine D1 for the install record and the lock. Releases come from a signed index with tested `upgradeFrom` jumps, required stops before contract migrations, and a stock check by deployed-bundle hash.
+
+Converted it into `docs/rfcs/rfc-12-studio-update-command.md`. Kyle's text is kept; the house header and a §14 of open questions are added:
+- Q1: second confirmation;
+- Q2: sandbox account;
+- Q3: root key holders;
+- Q4: row 18 before phase 3;
+- Q5: stock detection by hash versus self-report.
+
+Opus reviewed it in `docs/reviews/2026-12-23-opus-review-rfc-12.md`, with seven findings:
+1. the single immediate health probe rolls back healthy releases (platform row 16, the session-62 rollout lag);
+2. the stock check refuses all three of Venkat's nodes, because they compile `word-count` from `extensions.local.json`;
+3. rollback inherits the target's bindings (row 14);
+4. first-request data tasks hit CPU limits;
+5. the 2026-12-13 rulings aren't reflected;
+6. one signing approval per release is about 7 clicks in 11 days;
+7. the confirmation should name the new engine DB.
+
+Per Venkat, the points went to Kyle *before* publishing (studio#243 comment 8006846616, in Venkat's voice).
+
+Publication is staged in `docs/rfcs/rfc-12-publish-kit.md`. The map entry is deliberately kept out of `blyg-published.json`, because `publish_blyg.py` with no flags creates, publishes and pins any entry that has no id. `publish_blyg.py` now accepts `"model": null` for human-written sources: no generated span, footer kept (blygger-org `79b7032`).
+
+**Re-scoping the speculative work:** the `feat/web-install` step-3b commit (target oracle, `installer_proof`) conflicts with RFC-12 and was reverted (`9559eb3`, pushed). The tree is now identical to step 3a. Kept: `migrate.ts`, `update-worker.ts`'s binding rule, `release.ts` and the probe notes. `web-install-update-plan.md` carries a "superseded in direction" banner with a disposition table.
+
+**Sandbox account:** Venkat created **Blygger Sandbox** (`b9ea8fa1f0f372be9193c5cd595e18b2`). It's a sandbox for good: nothing live ever goes in it, so a CI token scoped to it reaches nothing. Venkat first proposed reusing it later as the production account. That was closed off because account-scoped CI tokens would then reach production, so production gets a separate "Blygger" account at phase 2. Recorded in `Code/devops/warnings-keys.md` (*Cloudflare accounts*) and `decisions.md`. Kyle has been invited as Administrator and told on #243 (comment 8011511348).
+
+**State after:** RFC-12 is a local draft waiting on Kyle's answers. The publish kit is ready, and every outward step (issue, pinned publish, blygger.org deploy) needs Venkat's go. `feat/web-install` is back at step 3a. ROADMAP row 173 now points at RFC-12.
+
+**Open threads:** Kyle's reply → fold it in → publish per the kit. Q5 (stock detection) is the one that blocks the engine design. The CI token for the sandbox waits for Kyle's probe script and goes into `Code/.env.keys` through devops. Venkat may want to move browser sign-up (row 173) ahead of phase 3 during the comment period.
+
 ## Session 106 — 2026-12-21 to 2026-12-22 — video polish 0.82.0–0.82.2; 0.82.3 (#247, #212); impyrt sources 0.83.0 (#211)
 
 **Model:** Opus 5.5 · **Time:** 2026-12-21 to 2026-12-22 ~21:45 PT, with breaks · **Committed:** yes (studio, spec) · **Deployed:** studio 0.82.0, 0.82.1, 0.82.2, 0.82.3 and 0.83.0 to blyg.blygger.org, venkateshrao and PI · **Published:** release posts for each version on blyg.blygger.org
