@@ -5,6 +5,23 @@
 tooling, not protocol surface: nothing here touches the wire. Supersedes the update half of
 `self-host-plan.md` §5 for Worker-download installs; `npm run upgrade` stays the path for source installs.
 
+**Superseded in direction by RFC-12 (session 107, 2026-12-23).** Kyle Mathews' response on studio#243 is
+now the draft [`docs/rfcs/rfc-12-studio-update-command.md`](rfcs/rfc-12-studio-update-command.md). It keeps
+this plan's goals, its platform table (§2, still the measured record) and laws U1–U10, but changes the order
+and the shape. A terminal command comes first, and the hosted button becomes phase 2. The engine is a
+reconcile loop in its own repo, rollback re-uploads code, and the lock moves to a separate engine database.
+RFC-12 §3 lists every change. Until RFC-12 closes, read this plan for §2 and §10's rulings, and RFC-12 for
+the design. What happened to the code built from this plan (studio branch `feat/web-install`):
+
+| Built from this plan | Under RFC-12 |
+|---|---|
+| Step 1: migrations over D1's HTTP API (`migrate.ts`) | **Kept.** The ledger, one request per migration, and the prefix check are RFC-12 §5.5 step 5 and §7.2. To change: the lock moves from `installer_lock` in Studio's D1 to the engine database, and the prefix check must ignore `9000_` migrations. |
+| Step 2: the code update (`update-worker.ts`) | **Binding rule kept.** It sends readable bindings explicitly, keeps only secrets, and refuses when the newest upload is neither the serving version nor the engine's own. That is the answer to review point 3 (row 14). To change: rollback redeploys the base version (RFC-12 §5.6 re-uploads its code), and health is one immediate probe (row 16; review point 1). |
+| Step 3a: the signed release check (`release.ts`) | **Kept.** Ed25519 over the exact manifest bytes, with a list of trusted keys. RFC-12 §6 adds a signed release index and stock index under the same key. |
+| Step 3b: the target found by a database proof (`target.ts`, `installer_proof`) | **Reverted** session 107 (`9559eb3`). RFC-12 §5.2 adopts installs from Cloudflare's API with no Studio change. |
+| Live probes (`scripts/probe-cf-d1.ts`, `probe-cf-workers.ts`) | **Kept.** They are the seed of RFC-12 §11's phase-0 probes. |
+| Not built: `installer_proof` and `api/install-info` endpoints, the hosted service, the Update button | **Dropped** (proof, install info) or **moved to phase 2** (service, button). `api/health` stays, as RFC-12 §8. |
+
 **Why now.** The session-101 census: **29 of 36 live Studio nodes run an older build than 0.80.0**, several
 10–30 releases back (0.47, 0.49, 0.59–0.65). Every operator today needs Node, Wrangler and a terminal (or a
 coding agent) to install or update. That is the bottleneck, not release cadence.
