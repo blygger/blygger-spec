@@ -15,6 +15,7 @@ early would go out pinned the next time anyone published a post without `--only`
   agrees, the §14 questions updated.
 - [ ] Kyle's answer on the model: set `"model"` below to the model he names, or `null` if he wrote it
   himself (`publish_blyg.py` supports `null` since session 107: no generated span, footer still disclosed).
+- [x] Q2 (sandbox account) answered in the RFC text: Blygger Sandbox, `b9ea8fa1f0f372be9193c5cd595e18b2` (2026-12-23). Recorded in `Code/devops/warnings-keys.md` → *Cloudflare accounts*.
 - [ ] Close date fixed. Proposed: **2027-01-23** (one month). It goes in three places: the map note, the header, the issue title.
 - [ ] Venkat's go for each outward step: the push, the issue, the pinned publish, and the blygger.org deploy.
 

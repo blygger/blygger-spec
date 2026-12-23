@@ -588,6 +588,9 @@ to Venkat Rao on #243.
   suite, with a CI-held token? #243 §10 ruled on 2026-12-13 against a CI-held token in Venkat's personal
   account, because a token can't be scoped to particular Workers. A separate account with no live Workers
   removes that reason.
+  *Answered 2026-12-23:* Venkat created a separate account, **Blygger Sandbox** (account ID
+  `b9ea8fa1f0f372be9193c5cd595e18b2`). It holds nothing live, ever, so a CI token scoped to it is allowed;
+  Kyle is invited as Administrator. Production infrastructure (phase 2) goes in another account, not this one.
 - **Q3. Who holds the offline root key** (phase 2), and is it split?
 - **Q4. Does the studio-set password (ROADMAP row 18) come before phase 3?** #243 §10 ruled it not
   necessary, because the installer passed `OWNER_PASSWORD` through. This RFC drops the pass-through, which
