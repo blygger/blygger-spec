@@ -8,7 +8,7 @@ Per-session development log. Non-skippable: every coding session appends an entr
 > `ygg` because that was the name at the time.
 
 ## Session 107 — 2026-12-23 — RFC-12 (Kyle's update command) drafted and reviewed; web-install work re-scoped; Blygger Sandbox account
-**Model:** Opus 5.5 · **Time:** ~11:33–17:25 PT · **Committed:** yes · **Deployed:** blygger.org (16:10, 16:40, 17:20)
+**Model:** Opus 5.5 · **Time:** ~11:33–17:15 PT · **Committed:** yes · **Deployed:** blygger.org (16:08, 16:40, 17:03, 17:12)
 
 **What & why:** Kyle Mathews replied on studio#243 with a complete RFC: "an update command for Studio, and the road to automatic updates". It reorders session 101's plan:
 - phase 0: platform probes on a sandbox account;
@@ -61,7 +61,7 @@ Tested:
 - the manifests and 25 recent items each from four live nodes (five carry `links[]`);
 - 13 targeted pass, fail and warn cases.
 
-Deployed at 17:20: both `/conformance/0.3/` and `/0.4/` serve with matching `$id`s, the 0.3 files are byte-identical to before, and `/conformance/index.json` lists 0.4 then 0.3. ROADMAP row 206.
+Deployed at 17:03: both `/conformance/0.3/` and `/0.4/` serve with matching `$id`s, the 0.3 files are byte-identical to before, and `/conformance/index.json` lists 0.4 then 0.3. ROADMAP row 206.
 
 **Fable review, same session** (Fable 5.2 by sub-agent, at Venkat's request; recorded by Opus): the twenty-eighth revision is **confirmed** as Opus-tier (#58, citing #42 and #48), with edits recorded within the same revision.
 - **§3** now also says the schemas follow the text's revisions while 0.4 is current, each naming the revision it was built from, and that **passing them is not conformance**: they check shape, and most rules aren't shapes. Fable's reason: an agent readiness test will read "validates" as "conforms".
