@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://blygger.org/conformance/0.3/item.schema.json",
+  "$id": "https://blygger.org/conformance/0.4/item.schema.json",
   "title": "Item document — items/{id}.json",
   "description": "§5 (all kinds) and §9 (withdrawal endcap). Ground truth for one item. Required members are those the spec's MUST clauses depend on; the spec gives no explicit required-member list (see README, For Fable).",
   "type": "object",
@@ -8,7 +8,7 @@
   "properties": {
     "blyg": { "type": "string", "pattern": "^0\\.[0-9]+$", "description": "§3.1: the spec version the publisher implements; informative, readers accept any 0.x (decision #18d)." },
     "id": { "$ref": "defs.schema.json#/$defs/id", "description": "§5.1: permanent identity, never changes across versions or withdrawal (decision #2)." },
-    "kind": { "enum": ["fragment", "thread", "withdrawn"], "description": "§5.3: fragment | thread | withdrawn at 0.3. Readers treat unknown kinds as unknown constructs; a 0.3 publisher emits only these." },
+    "kind": { "enum": ["fragment", "thread", "withdrawn"], "description": "§5.3: fragment | thread | withdrawn. Readers treat unknown kinds as unknown constructs; a 0.4 publisher emits only these." },
     "origin": { "$ref": "defs.schema.json#/$defs/origin", "description": "§5 / §15.4: the publisher's identity origin; mention verification requires it to equal the source URL's origin (decision #28)." },
     "page": { "type": "string", "minLength": 1, "description": "§5.8 (decision #29): origin-relative permalink (absolute permitted by #51 at 0.4). SHOULD be stable for the life of the item (decision #56). Kept on withdrawn endcaps (§9)." },
     "author": { "$ref": "defs.schema.json#/$defs/author" },
@@ -24,18 +24,20 @@
     "stub_of": { "$ref": "defs.schema.json#/$defs/stubOf", "description": "§10.6 (decision #27): threads only; lives on versions; omitted on endcaps." },
     "forked_from": { "$ref": "defs.schema.json#/$defs/absoluteReference", "description": "§5.6: reference to the pinned version this item was copied from; origin REQUIRED; immutable; survives withdrawal." },
     "generated": { "type": "array", "minItems": 1, "items": { "$ref": "defs.schema.json#/$defs/generatedEntry" }, "description": "§5.7 rule 4: omitted entirely when the version involved no generation; never on an endcap." },
+    "links": { "type": "array", "items": { "$ref": "defs.schema.json#/$defs/link" }, "description": "§10.3a (new in 0.4, decision #79): OPTIONAL, present when the version resolved at least one `[[id]]`, in document order, one entry per link; an empty array is equivalent to omitting it; a withdrawal endcap omits it. A publisher MUST NOT populate it by inspecting HTML (not checkable here)." },
     "syndication": { "type": "array", "minItems": 1, "items": { "$ref": "defs.schema.json#/$defs/syndicationEntry" }, "description": "§5.10 (decision #98): copies of the item its publisher made on other networks; omitted when there is no copy to name; never on an endcap (§9) or in a pinned file (§8 rule 5)." }
   },
   "allOf": [
     {
       "if": { "properties": { "kind": { "const": "withdrawn" } }, "required": ["kind"] },
       "then": {
-        "description": "§9: endcap — content_md = \"\", content_html = \"\", media = [], transclusions empty if present, no stub_of, no generated, no syndication (§5.10 rule 4).",
+        "description": "§9: endcap — content_md = \"\", content_html = \"\", media = [], transclusions and links empty if present (§10.3a), no stub_of, no generated, no syndication (§5.10 rule 4).",
         "properties": {
           "content_md": { "const": "" },
           "content_html": { "const": "" },
           "media": { "maxItems": 0 },
-          "transclusions": { "maxItems": 0 }
+          "transclusions": { "maxItems": 0 },
+          "links": { "maxItems": 0 }
         },
         "not": { "anyOf": [{ "required": ["stub_of"] }, { "required": ["generated"] }, { "required": ["syndication"] }] }
       }

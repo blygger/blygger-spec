@@ -13,6 +13,13 @@ a web page as a generation source (§16.16, #117, a ruled shape accepted before
 its promotion: a `generated[].sources[]` entry is an item reference or
 `{url, cited}`, with `retrieved` REQUIRED inside `cited` by §5.9 and `cited`
 itself a warning when missing).
+Since 2026-12-23 (blygger-spec#20) the schemas' `$id`s are
+`https://blygger.org/conformance/0.4/…`, and blygger.org serves them there,
+synced from this folder on each deploy. They add the 0.4 members: `links[]`
+(§10.3a), the `item` and `pin` templates and `hoppers` (§6.1), with `feed`
+and `items` no longer required in the manifest. The earlier 0.3 set stays
+served, unchanged, at `/conformance/0.3/`; blygger-org's sync never deletes
+a published schema. Spec §3 points at them.
 Nothing here is normative: where the checker had to choose a
 reading the spec leaves open, the choice is listed under **For Fable** in the
 report.

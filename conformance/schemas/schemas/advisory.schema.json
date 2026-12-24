@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://blygger.org/conformance/0.3/advisory.schema.json",
+  "$id": "https://blygger.org/conformance/0.4/advisory.schema.json",
   "title": "Advisory layer (SHOULD / RECOMMENDED)",
   "description": "Decision #48: SHOULD and RECOMMENDED clauses warn and never fail. Each $def is applied to a document already validated by its normative schema; any error here is reported as a warning.",
   "$defs": {
@@ -38,7 +38,8 @@
         "generated": { "type": "array", "items": { "type": "object", "required": ["model", "at"], "description": "§5.7 rule 1: model and at are RECOMMENDED." } },
         "transclusions": { "type": "array", "items": { "$ref": "#/$defs/refAdvice" } },
         "stub_of": { "$ref": "#/$defs/refAdvice" },
-        "forked_from": { "$ref": "#/$defs/refAdvice" }
+        "forked_from": { "$ref": "#/$defs/refAdvice" },
+        "links": { "type": "array", "items": { "$ref": "#/$defs/linkEntry" } }
       },
       "allOf": [
         {
@@ -56,8 +57,15 @@
         "generated": { "type": "array", "items": { "type": "object", "required": ["model", "at"] } },
         "transclusions": { "type": "array", "items": { "$ref": "#/$defs/refAdvice" } },
         "stub_of": { "$ref": "#/$defs/refAdvice" },
-        "forked_from": { "$ref": "#/$defs/refAdvice" }
+        "forked_from": { "$ref": "#/$defs/refAdvice" },
+        "links": { "type": "array", "items": { "$ref": "#/$defs/linkEntry" } }
       }
+    },
+    "linkEntry": {
+      "type": "object",
+      "properties": { "id": true, "origin": true },
+      "additionalProperties": false,
+      "description": "§10.3a: a links[] entry has id, origin and nothing else. A warning, not a failure: §13.1 tells readers to ignore unknown members."
     },
     "manifest": {
       "type": "object",
