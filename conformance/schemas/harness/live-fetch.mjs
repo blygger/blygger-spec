@@ -8,7 +8,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const [origin = "https://venkateshrao.com/blyg/", name = "live-venkateshrao", max = "200"] = process.argv.slice(2);
 const dir = join(here, "..", "samples", name);
 const get = async (p) => {
-  const r = await fetch(new URL(p, origin), { headers: { "user-agent": "blygger-conformance/0.3 (schemas)" }, redirect: "follow" });
+  const r = await fetch(new URL(p, origin), { headers: { "user-agent": "blygger-conformance/0.4 (schemas)" }, redirect: "follow" });
   return { status: r.status, text: await r.text(), url: r.url };
 };
 const m = await get("blyg.json");

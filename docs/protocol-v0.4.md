@@ -289,6 +289,16 @@ quality is a SHOULD** (a truncation never yields an unpaired surrogate; it
 ought not to split a grapheme cluster, which takes a segmenter). This is a
 test applied to new rules, not a claim that every older sentence passes it.
 
+**Machine-readable schemas** *(non-normative; revision of 2026-12-23,
+[blygger-spec#20](https://github.com/blygger/blygger-spec/issues/20))*.
+Informative JSON Schemas for the item document, the pinned version, the
+manifest and the archive index are published at
+`https://blygger.org/conformance/0.4/`, with an advisory schema for the
+SHOULD layer (decision #48); `https://blygger.org/conformance/index.json`
+lists the versions. They are generated from this repository's
+`conformance/schemas/`, and a published schema stays served unchanged once a
+later version replaces it. **This text governs where they differ.**
+
 ### 3.1 The protocol version key
 
 Manifests and item documents carry a `"blyg"` key naming the spec version
@@ -3310,6 +3320,12 @@ cut at `blygger.org/spec/0.4/{date}/` and each carries a diff link to the one
 before it. Version 0.3's own history is in its document, frozen at its
 eleventh revision.
 
+- **2026-12-23, twenty-eighth revision** (Opus 5.5 with Venkat, session
+  107; blygger-spec#20, rafaeldavid; Fable review pending) — **§3 points at
+  the JSON Schemas**, now served at their `$id` URLs on blygger.org and
+  moved to `/0.4/` with the 0.4 members (`links[]`, `item`, `pin`,
+  `hoppers`; `feed` and `items` no longer required). Informative; the text
+  governs. Readers change nothing.
 - **2026-12-08, twenty-seventh revision** (Fable 5.2 with Venkat, session
   97; decision #126) — **§5.7 rule 11, passes over text that is already
   disclosed.** Rule 10's test applies to every pass: a correction inside a

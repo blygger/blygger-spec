@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://blygger.org/conformance/0.3/pinned.schema.json",
+  "$id": "https://blygger.org/conformance/0.4/pinned.schema.json",
   "title": "Pinned version — items/{id}/v{n}.json",
   "description": "§8: the irrevocable per-version file. Never an endcap (§8 rule 2). Carries that version's transclusions, generated, stub_of and forked_from (§8 rule 5); no media array (§8 rule 4); never syndication (§8 rule 5, §5.10 rule 4).",
   "type": "object",
@@ -21,6 +21,7 @@
     "transclusions": { "type": "array", "items": { "$ref": "defs.schema.json#/$defs/transclusion" }, "description": "§8 rule 5: a pinned thread carries its transclusions provenance." },
     "generated": { "type": "array", "minItems": 1, "items": { "$ref": "defs.schema.json#/$defs/generatedEntry" }, "description": "§5.7 rule 5 / §8 rule 5." },
     "stub_of": { "$ref": "defs.schema.json#/$defs/stubOf", "description": "§8 rule 5: a pin carries its own citations (decision #27)." },
+    "links": { "type": "array", "items": { "$ref": "defs.schema.json#/$defs/link" }, "description": "§10.3a (new in 0.4): that version's disclosed links, when it resolved any." },
     "forked_from": { "$ref": "defs.schema.json#/$defs/absoluteReference", "description": "§8 rule 5 / §5.6 rule 3." }
   },
   "not": { "required": ["syndication"] },

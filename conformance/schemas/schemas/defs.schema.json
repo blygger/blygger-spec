@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://blygger.org/conformance/0.3/defs.schema.json",
-  "title": "Blygger 0.3 shared definitions",
-  "description": "Shared $defs for the 0.3 publication surface (docs/protocol-v0.3.md). MUST-level constraints only; SHOULD/RECOMMENDED live in advisory.schema.json (decision #48: MUST fails, SHOULD warns, MAY is shape-checked when present).",
+  "$id": "https://blygger.org/conformance/0.4/defs.schema.json",
+  "title": "Blygger 0.4 shared definitions",
+  "description": "Shared $defs for the 0.4 publication surface (docs/protocol-v0.4.md). The 0.3 set stays published, unchanged, at blygger.org/conformance/0.3/. MUST-level constraints only; SHOULD/RECOMMENDED live in advisory.schema.json (decision #48: MUST fails, SHOULD warns, MAY is shape-checked when present).",
   "$defs": {
     "id": {
       "type": "string",
@@ -158,6 +158,15 @@
         "pinned": { "const": true, "description": "§5.2/§8: present only as true on pinned versions." },
         "generated": { "type": "boolean", "description": "§16.6c (decision #40): ruled, not yet normative — the studio wrote the note." }
       }
+    },
+    "link": {
+      "type": "object",
+      "required": ["id"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "origin": { "$ref": "#/$defs/origin", "description": "§10.3a: omitted for own-origin, else the target's identity origin (§10.3's rule)." }
+      },
+      "description": "§10.3a (decision #79): one `links[]` entry, one per resolved plain internal link `[[id]]`. Not a reference (§5.9): a link names a page, not a version, so it has `id`, `origin` and nothing else (no version, cited or selector; checked in the advisory layer)."
     },
     "media": {
       "type": "object",

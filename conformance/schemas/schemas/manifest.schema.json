@@ -1,10 +1,10 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://blygger.org/conformance/0.3/manifest.schema.json",
+  "$id": "https://blygger.org/conformance/0.4/manifest.schema.json",
   "title": "Manifest — blyg.json",
-  "description": "§6.1. The fixed-filename discovery anchor (decisions #14, #16). The spec lists no required members explicitly; blyg/feed/items are required here because §4 fixes the paths they name and §12 resolution reads them.",
+  "description": "§6.1. The fixed-filename discovery anchor (decisions #14, #16, #87). Members per §6.1 (decision #76): REQUIRED blyg, title, updated; feed, items, item and pin are OPTIONAL with defaults (§4, decision #51). The 0.3 set required feed and items, which 0.4 made relocatable and defaulted.",
   "type": "object",
-  "required": ["blyg", "feed", "items"],
+  "required": ["blyg", "title", "updated"],
   "properties": {
     "blyg": { "type": "string", "pattern": "^0\\.[0-9]+$", "description": "§3.1: the protocol version key, informative (decision #18d); the URI namespace never tracks it (decision #22)." },
     "level": { "type": "integer", "minimum": 0, "maximum": 3, "description": "§3.2: claimed conformance level; informative, readers MUST NOT gate on it." },
@@ -15,6 +15,22 @@
     "author": { "type": "object", "description": "§6.1: the publication identity (imprint); opaque like §5.5." },
     "feed": { "type": "string", "minLength": 1, "description": "§6.1/§4: path of the feed; `feed.xml` by default, and from 0.4 authoritative: the manifest MAY relocate it (C-4-14, decision #51)." },
     "items": { "type": "string", "minLength": 1, "description": "§6.1/§4: path of the archive index; `items/index.json` by default, relocatable from 0.4 (C-4-14, decision #51)." },
+    "item": { "type": "string", "pattern": "\\{id\\}", "description": "§6.1 (new in 0.4, decision #51): OPTIONAL RFC 6570 level-1 template for item documents, variable `id`; default `items/{id}.json`. MAY carry a query string." },
+    "pin": { "type": "string", "allOf": [{ "pattern": "\\{id\\}" }, { "pattern": "\\{n\\}" }], "description": "§6.1 (new in 0.4, decision #51): OPTIONAL RFC 6570 level-1 template for pinned-version documents, variables `id` and `n`; default `items/{id}/v{n}.json`. MAY carry a query string." },
+    "hoppers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["title", "page"],
+        "properties": {
+          "title": { "type": "string", "description": "§6.1: REQUIRED." },
+          "page": { "type": "string", "minLength": 1, "description": "§6.1: REQUIRED, the hopper's page, origin-relative or absolute; presentation, as `page` is (§5.8)." },
+          "feed": { "type": "string", "minLength": 1, "description": "§6.1/§13.5: OPTIONAL, the hopper feed, origin-relative or absolute." }
+        }
+      },
+      "description": "§6.1 (new in 0.4, decision #86): OPTIONAL, the publisher's public hoppers, present only when there is at least one. A hopper that is not public MUST NOT be listed (not checkable here)."
+    },
     "blogroll": { "type": "string", "description": "§6.1/§11: OPTIONAL origin-relative path, present only when a non-empty blogroll is served (decision #13)." },
     "webmention": { "type": "string", "description": "§6.1/§15.1 (decision #28): OPTIONAL endpoint URL, origin-relative allowed; omitted by static exports." },
     "updated": { "$ref": "defs.schema.json#/$defs/utc", "description": "§6.1: last update, UTC." }

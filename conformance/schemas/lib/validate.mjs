@@ -13,7 +13,7 @@ const ajv = new Ajv2020({ allErrors: true, strict: false });
 addFormats(ajv);
 for (const n of ["defs", "item", "pinned", "manifest", "index", "advisory"]) ajv.addSchema(load(`${n}.schema.json`));
 
-const base = "https://blygger.org/conformance/0.3/";
+const base = "https://blygger.org/conformance/0.4/";
 const normative = {
   item: ajv.getSchema(base + "item.schema.json"),
   pinned: ajv.getSchema(base + "pinned.schema.json"),
