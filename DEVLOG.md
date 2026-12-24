@@ -8,7 +8,7 @@ Per-session development log. Non-skippable: every coding session appends an entr
 > `ygg` because that was the name at the time.
 
 ## Session 107 — 2026-12-23 — RFC-12 (Kyle's update command) drafted and reviewed; web-install work re-scoped; Blygger Sandbox account
-**Model:** Opus 5.5 · **Time:** ~11:33–16:15 PT · **Committed:** yes · **Deployed:** blygger.org (16:10)
+**Model:** Opus 5.5 · **Time:** ~11:33–16:45 PT · **Committed:** yes · **Deployed:** blygger.org (16:10, 16:40)
 
 **What & why:** Kyle Mathews replied on studio#243 with a complete RFC: "an update command for Studio, and the road to automatic updates". It reorders session 101's plan:
 - phase 0: platform probes on a sandbox account;
@@ -46,6 +46,8 @@ Publication is staged in `docs/rfcs/rfc-12-publish-kit.md`. The map entry is del
 **State after:** RFC-12 is a local draft waiting on Kyle's answers. The publish kit is ready, and every outward step (issue, pinned publish, blygger.org deploy) needs Venkat's go. `feat/web-install` is back at step 3a. ROADMAP row 173 now points at RFC-12.
 
 **After wrap-up:** Venkat's blygger-org PR #7, written on a Tenstorrent Console VS Code instance as a trial of that route, adds `dist/404.html` so blygger.org returns real 404s (issue #4). Reviewed: built it in a scratch worktree, and every internal link on the built site resolves, so none relied on the old fallback to the home page. Merged (squash, `09ccd88`) and deployed with row 173. Live: `/llms.txt`, `/spec/9.9/` and unknown paths return 404 with the not-found page. `/robots.txt` still returns 200, because the Cloudflare zone serves a managed robots.txt (content signals), not because of the fallback.
+
+Then blygger-org PR #8 (Venkat's, also from Tenstorrent Console; GLM-5.3 wrote `conformance.py` and its tests for about $0.11, and Claude specified and reviewed them): the conformance JSON Schemas are now published at their `$id` URLs, `blygger.org/conformance/0.3/*.schema.json`, as part 1 of spec#20. Reviewed (11 tests pass; the copies are byte-identical to blygger-spec) and merged (`acac688`). The PR asked what happens when a schema leaves the source. Ruled, Venkat on Opus's recommendation: a published schema file is never deleted; it stays served and listed. In-place corrections are still allowed while a version is current (`ce19bf1`; a mutant that restores deletion fails the test). Deployed at 16:40: all six URLs return 200 `application/json` with matching `$id`s, `/conformance/index.json` lists 0.3, and a missing schema URL returns 404. Parts 2 and 3 of spec#20 (a pointer in §3, and the move to `/0.4/` `$id`s) are blygger-spec changes and still open.
 
 **Open threads:** Kyle's reply → fold it in → publish per the kit. Q5 (stock detection) is the one that blocks the engine design. The CI token for the sandbox waits for Kyle's probe script and goes into `Code/.env.keys` through devops. Venkat may want to move browser sign-up (row 173) ahead of phase 3 during the comment period.
 
