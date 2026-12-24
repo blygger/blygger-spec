@@ -8,7 +8,7 @@ Per-session development log. Non-skippable: every coding session appends an entr
 > `ygg` because that was the name at the time.
 
 ## Session 107 — 2026-12-23 — RFC-12 (Kyle's update command) drafted and reviewed; web-install work re-scoped; Blygger Sandbox account
-**Model:** Opus 5.5 · **Time:** ~11:33–15:10 PT · **Committed:** yes · **Deployed:** —
+**Model:** Opus 5.5 · **Time:** ~11:33–16:15 PT · **Committed:** yes · **Deployed:** blygger.org (16:10)
 
 **What & why:** Kyle Mathews replied on studio#243 with a complete RFC: "an update command for Studio, and the road to automatic updates". It reorders session 101's plan:
 - phase 0: platform probes on a sandbox account;
@@ -44,6 +44,8 @@ Publication is staged in `docs/rfcs/rfc-12-publish-kit.md`. The map entry is del
 **Sandbox account:** Venkat created **Blygger Sandbox** (`b9ea8fa1f0f372be9193c5cd595e18b2`). It's a sandbox for good: nothing live ever goes in it, so a CI token scoped to it reaches nothing. Venkat first proposed reusing it later as the production account. That was closed off because account-scoped CI tokens would then reach production, so production gets a separate "Blygger" account at phase 2. Recorded in `Code/devops/warnings-keys.md` (*Cloudflare accounts*) and `decisions.md`. Kyle has been invited as Administrator and told on #243 (comment 8011511348).
 
 **State after:** RFC-12 is a local draft waiting on Kyle's answers. The publish kit is ready, and every outward step (issue, pinned publish, blygger.org deploy) needs Venkat's go. `feat/web-install` is back at step 3a. ROADMAP row 173 now points at RFC-12.
+
+**After wrap-up:** Venkat's blygger-org PR #7, written on a Tenstorrent Console VS Code instance as a trial of that route, adds `dist/404.html` so blygger.org returns real 404s (issue #4). Reviewed: built it in a scratch worktree, and every internal link on the built site resolves, so none relied on the old fallback to the home page. Merged (squash, `09ccd88`) and deployed with row 173. Live: `/llms.txt`, `/spec/9.9/` and unknown paths return 404 with the not-found page. `/robots.txt` still returns 200, because the Cloudflare zone serves a managed robots.txt (content signals), not because of the fallback.
 
 **Open threads:** Kyle's reply → fold it in → publish per the kit. Q5 (stock detection) is the one that blocks the engine design. The CI token for the sandbox waits for Kyle's probe script and goes into `Code/.env.keys` through devops. Venkat may want to move browser sign-up (row 173) ahead of phase 3 during the comment period.
 
