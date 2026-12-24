@@ -7,6 +7,50 @@ Per-session development log. Non-skippable: every coding session appends an entr
 > historical and are **not** retroactively edited: sessions before 6 correctly say
 > `ygg` because that was the name at the time.
 
+## Session 108 — 2026-12-23 — RFC-12 published under Kyle's byline; build split proposed
+**Model:** Opus 5.5 · **Time:** ~21:19–22:15 PT · **Committed:** yes · **Deployed:** blygger.org (twice, ~21:55 and ~22:05)
+
+**What & why:** Kyle answered the seven review points on studio#243 (comment 8021655393) and accepted all of them, with revisions:
+1. **Health:** each deploy's job id is its `workers/tag`, which `/api/health` reports as `deployId` through a `version_metadata` binding. Only a hostname reporting this job's id *and* a failure rolls back. Past the deadline the job ends `Held(not serving)`. New limit L12: a release that throws before its health handler can only end held.
+2. **Stock check:** an install's build is a release plus its extension lock (`extensions.local.json`). The check rebuilds with the lock, so Venkat's `word-count` nodes are updatable.
+3. **Bindings:** `keep_bindings` keeps secrets only; every other binding is sent explicitly (row 14 is now in §3's table).
+4. **Data tasks:** bounded batches from `waitUntil` or the cron, started by Studio whenever its `deployId` changes.
+5. **CI token:** the live suite runs in CI on a token scoped to Blygger Sandbox.
+6. **Signing:** any one of Venkat, Kyle or Aneesh approves.
+7. **Engine database:** named in the adoption confirmation, after a check of the account's D1 limit.
+
+Probes P11 (`version_metadata` reports the serving tag) and P12 (propagation time) are added to §11, with a link to his draft probe script. All of it is folded into `rfc-12-studio-update-command.md` in his words.
+
+**Decided (Venkat):** Q4: row 18 (the studio-set password) lands before phase 3, as Kyle proposed. This reverses 2026-12-13 ruling 4 for RFC-12's no-pass-through design; a note is added in `web-install-update-plan.md` §10. Q1 and Q5 stay open. **Contributor RFCs go under the contributor's byline, with an @mention** (Venkat, mid-publish).
+
+**Publication:** RFC-12 v1 is pinned at https://blyg.blygger.org/t/02adgwmt70snxxtt6zp478tr4y/ under Kyle Mathews' byline. It is generated, with the model unnamed at Kyle's request (`"generated": true`). Also done:
+- comment issue spec#60, labelled `roadmap`;
+- blygger.org `/rfcs/` and `/roadmap/` deployed;
+- Kyle told on #243;
+- the publish kit deleted.
+
+`publish_blyg.py` gained two options. `"generated": true` with no model publishes a bare `impyrt` span. A per-entry `author` publishes under that byline: the studio has no per-item byline, so the script swaps the blyg's author settings around the publish and restores them in `finally`, with a read-back check. Verified live: Kyle's byline on v1, and the settings back to Blygger Project. Fixed before publishing: two relative `../` links, which would break on the blyg, are now absolute. Left as is: the header reads "Kyle Mathews (@Kyle Mathews)", because the handle renders as the name; v1 is pinned, so the fix waits for the next revision.
+
+**Build split proposed** on #243 (comment 8022564735), awaiting Kyle:
+- **Kyle:** the probes, the release pipeline and the command repo.
+- **Us:**
+  - the sandbox CI token;
+  - the Studio `/api/health` + `data_tasks` release;
+  - porting the three `feat/web-install` keepers (migrate, binding rule, release check);
+  - the tier-0 review;
+  - the venkateshrao run.
+
+The pipeline and command start after the 2027-01-23 close, unless no comment touches §5–§7 by mid-January. Venkat creates the new repo once Kyle names it. `feat/web-install` was already on origin at `9559eb3`; the stale "local" note is corrected.
+
+**State after:** RFC-12 is open to 2027-01-23. Nothing is built.
+
+**Open threads:**
+- Kyle's answer on the split.
+- Kyle's probe run, and the sandbox CI token (devops; never printed).
+- The Studio health release once the split is agreed.
+- Fix the doubled "@Kyle Mathews" wording in the next RFC-12 revision.
+- Session-105 items (a)–(e) still stand.
+
 ## Session 107 — 2026-12-23 — RFC-12 (Kyle's update command) drafted and reviewed; web-install work re-scoped; Blygger Sandbox account
 **Model:** Opus 5.5 · **Time:** ~11:33–17:15 PT · **Committed:** yes · **Deployed:** blygger.org (16:08, 16:40, 17:03, 17:12)
 
