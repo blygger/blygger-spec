@@ -17,8 +17,8 @@ early would go out pinned the next time anyone published a post without `--only`
 - [x] Kyle's answer on the model: drafted with a model he asks not to name. The entry below has
   `"model": null, "generated": true`, which `publish_blyg.py` (session 108) publishes as one bare `impyrt`
   span, so `generated[]` names no model.
-- [ ] Venkat's ruling on Q4 (row 18 before phase 3): Kyle proposes settling it in the RFC; Venkat had said
-  he would rule in the comment period. Either way the text stands as written.
+- [x] Q4 decided 2026-12-23 (session 108): row 18 lands before phase 3; recorded in the RFC and in
+  `web-install-update-plan.md` §10 ruling 4.
 - [x] Q2 (sandbox account) answered in the RFC text: Blygger Sandbox, `b9ea8fa1f0f372be9193c5cd595e18b2` (2026-12-23). Recorded in `Code/devops/warnings-keys.md` → *Cloudflare accounts*.
 - [ ] Close date fixed. Proposed: **2027-01-23** (one month). It goes in three places: the map note, the header, the issue title.
 - [ ] Venkat's go for each outward step: the push, the issue, the pinned publish, and the blygger.org deploy.

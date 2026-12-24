@@ -648,8 +648,9 @@ to Venkat Rao on #243.
 - **Q4. Does the studio-set password (ROADMAP row 18) come before phase 3?** #243 §10 ruled it not
   necessary, because the installer passed `OWNER_PASSWORD` through. This RFC drops the pass-through, which
   makes row 18 a prerequisite.
-  Kyle, on #243: settle it in the RFC — row 18 lands before phase 3. Phase 1 doesn't depend on it, because the
-  command never handles the owner's password. He is also content to leave it to the comment period.
+  *Answered 2026-12-23:* yes. Kyle proposed settling it here, and Venkat agreed: row 18 lands before phase 3,
+  because the engine never sees a password (§12). Phases 1 and 2 don't depend on it, because neither handles
+  the owner's password. This reverses #243 §10's ruling 4 for the design in this RFC.
 - **Q5. Stock detection.** §5.3 now rebuilds the running release with the install's extension lock and
   compares hashes, so an install with compiled-in extensions is updatable; P2 tests whether that can work.
   #243 §5.4's pending alternative was a build-time self-report of local patches, extensions or models. Is the

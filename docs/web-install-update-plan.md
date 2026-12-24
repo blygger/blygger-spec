@@ -410,6 +410,9 @@ it reaches today's stock installs; source installs with patches stay on `npm run
    so seeing the password it passes straight to the secret API adds no power it lacks. The pass-through
    (never logged, never stored) is the design, not a stopgap; §5.1 step 5's setup code becomes an
    improvement for when row 18 ships on its own schedule.
+   **Reversed 2026-12-23 for RFC-12's design (Venkat, on Kyle's proposal on #243):** RFC-12 drops the
+   pass-through so the engine never sees a password, which makes row 18 a prerequisite of phase 3
+   (RFC-12 §12, Q4).
 
 **For Kyle (oracle design)**
 
