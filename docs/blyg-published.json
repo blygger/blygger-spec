@@ -344,7 +344,9 @@
       "author": {
         "name": "Kyle Mathews",
         "url": "https://blyg.bricolage.io/"
-      }
+      },
+      "version": 1,
+      "source_sha256": "25808610289bcec59bfb2a0c0f0e855c8ad744a46ab02dd9149e0dbfb9044498"
     },
     {
       "file": "docs/notes/tn-9-common-fabric.md",
