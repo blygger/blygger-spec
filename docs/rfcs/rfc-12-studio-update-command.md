@@ -1,10 +1,11 @@
 # RFC-12 — An update command for Studio, and the road to automatic updates
 
-**Request for comments · non-normative · DRAFT, not yet published: the comment-period line, the
-blyg link and the comment issue are added at publication.** Written by Kyle Mathews on
+**Request for comments · non-normative · OPEN FOR COMMENT until 2027-01-23 on
+[blyg.blygger.org](https://blyg.blygger.org/t/02adgwmt70snxxtt6zp478tr4y/) (#66); without a blyg, comment on
+[blygger-spec#60](https://github.com/blygger/blygger-spec/issues/60) · published session 108, 2026-12-23.** Written by Kyle Mathews (@kyle) on
 [blygger-studio#243](https://github.com/blygger/blygger-studio/issues/243) (2026-12-23) as his response to
 Venkat Rao's plan for web installs and updates, which is
-[`docs/web-install-update-plan.md`](../web-install-update-plan.md) in this repo. Converted to an
+[`docs/web-install-update-plan.md`](https://github.com/blygger/blygger-spec/blob/main/docs/web-install-update-plan.md) in this repo. Converted to an
 official RFC by Opus 5.5 in session 107, 2026-12-23: the text is Kyle's, with only the title, this
 header, the open questions (§14) and clarified references added. Opus's seven review points were then
 answered by Kyle on the issue
@@ -15,7 +16,7 @@ platform table (§2). Like a technical note, an RFC constrains nothing. This one
 no wire construct, like RFC-5 and RFC-9. It is posted as an RFC because it decides how every Studio
 install is updated, and because another client that ships updates to its operators would meet the same
 platform facts. Opus's review of the draft is in
-[`docs/reviews/2026-12-23-opus-review-rfc-12.md`](../reviews/2026-12-23-opus-review-rfc-12.md).
+[`docs/reviews/2026-12-23-opus-review-rfc-12.md`](https://github.com/blygger/blygger-spec/blob/main/docs/reviews/2026-12-23-opus-review-rfc-12.md).
 
 ## Summary
 

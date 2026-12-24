@@ -332,6 +332,21 @@
       "source_sha256": "898a8c1088126ab6da21855cff92e99d97ad1b1cc45eaa59bffb9fa5de8567b4"
     },
     {
+      "file": "docs/rfcs/rfc-12-studio-update-command.md",
+      "model": null,
+      "generated": true,
+      "pin": true,
+      "notes": {
+        "first": "RFC-12 open for comment until 2027-01-23.",
+        "revision": "RFC-12 revised during its comment period."
+      },
+      "id": "02adgwmt70snxxtt6zp478tr4y",
+      "author": {
+        "name": "Kyle Mathews",
+        "url": "https://blyg.bricolage.io/"
+      }
+    },
+    {
       "file": "docs/notes/tn-9-common-fabric.md",
       "model": "claude-opus-5-5+claude-fable-5-2",
       "pin": true,
