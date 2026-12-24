@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://blygger.org/conformance/0.4/index.schema.json",
   "title": "Archive index — items/index.json",
-  "description": "§6.2: every item ever published, including withdrawn, no window, ordered by updated descending (semantic rule index.order). The reconciliation surface (§13.2, decision #18a).",
+  "description": "§6.2: every item ever published, including withdrawn, no window, ordered by updated descending (semantic rule index.order). The reconciliation surface (§13.2, decision #18a). Built from the 0.4 text's twenty-eighth revision (2026-12-23); updated on every in-place correction. Passing is not conformance: these check shape, and the spec text governs (§3).",
   "type": "object",
   "required": ["updated", "items"],
   "properties": {

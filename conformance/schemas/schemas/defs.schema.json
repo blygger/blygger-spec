@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://blygger.org/conformance/0.4/defs.schema.json",
   "title": "Blygger 0.4 shared definitions",
-  "description": "Shared $defs for the 0.4 publication surface (docs/protocol-v0.4.md). The 0.3 set stays published, unchanged, at blygger.org/conformance/0.3/. MUST-level constraints only; SHOULD/RECOMMENDED live in advisory.schema.json (decision #48: MUST fails, SHOULD warns, MAY is shape-checked when present).",
+  "description": "Shared $defs for the 0.4 publication surface (docs/protocol-v0.4.md). The 0.3 set stays published, unchanged, at blygger.org/conformance/0.3/. MUST-level constraints only; SHOULD/RECOMMENDED live in advisory.schema.json (decision #48: MUST fails, SHOULD warns, MAY is shape-checked when present). Built from the 0.4 text's twenty-eighth revision (2026-12-23); updated on every in-place correction. Passing is not conformance: these check shape, and the spec text governs (§3).",
   "$defs": {
     "id": {
       "type": "string",

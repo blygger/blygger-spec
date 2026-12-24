@@ -296,8 +296,11 @@ manifest and the archive index are published at
 `https://blygger.org/conformance/0.4/`, with an advisory schema for the
 SHOULD layer (decision #48); `https://blygger.org/conformance/index.json`
 lists the versions. They are generated from this repository's
-`conformance/schemas/`, and a published schema stays served unchanged once a
-later version replaces it. **This text governs where they differ.**
+`conformance/schemas/`. They follow this text's revisions while 0.4 is
+current, each naming the revision it was built from, and stay served
+unchanged once a later version replaces them. **This text governs where they
+differ, and passing them is not conformance:** they check the shape of a
+document, and most rules here are not shapes.
 
 ### 3.1 The protocol version key
 
@@ -3321,11 +3324,11 @@ before it. Version 0.3's own history is in its document, frozen at its
 eleventh revision.
 
 - **2026-12-23, twenty-eighth revision** (Opus 5.5 with Venkat, session
-  107; blygger-spec#20, rafaeldavid; Fable review pending) — **§3 points at
+  107; blygger-spec#20, rafaeldavid; confirmed by Fable 5.2 the same session) — **§3 points at
   the JSON Schemas**, now served at their `$id` URLs on blygger.org and
   moved to `/0.4/` with the 0.4 members (`links[]`, `item`, `pin`,
   `hoppers`; `feed` and `items` no longer required). Informative; the text
-  governs. Readers change nothing.
+  governs, and passing the schemas is not conformance. Readers change nothing.
 - **2026-12-08, twenty-seventh revision** (Fable 5.2 with Venkat, session
   97; decision #126) — **§5.7 rule 11, passes over text that is already
   disclosed.** Rule 10's test applies to every pass: a correction inside a
