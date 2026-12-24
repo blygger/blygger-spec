@@ -63,6 +63,15 @@ Tested:
 
 Deployed at 17:20: both `/conformance/0.3/` and `/0.4/` serve with matching `$id`s, the 0.3 files are byte-identical to before, and `/conformance/index.json` lists 0.4 then 0.3. ROADMAP row 206.
 
+**Fable review, same session** (Fable 5.2 by sub-agent, at Venkat's request; recorded by Opus): the twenty-eighth revision is **confirmed** as Opus-tier (#58, citing #42 and #48), with edits recorded within the same revision.
+- **§3** now also says the schemas follow the text's revisions while 0.4 is current, each naming the revision it was built from, and that **passing them is not conformance**: they check shape, and most rules aren't shapes. Fable's reason: an agent readiness test will read "validates" as "conforms".
+- **Empty `hoppers` list:** reversed from a failure to an advisory warning. "Present only when there is at least one" carries no keyword, and under #48 only MUSTs fail.
+- **Revision stamp:** every schema's description names the revision it was built from. This is the condition Fable set for correcting current-version schemas in place; frozen bytes would freeze errors in an informative artefact.
+- **Templates:** the `item` and `pin` template checks are labelled shape checks under #48.
+- **Confirmed as built:** endcap `links` (only a non-empty array fails), the advisory check on extra `links[]` members, and leaving out the §16 shapes.
+
+The "Fable review pending" label is gone.
+
 **Open threads:** Kyle's reply → fold it in → publish per the kit. Q5 (stock detection) is the one that blocks the engine design. The CI token for the sandbox waits for Kyle's probe script and goes into `Code/.env.keys` through devops. Venkat may want to move browser sign-up (row 173) ahead of phase 3 during the comment period.
 
 ## Session 106 — 2026-12-21 to 2026-12-22 — video polish 0.82.0–0.82.2; 0.82.3 (#247, #212); impyrt sources 0.83.0 (#211)

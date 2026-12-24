@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://blygger.org/conformance/0.4/item.schema.json",
   "title": "Item document — items/{id}.json",
-  "description": "§5 (all kinds) and §9 (withdrawal endcap). Ground truth for one item. Required members are those the spec's MUST clauses depend on; the spec gives no explicit required-member list (see README, For Fable).",
+  "description": "§5 (all kinds) and §9 (withdrawal endcap). Ground truth for one item. Required members are those the spec's MUST clauses depend on; the spec gives no explicit required-member list (see README, For Fable). Built from the 0.4 text's twenty-eighth revision (2026-12-23); updated on every in-place correction. Passing is not conformance: these check shape, and the spec text governs (§3).",
   "type": "object",
   "required": ["id", "kind", "origin", "created", "updated", "version", "content_md", "content_html", "content_hash", "changelog"],
   "properties": {

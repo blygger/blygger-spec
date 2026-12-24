@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://blygger.org/conformance/0.4/advisory.schema.json",
   "title": "Advisory layer (SHOULD / RECOMMENDED)",
-  "description": "Decision #48: SHOULD and RECOMMENDED clauses warn and never fail. Each $def is applied to a document already validated by its normative schema; any error here is reported as a warning.",
+  "description": "Decision #48: SHOULD and RECOMMENDED clauses warn and never fail. Each $def is applied to a document already validated by its normative schema; any error here is reported as a warning. Built from the 0.4 text's twenty-eighth revision (2026-12-23); updated on every in-place correction. Passing is not conformance: these check shape, and the spec text governs (§3).",
   "$defs": {
     "citedCaption": {
       "type": "object",
@@ -74,7 +74,8 @@
       "properties": {
         "generator": { "type": "string", "pattern": "^[^/\\s]+/[^/\\s]+$", "description": "§3.2: SHOULD take the form name/version." },
         "feed": { "type": "string", "description": "§4 (0.4, C-4-14): `feed.xml` is the default; the manifest MAY relocate it, so another value is not advised against. (At 0.3 the file names were protocol-fixed, C-4-02, retired.)" },
-        "items": { "type": "string", "description": "§4 (0.4, C-4-14): `items/index.json` is the default; the manifest MAY relocate it." }
+        "items": { "type": "string", "description": "§4 (0.4, C-4-14): `items/index.json` is the default; the manifest MAY relocate it." },
+        "hoppers": { "minItems": 1, "description": "§6.1: present only when there is at least one; a warning." }
       }
     }
   }
