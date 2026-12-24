@@ -11,10 +11,14 @@ early would go out pinned the next time anyone published a post without `--only`
 
 ## 0. Before starting
 
-- [ ] Kyle's answers folded into `rfc-12-studio-update-command.md`: points 1–4 in the text, 5–7 where he
-  agrees, the §14 questions updated.
-- [ ] Kyle's answer on the model: set `"model"` below to the model he names, or `null` if he wrote it
-  himself (`publish_blyg.py` supports `null` since session 107: no generated span, footer still disclosed).
+- [x] Kyle's answers folded into `rfc-12-studio-update-command.md` (session 108, from
+  [his reply](https://github.com/blygger/blygger-studio/issues/243#issuecomment-8021655393)): all seven points
+  accepted, Q2/Q4/Q5 updated, P11–P12 added.
+- [x] Kyle's answer on the model: drafted with a model he asks not to name. The entry below has
+  `"model": null, "generated": true`, which `publish_blyg.py` (session 108) publishes as one bare `impyrt`
+  span, so `generated[]` names no model.
+- [ ] Venkat's ruling on Q4 (row 18 before phase 3): Kyle proposes settling it in the RFC; Venkat had said
+  he would rule in the comment period. Either way the text stands as written.
 - [x] Q2 (sandbox account) answered in the RFC text: Blygger Sandbox, `b9ea8fa1f0f372be9193c5cd595e18b2` (2026-12-23). Recorded in `Code/devops/warnings-keys.md` → *Cloudflare accounts*.
 - [ ] Close date fixed. Proposed: **2027-01-23** (one month). It goes in three places: the map note, the header, the issue title.
 - [ ] Venkat's go for each outward step: the push, the issue, the pinned publish, and the blygger.org deploy.
@@ -27,6 +31,7 @@ Add this to `items` in `docs/blyg-published.json`, after RFC-11's entry:
 {
   "file": "docs/rfcs/rfc-12-studio-update-command.md",
   "model": null,
+  "generated": true,
   "pin": true,
   "notes": {
     "first": "RFC-12 open for comment until 2027-01-23.",

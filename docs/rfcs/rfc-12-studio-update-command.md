@@ -6,7 +6,11 @@ blyg link and the comment issue are added at publication.** Written by Kyle Math
 Venkat Rao's plan for web installs and updates, which is
 [`docs/web-install-update-plan.md`](../web-install-update-plan.md) in this repo. Converted to an
 official RFC by Opus 5.5 in session 107, 2026-12-23: the text is Kyle's, with only the title, this
-header, the open questions (§14) and clarified references added. "#243 §N" and "#243 row N" refer to that plan's sections and to the rows of its
+header, the open questions (§14) and clarified references added. Opus's seven review points were then
+answered by Kyle on the issue
+([comment](https://github.com/blygger/blygger-studio/issues/243#issuecomment-8021655393), 2026-12-23), and
+his revisions are folded in (§3, §5.2, §5.3, §5.5, §5.6, §6, §8, §9, §11, §14); they too are his. Kyle drafted
+it with a model, so the published item discloses it as generated; at his request it doesn't name the model. "#243 §N" and "#243 row N" refer to that plan's sections and to the rows of its
 platform table (§2). Like a technical note, an RFC constrains nothing. This one is client tooling with
 no wire construct, like RFC-5 and RFC-9. It is posted as an RFC because it decides how every Studio
 install is updated, and because another client that ships updates to its operators would meet the same
@@ -94,12 +98,14 @@ the hosted button in phase 2 reuses it. Owners who can't use a terminal wait for
 | `schemaFloor`, `upgradeFrom` K releases back | `upgradeFrom` lists exactly the tested jumps, and required stops come before destructive migrations (§5.4) | The path is what CI proved, no more |
 | A second confirmation for destructive migrations, never auto-applied | Named before the owner confirms, a restore point first, no separate confirmation (§7.1) | See §7.1 |
 | Rollback re-deploys the previous version | Re-uploads the previous code as a new version (§5.6) | Redeploying an old version restores its old secret values (#243 row 4) |
+| `keep_bindings` for every binding type | `keep_bindings` keeps secrets only; every other binding is sent explicitly (§5.5 step 6, §5.6) | `keep_bindings` copies from the newest *uploaded* version, deployed or not, so a rollback or a spare version left by a retried upload would pass on the wrong bindings (#243 row 14) |
+| A wrong version during health counts as unhealthy | Only a failure the new release reports about itself rolls back (§5.5 step 8) | A deploy takes time to serve (#243 row 16), so "not serving yet" can't be told from "broken" by version alone |
 | U3 compares secret fingerprints | The engine reads names only; the live suite checks fingerprints with a probe Worker (§10) | The engine never reads a secret |
 | Gradual deploy per install and a delay window | Staging across installs in phase 4 (§12) | One canary install tests a release against real data before others get it |
 
 **Kept as #243 had it:**
 - the `d1_migrations` ledger, with one request per migration;
-- `keep_bindings`;
+- `keep_bindings`, for secrets;
 - Ed25519 signatures;
 - the N-1 gate and the upgrade matrix;
 - the stock check, with adoption of byte-identical source installs;
@@ -200,7 +206,10 @@ A stale Studio has no install record and often no `/api/health`. On the first ru
    - its bindings;
    - its deployments (a split deployment, with two versions serving, refuses);
    - the D1 ledger.
-5. Show each identified resource and ask the owner to confirm it.
+5. Show each identified resource and ask the owner to confirm it. The confirmation also names the engine
+   database (step 6) before it is created. The command first checks the account's D1 database count: if the
+   account is at its plan's limit (the Free plan caps D1 databases per account), it refuses before changing
+   anything and says why.
 6. Create a small **engine database**, a D1 named `<script>-engine`. It holds:
    - the install record: account id, script name, D1 id, R2 bucket, domains, address and mount, and an install
      id generated now;
@@ -218,17 +227,22 @@ guard incident 2026-09-12-01 called for.
 
 ### 5.3 Stock check
 
-- The command computes the SHA-256 of the deployed code and looks it up in the signed **stock index**: the
-  bundle hashes of every stock release, built by CI from each release tag.
-- **A match** identifies the running release, and the check passes.
-- **No match** means local patches, local extensions or `models.local.json`. The command refuses and points to
+- **An install's build is a release plus the owner's extension lock**: each compiled-in extension's source
+  and pinned version, from `extensions.local.json`. An install with no extensions has an empty lock.
+- The command computes the SHA-256 of the deployed code. It rebuilds the running release with the install's
+  lock and compares the hashes. With an empty lock, that is the same as looking the hash up in the signed
+  **stock index**: the bundle hashes of every stock release, built by CI from each release tag.
+- **A match** identifies the running release, and the check passes. An update then rebuilds the target with
+  the same lock, so an owner's extensions survive the update.
+- **No match** means local patches or `models.local.json`. The command refuses and points to
   `npm run upgrade`; it never silently overwrites a patched install.
 - `--replace-local-code` lets the owner accept the replacement after a plain warning. Their data is kept, and
   their patched source stays in their own checkout. The running release is then read from `blyg.json`'s
   generator. The generator is the install's own claim, so it only sets the starting point. The ledger check (§7.2)
   is the real guard: a ledger that doesn't fit the claimed release refuses.
 - **Whether a source build matches the stock bundle byte for byte is phase 1's largest open question** (probe
-  P2, §11). If they don't match, the stock index also records each release's hash as built from source. If that is
+  P2, §11). P2 covers a build with extensions too, because the check rebuilds with the lock. This is close to
+  the build-time self-report pending in #243 §5.4. If they don't match, the stock index also records each release's hash as built from source. If that is
   unstable too, phase 1 ships with the refusal as the default and `--replace-local-code` as the way through,
   and says so in the refusal message.
 - Studio reserves migrations named `9000_` and above for an owner's own local migrations. The ledger checks
@@ -286,26 +300,43 @@ The planner chooses each step below from a fresh observation, and each is verifi
 5. **Migrations.** Apply the pending migrations in filename order. Each one is a single `/query` request with
    its ledger insert, which #243 rows 5–6 showed lands whole or not at all. After a lost response, read the
    ledger: a present row means done, an absent one means apply again.
-6. **Upload** the target's Worker bundle as a new version:
-   - `keep_bindings` keeps every existing binding type, so secrets survive (#243 row 3);
-   - the bindings the manifest defines are set from the record;
-   - the annotations are `workers/message = <release> <bundle sha256>` and `workers/tag = <jobId>`.
+6. **Upload** the target's Worker bundle, built with the install's extension lock (§5.3), as a new version:
+   - `keep_bindings` keeps secrets only, so they survive (#243 row 3);
+   - every other binding is sent explicitly, from the record plus the manifest. `keep_bindings` copies from the
+     newest *uploaded* version, deployed or not (#243 row 14), so keeping anything else could pass on the
+     bindings of a version that never served;
+   - the annotations are `workers/message = <release> <bundle sha256>` and `workers/tag = <jobId>`. The job id
+     is a UUID, and it is also the deploy id the new release reports (step 8, §8).
 
    After a lost response, the command looks for the version by its tag in the versions list before
    uploading again.
 7. **Deploy.** Make that version serve 100%, then verify through the versions and deployments APIs.
-8. **Health.** Probe until healthy, or until the job deadline, 30 minutes after step 1:
-   - probe `{origin}{mount}api/health` when the target serves it;
-   - otherwise probe `{origin}{mount}blyg.json`, whose generator must name the target.
+8. **Health.** The command can't tell "the new code is broken" from "the new code isn't serving yet" (a deploy
+   took up to ~90 s on workers.dev, #243 row 16). So the new code reports which deploy it is: `{origin}{mount}api/health` returns the `deployId`
+   of the version serving the request (§8). The command probes every hostname in the record until the
+   deadline, 30 minutes after step 1, and reads each answer as one of:
+   - **Healthy:** every hostname reports this job's `deployId`, and health is clean.
+   - **Not yet:** a hostname reports another `deployId`, no `deployId` (a release from before `/api/health`), or
+     an error without this job's `deployId`. The command keeps probing. None of these counts as a failure.
+   - **Failed:** a hostname reports this job's `deployId` *and* a failure (a D1 failure, a schema mismatch).
+     Only this rolls back (§5.6).
+   - **Past the deadline, neither healthy nor failed:** the job ends `Held(not serving)`. It doesn't roll back,
+     because nothing shows the release is broken. The lock is released, and the next run resumes probing
+     before it plans anything else.
 
-   Every hostname in the record must agree. A wrong version, or 3 failed probes in a row, means unhealthy.
-   Once healthy, the command **releases the lock**.
+   Once healthy, the command **releases the lock**. The cost of this rule: a release that throws before the
+   health handler runs can never report its own failure, so it ends `Held` and a human decides (limit L12).
+   The release gates (§7.3) run every allowed jump against the target's real code, which makes that case
+   rare. The rule is kept this small on purpose: one id, and one condition that rolls back.
 9. **Data tasks.** Update steps that aren't SQL run inside Studio. One example is the date normalization that
    0.49.12 shipped as a separate script.
-   - Studio starts them on its first request after the deploy, and records each in its own `data_tasks`
-     ledger. A task is idempotent. Studio retries a failing task on its next 3 starts, then marks it failed.
-   - The command makes that first request, then reads `/api/health` until it reports nothing pending, for up
-     to 1 hour. This wait changes nothing, so it runs without the lock and outside the job deadline.
+   - Studio starts them itself whenever its `deployId` changes, so a Wrangler deploy and the phase-4 updater get
+     them the same way as the command. They run in bounded batches from `waitUntil` or the cron, never in the
+     response path, because a Worker request has CPU and time limits and the first request may be a reader's.
+   - Each task's progress is kept in Studio's own `data_tasks` ledger, so a task resumes where it stopped. A
+     task is idempotent. Studio retries a failing batch on its next 3 starts, then marks the task failed.
+   - The command only waits: it reads `/api/health` until it reports nothing pending, for up to 1 hour. This
+     wait changes nothing, so it runs without the lock and outside the job deadline.
    - **Still pending after the hour:** the job ends `Held(data tasks pending)`. The release stays deployed, and
      running the command again continues the wait.
    - **A task marked failed:** the job ends `Held(data task failed)`. The report carries the task's error and
@@ -321,7 +352,8 @@ The planner chooses each step below from a fresh observation, and each is verifi
   per user, so the owner's other use counts against it too.
 - **A migration failure** leaves no trace, because the request is atomic. The command stops `Refused`, with the
   D1 error and the restore point.
-- **Unhealthy after deploy, or past the deadline,** rolls back (§5.6).
+- **A failure the new release reports about itself** rolls back (§5.6). **Past the deadline without one,** the
+  job ends `Held(not serving)` and doesn't roll back (step 8).
 
 **If the command is interrupted** (Ctrl-C, a closed laptop), running it again observes the state, takes its own
 lock back (step 1), and continues from what it sees. The live contract suite tests this by stopping the command
@@ -330,14 +362,16 @@ after each step (§10).
 ### 5.6 Rollback
 
 - **Rollback is roll-forward.** The command refreshes the lock's `since` (§5.5, step 1), then re-uploads the exact code it observed at job start as a new
-  version, with `keep_bindings`, and deploys it at 100%. It already downloaded that code during adoption or
-  verification.
+  version, and deploys it at 100%. It already downloaded that code during adoption or verification.
+- **Bindings follow the same rule as an upload:** `keep_bindings` keeps secrets only, and every other binding is
+  sent explicitly, here from the snapshot taken at job start. Keeping them would copy the target's bindings,
+  because by rollback time the target is the newest uploaded version (#243 row 14).
 - It never re-deploys the old version itself. A Worker version is a snapshot that includes the secret values
   it was created with (#243 row 4). Re-deploying it would quietly restore secrets the owner has since changed.
 - The schema stays where the migrations left it. CI tests the job-start release against the target's schema
   for every jump it allows (§7.3).
-- The rollback is verified by health. For a release from before `/api/health`, that check goes through
-  `blyg.json`.
+- The rollback is an upload with its own id, so it is verified by health the same way (§5.5 step 8). For a
+  release from before `/api/health`, that check goes through `blyg.json`'s generator.
 - If the rollback itself fails health, the command stops with `RollbackFailed`. It prints the restore point,
   the restore command and a link for filing an issue, and a human resolves it.
 
@@ -362,6 +396,8 @@ after each step (§10).
 - The **signing job** runs in a GitHub environment that needs a maintainer's approval. It receives only the
   artifacts and the attestation. It checks that the attestation names the tag's commit, runs admission, and
   signs.
+- **That approval is one more click per release.** Venkat Rao, Kyle Mathews and Aneesh Sathe can all approve,
+  and any one of them is enough when the others are away.
 
 **Admission** (run by the signing job):
 - allow-list the archive's contents and scan them for secrets;
@@ -441,6 +477,8 @@ names it.
 
 - **Studio gains `GET {mount}api/health`.** It needs no auth and returns no secrets. It reports:
   - `version` and `buildId`;
+  - `deployId`: the `workers/tag` of the version serving this request, which is the job id that uploaded it
+    (§5.5 step 6). Studio reads it through a `version_metadata` binding;
   - `schemaHead`, read live from D1, so a D1 failure fails health;
   - `dataTasksPending` and `dataTasksFailed`.
 - It sends `Cache-Control: no-store`, and the prober adds a nonce query so no edge cache answers.
@@ -467,6 +505,8 @@ These are the limits phase 1 accepts.
   releases the thief signs.
 - **L11** Studio's own code can't touch the engine database. It can still corrupt its own data, which the
   restore point covers.
+- **L12** A release that fails before its health handler runs can't report its own failure, so it ends
+  `Held(not serving)` rather than rolling back, and a human decides (§5.5 step 8).
 
 ## 10. Verification (phase 1)
 
@@ -481,6 +521,7 @@ gap check and an independent review before merge. Its prompts, output and report
   - the path never crosses a contract migration without stopping before it;
   - the path never targets a withdrawn release;
   - after a rollback, the plan never applies the target again in the same job;
+  - only a hostname reporting this job's `deployId` with a failure leads to a rollback;
   - an intent in flight gives only "observe and resolve";
   - no next job starts while a data task is pending or failed.
 - **Executor: the live contract suite** on a sandbox account. This is the phase-0 probes made permanent (§11).
@@ -524,6 +565,15 @@ sandbox account, and each answer goes into a table like #243 §2.
 | P8 | How is a split deployment shown? | Adoption refuses it |
 | P9 | Are custom domains listable per script, and is `workers/tag` readable in the versions list? | Adoption, lost upload |
 | P10 | How many versions does a script keep? | Spare versions from retries |
+| P11 | Does a `version_metadata` binding report the tag of the version actually serving the request? | Health (§5.5 step 8, §8) |
+| P12 | How long does a deploy take to serve on every hostname in the record? | Sets the health deadline |
+
+P1 and P5 test Wrangler's own sign-in, so a person signed in with `wrangler login` runs them. The rest can run
+in CI on a token scoped to the sandbox account: Workers Scripts Edit, D1 Edit and Account Settings Read, nothing
+zone-level. The sandbox has no zone, so P9's custom-domain half is answered read-only from a live node.
+A first draft of the script, not yet run, is in Kyle's
+[reply on #243](https://github.com/blygger/blygger-studio/issues/243#issuecomment-8021655393); it doesn't yet
+cover P11 and P12.
 
 ## 12. Phases 2–5: direction
 
@@ -577,6 +627,7 @@ the same checks.
 ## 13. Next
 
 Run the phase-0 probes on a sandbox account, record the answers beside #243 §2, and revise §5 where they
+differ from what it assumes.
 
 ## 14. Open questions
 
@@ -591,10 +642,15 @@ to Venkat Rao on #243.
   *Answered 2026-12-23:* Venkat created a separate account, **Blygger Sandbox** (account ID
   `b9ea8fa1f0f372be9193c5cd595e18b2`). It holds nothing live, ever, so a CI token scoped to it is allowed;
   Kyle is invited as Administrator. Production infrastructure (phase 2) goes in another account, not this one.
+  Kyle, on #243: this answers the reason against a CI-held token, so the live suite runs in CI with a token
+  scoped to Blygger Sandbox (§11).
 - **Q3. Who holds the offline root key** (phase 2), and is it split?
 - **Q4. Does the studio-set password (ROADMAP row 18) come before phase 3?** #243 §10 ruled it not
   necessary, because the installer passed `OWNER_PASSWORD` through. This RFC drops the pass-through, which
   makes row 18 a prerequisite.
-- **Q5. Stock detection.** §5.3 identifies a stock install by the hash of its deployed code, and P2 tests
-  whether that can work. #243 §5.4 has a pending alternative: the Studio reports at build time whether it
-  carries local patches, extensions or models. Which one, or both?
+  Kyle, on #243: settle it in the RFC — row 18 lands before phase 3. Phase 1 doesn't depend on it, because the
+  command never handles the owner's password. He is also content to leave it to the comment period.
+- **Q5. Stock detection.** §5.3 now rebuilds the running release with the install's extension lock and
+  compares hashes, so an install with compiled-in extensions is updatable; P2 tests whether that can work.
+  #243 §5.4's pending alternative was a build-time self-report of local patches, extensions or models. Is the
+  rebuild enough, or is the self-report still wanted, for instance for local patches?
