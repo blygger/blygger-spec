@@ -22,3 +22,6 @@ conformance/*/out/*
 !conformance/*/out/report.html
 conformance/schemas/samples/live-*/
 conformance/live/out/report-local.html
+
+# Post images stay local: the blyg serves its uploads from R2 (session 109).
+docs/posts/images/
