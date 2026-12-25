@@ -118,6 +118,43 @@ Not taken:
 
 ## 3. The host identity source
 
+> **Update from the PI website project (2026-12-24): build against PI's standard sign-in, not the
+> Host API routes described below.** What changed since this section was written:
+>
+> - **Where to read.** The reference is `docs/authentication.md` in the website repo
+>   (`Protocol-Institute/website`), sections "Sign-in for apps (OpenID Connect)" and "BDFX host
+>   contract (bdfx-host/1)". The live metadata is at
+>   `https://auth.protocol-institute.org/.well-known/openid-configuration` and
+>   `https://protocol-institute.org/.well-known/bdfx-host`.
+> - **Sign-in is OpenID Connect** at `auth.protocol-institute.org`: authorization code with PKCE
+>   and a nonce, for a confidential client that PI registers by hand. The studio keeps its own
+>   member session after sign-in, as this plan already says. It never reads `pi_session`.
+> - **Person ids are PI's permanent member uids** (`pim_` + 20 hex, the ID token's `sub`), not
+>   slugs. Slugs can now be renamed, and old slugs are retired (website migration 075). So the
+>   studio's id should be `host:pi:<uid>`, not `host:pi:<slug>`, and the byline's URL is built
+>   from the current slug at render time.
+> - **Lookups use an app credential** (OAuth `client_credentials`) instead of `HOST_API_SECRET`.
+>   - The scope `people:read` unlocks `GET /api/v1/people/{ref}`, which takes a uid, slug or
+>     retired slug and returns `{id, slug, name, type, operator, groups, url, photo}`. That covers
+>     `person(id)`, `groups(personId)` and the 15-minute re-check.
+>   - The scope `groups:read` unlocks `GET /api/v1/groups/{group}/members`.
+> - **The Host API (`/api/host/*`) and reading `pi_session` directly are being retired** once BDFX
+>   has moved off them (planned for January 2027). Don't build a new consumer on them.
+> - **Gaps to raise with the PI website project before building:**
+>   1. a `blyg-author` role: the admin console's Roles list is fixed in the website's
+>      `functions/_shared/member-roles.js`;
+>   2. a v1 list of grantable groups, to replace `GET /api/host/groups` for `group(ref)` in
+>      Settings;
+>   3. registering a client, with a callback on `blyg.protocol-institute.org` and the needed
+>      scopes. Its secret goes into the PI key store, never into chat.
+> - **Group names are unchanged:** `admin`, `tier:<tier>`, `role:<name>`, `hosts:<program>`.
+>   `role:partner` exists now (website migration 069).
+>
+> BDFX is the first app on this path, and the studio would be the second. The adapter shape
+> below still holds; only the transport and the id change. Contact: open an issue on
+> `Protocol-Institute/website`, or ask Venkat.
+
+
 **The adapter interface** is bdfx's, cut to what the studio needs:
 
 | Function | Returns |
