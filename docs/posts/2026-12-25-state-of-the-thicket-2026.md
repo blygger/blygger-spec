@@ -207,11 +207,11 @@ Besides @kyle, @aneesh, @jenna, @florian, @mikecasey and @msweet, these people s
   - a Studio mod and blygcaster;
   - the `syndication` proposal, which became decision #98;
   - the report that found the free-plan database limits.
-- **fredcy** runs a small Studio node and reports what breaks on it. His free-plan outage report produced the 0.72.2 fix and a lasting change to how the Studio polls.
+- @fredcy runs a small Studio node and reports what breaks on it. His free-plan outage report produced the 0.72.2 fix and a lasting change to how the Studio polls.
 - @surya wrote [BlyggerPress](https://github.com/ksurya/blyggerpress), an in-browser client that turns a GitHub repository into a blyg, and filed eleven issues.
 - @brady wrote Blynger, one of the earliest independent clients.
-- **Fishbiscuit** built three readers and tools: Blyggdrasil, Night Walk and Reverse Angle.
-- **Shannon**, **akash**, **Ned Twigg**, **Ruthvik Peddawandla** and, this week, **Craig Parravicini** contributed code to the Studio or the sites. Craig's avatar favicon ships in the next release.
+- @fishbiscuit built three readers and tools: Blyggdrasil, Night Walk and Reverse Angle.
+- @shannon, @akash, @nedtwigg, @ruthvik and, this week, @craigparra contributed code to the Studio or the sites. @craigparra's avatar favicon shipped today in 0.85.0.
 
 ## What's open right now
 
