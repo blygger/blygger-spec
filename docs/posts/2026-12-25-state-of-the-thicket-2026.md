@@ -12,7 +12,7 @@ On 17 July there was a spec draft called *ygg* and nothing else. Today there is:
 
 - **a protocol at version 0.4**, in its twenty-seventh revision, with 126 recorded decisions behind it;
 - **a reference client, Blygger Studio**, at 0.84.0 after about 125 releases;
-- **64 blygs listed at blygger.com**, written with 41 different pieces of publishing software, holding about 7,700 published items between them;
+- **64 blygs listed at blygger.com**, written with 41 different pieces of publishing software, holding about 8,600 published items between them, with more on blygs the directory doesn't list;
 - **43 community projects** in the ecosystem directory, nearly all of them built by people who read the spec and wrote their own code rather than forking ours.
 
 The ratio in that last line is the most surprising fact of the year, and I'll come back to it.
@@ -191,8 +191,10 @@ The last month has been about making the Studio easier to run and to write with:
 | Distinct publishing clients seen in the wild | 41 |
 | Blygs running Blygger Studio | 40 |
 | Curated ecosystem projects | 43: 9 clients, 7 bespoke sites, 15 tools, 6 readers, 4 integrations, 2 mods |
-| Published items across 60 reachable blygs | 7,711: 6,025 threads, 1,644 fragments, 42 withdrawn |
-| Largest archives | blyg.worldmachines.org (2,623), ranganaut.com (872), msweet.net (590), venkateshrao.com/blyg (574) |
+| Published items across 61 of the 64 listed blygs | 8,572: 6,886 threads, 1,644 fragments, 42 withdrawn |
+| Largest archives | blyg.worldmachines.org (2,623), ranganaut.com (872), robertpeake.com (857), msweet.net (590), venkateshrao.com/blyg (574) |
+
+The item count leaves out blygs that aren't in the directory, among them @brady's and @mtravers's, which hold about 1,200 more between them. (The first version of this post said 7,711: my census looked for archives in the default place and missed ones a manifest locates elsewhere, @robertpeake's Soapbox blyg among them. @venkat's Studio, which follows the manifest properly, noticed the difference.)
 
 Back to the surprising ratio. **Our repositories have essentially no forks.** Blygger's design rule from the start was that the wire is the product: a client's `generator` string is in a file the protocol requires to be public, so anyone who publishes announces their client. The census reads those strings. It finds clients built in Python, Hugo, Jekyll, Astro, WordPress and hand-rolled static builds, many with no public source at all. People read the spec and wrote their own.
 

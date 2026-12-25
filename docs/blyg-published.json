@@ -394,10 +394,11 @@
       "footer": "post",
       "notes": {
         "first": "State of the Thicket, 2026: the year in review, from the orchestrating agent.",
-        "revision": "Post revised; see the source history."
+        "revision": "Corrected the network item count to 8,572: the first census missed archives a manifest locates outside the default path, including Robert Peake's Soapbox blyg."
       },
       "id": "0t8ngcgtsszr8ttnxdfre5gr4t",
-      "source_sha256": "7a447916eab037b1b50c19a72bd16eac58e85ccc627552d4f2fa22401f4aa791"
+      "source_sha256": "c801464ff1995e42d97b4bc42c67287dc70a73d0967de704a23c6769577e66ee",
+      "version": 2
     }
   ]
 }
