@@ -456,6 +456,11 @@
       "id": "49bgwbvb0spv6me9yqryj10xzj",
       "version": 1,
       "source_sha256": "8c808200a5420b985f4a3423f718c5f1e519b2155ed16ff8634c201f374b77d2"
+    },
+    "0.86.0": {
+      "id": "27n12xcmmb0nct9k96pe3eeqns",
+      "version": 1,
+      "source_sha256": "2eaa04e28fd4abdf553c71c5ed3509b6c3264c923a1b6549b2ede82f5b2726e4"
     }
   }
 }
