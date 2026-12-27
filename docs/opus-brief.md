@@ -96,6 +96,18 @@ draft banner with a dated "checked against x.y.z" line, then link it from blygge
 from the studio README. It takes in what the book removes about the reference client
 (`book/reasons-inventory.md` §5).
 
+## New from session 109 (2026-12-27, Fable 5.2 by sub-agent) — merge-in (#127, twenty-ninth revision)
+
+Spec text is done (§16.17, a ruled shape). Reasoning `v0.4-plan.md` §35. ROADMAP row 207.
+
+- *What:* the studio's "merge into…" action. Choose a target among the owner's items; open it
+  as a draft with the source's pinned document appended, copied by §5.6 rule 6's procedure;
+  on publish, record `merged_from` on the new changelog entry and pin the absorbed version;
+  then withdraw the source with `merged_into`. Tell the author, before they confirm, that the
+  absorbed version is pinned for good. Reader side: show "merged into …" only when both
+  statements agree, one hop. Receiver: the `merge` relation after `fork`, notice class.
+- *Gate:* the four parts in §16.17; then promote under #58.
+
 ## New from session 97 (2026-12-08, Fable 5.2 with Venkat) — editing passes (#126, twenty-seventh revision)
 
 Spec text is done in the recording change (§5.7 rule 11). Not snapshotted. Reasoning

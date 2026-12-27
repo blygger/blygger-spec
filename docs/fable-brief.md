@@ -5,6 +5,13 @@ that ruled #107 and then turned into a change of direction. Earlier rewrites: se
 and 60. **Updated:** session 94 (2026-12-06), by Opus 5.5 recording Fable's round. **Rewrite this file each Fable round.** It is the one place a Fable session
 starts.
 
+## Ruled in session 109 (2026-12-27, Fable 5.2 by sub-agent), so it is not reopened
+
+- **Merge-in (#127, twenty-ninth revision):** two citations, `merged_from` on the absorbing
+  version's changelog entry and `merged_into` on the absorbed item's endcap, readers acting
+  only on both, `merge` as a notice; no lineage, multiple parents still refused. §16.17;
+  promotion after its gate is Opus's under #58.
+
 ## A round with Venkat present (staged session 97, 2026-12-08, by Opus 5.5)
 
 Venkat asked for the items that cannot move without him in the room. Take them in this

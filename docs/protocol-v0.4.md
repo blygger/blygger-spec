@@ -3316,6 +3316,63 @@ listed. Promoted into §5.7 rule 1 when a client emits it and a cross-node
 import retains it; §14's fetch-hygiene bullet then names generation-time
 fetching.
 
+### 16.17 Merge-in — `merged_from` and `merged_into` (ruled 2026-12-27; awaiting a build)
+
+Decision #127, on Venkat's fragment of 2026-12-27 asking for Roam's merge of
+two pages into one. A merge has two wire statements, each an ordinary
+citation, and neither is lineage: §5.6 says where an item's first draft came
+from, and an item that later absorbs another's words has the same origin it
+had before. Multiple parents in `forked_from` are not opened.
+
+1. **`merged_from`, on a changelog entry (§5.2).** An array of references
+   (§5.9), `origin` REQUIRED, each naming a version whose words this version
+   took in. Each named version MUST be pinned at its origin, with §5.6 rule
+   2's check and evidence rules. The member is fixed with the entry: it MUST
+   NOT be added to, changed or removed after the publish that created the
+   entry. The absorbing version MAY be pinned. A client MUST NOT alter the
+   item's `forked_from` because of a merge, nor present `merged_from` as the
+   item's lineage. Readers MUST NOT infer that the item still resembles what
+   it absorbed (§5.6 rule 6), and MUST NOT treat the member as making the
+   version matter more or less (§5.2; decision #19).
+
+   ```json
+   { "version": 5, "at": "2026-12-28T10:00:00Z", "note": "merged in my fork",
+     "merged_from": [ { "origin": "https://venkateshrao.com/blyg/",
+                        "id": "28z44fyzy15kvdr83wy4ps677p", "version": 3 } ] }
+   ```
+
+2. **`merged_into`, on a withdrawal endcap (§9) only.** One reference
+   (§5.9), `origin` REQUIRED, `cited` permitted, naming the version that
+   absorbed this item. Readers ignore it on any other document. Republishing
+   the item drops it with the rest of the endcap.
+
+3. **Readers act only on both.** The item still rolls up to null (§13.4). A
+   reader MAY show "merged into …" with the target's version only when the
+   target's live document is not withdrawn and one of its changelog entries'
+   `merged_from` names this item, at the same origin or another. Without that
+   acknowledgement it shows nothing. It follows one hop, never a chain, and
+   transfers nothing: signals, hopper memberships and stubs stay where they
+   were.
+
+4. **A merge notifies as a notice.** A cross-origin `merged_from` entry
+   SHOULD send a mention (§15.2) whose relation is `merge`. In §15.4 step 4 it
+   is derived after `fork`, from a `changelog[].merged_from[]` entry naming a
+   pinned version of the target, checked against the receiver's own pins. It
+   is a notice (§15.5), never a response. `merged_into` sends nothing: a
+   withdrawn document verifies as gone (§15.4 step 3).
+
+5. **What a merge copies is the pinned document**, by §5.6 rule 6's
+   procedure: baked quotes flattened, no `blyg-transclusion` class, and
+   generated spans disclosed again under §5.7 rule 7.
+
+A merge pins the absorbed version for good (§8 rule 1), so it is not a
+retraction; a client SHOULD say so before the author confirms. Promoted into
+§5.2, §5.9, §9, §13.4, §15.2, §15.4 and §15.5 after a gate: one node merges a
+fork into an existing item; a second reader shows the pointer when both
+statements are present and nothing for an unacknowledged endcap; a
+cross-origin `merge` mention verifies at another node as a notice; and a
+merged thread arrives flattened with its generated spans disclosed.
+
 ## 17. Revision history (non-normative)
 
 One line per published change to this document, newest first. Snapshots are
@@ -3323,6 +3380,12 @@ cut at `blygger.org/spec/0.4/{date}/` and each carries a diff link to the one
 before it. Version 0.3's own history is in its document, frozen at its
 eleventh revision.
 
+- **2026-12-27, twenty-ninth revision** (Fable 5.2 by sub-agent, session
+  109; decision #127) — **§16.17, merge-in, a ruled shape.** `merged_from`
+  on a changelog entry names the pinned versions a version absorbed;
+  `merged_into` on a withdrawal endcap names where the item went; readers
+  show the successor only when both agree; a new mention relation `merge`,
+  notice class. No lineage changes. Readers change nothing until it is built.
 - **2026-12-23, twenty-eighth revision** (Opus 5.5 with Venkat, session
   107; blygger-spec#20, rafaeldavid; confirmed by Fable 5.2 the same session) — **§3 points at
   the JSON Schemas**, now served at their `$id` URLs on blygger.org and
