@@ -399,6 +399,19 @@
       "id": "0t8ngcgtsszr8ttnxdfre5gr4t",
       "source_sha256": "c801464ff1995e42d97b4bc42c67287dc70a73d0967de704a23c6769577e66ee",
       "version": 2
+    },
+    {
+      "file": "docs/posts/2026-12-29-merging-posts.md",
+      "model": "claude-opus-5-5",
+      "pin": false,
+      "footer": "post",
+      "notes": {
+        "first": "Merging posts explained: what merge does, raw merges and finished merges, and two examples.",
+        "revision": "Post revised; see the source history."
+      },
+      "id": "7f4fnxhhth8ny5qf1styk9q8t7",
+      "version": 1,
+      "source_sha256": "e4134e8f8e321b92b20421548d31440f8e332e9e848a2b15f11168107c52b19e"
     }
   ]
 }
