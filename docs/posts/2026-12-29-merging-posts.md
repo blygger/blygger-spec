@@ -16,10 +16,24 @@ A merge happens in two stages, and the studio does only the first.
 
 It's also work you can delegate, in either of two ways:
 
-- **With TK.** Wrap the whole raw merge in a `[TK]` scope, and start the scope with an instruction such as *"Merge these two drafts into one post. Remove repetition, keep the clearer phrasing of each point, and keep every quote."* Press Generate, read the result, and edit it until it says what you mean. Publishing strips the scope down to its output, and the generated text is disclosed as generated. A scope can't contain another scope, so if the raw merge brought in a passage that was already marked as generated, keep that passage outside your scope.
+- **With TK.** Wrap the whole raw merge in a `[TK]` scope, and start the scope with an instruction such as *"Merge these two drafts into one post. Remove repetition, keep the clearer phrasing of each point, and keep every quote word for word."* Press Generate, read the result, and edit it until it says what you mean. Publishing strips the scope down to its output. TK is the quickest route, and it has real limits, listed below.
 - **With a coauthor agent.** An agent that edits your drafts can do the same job, then hand the draft back for you to review and publish. The reference agent, [blygger-coauthor](https://github.com/blygger/blygger-coauthor), works through a grant that can edit working copies but never publish. Its jobs today are writing a post and copyediting one, and finishing a merge is a natural next job.
 
 Either way, you publish. Nothing about a merge goes public until you press Publish.
+
+### The limits of finishing a merge with TK
+
+A TK scope was built for generating a passage from an instruction. Using it to rewrite a whole post works, but it brings some consequences that are easy to miss:
+
+- **Everything in the scope comes out as machine-generated.** The output is disclosed as generated text, including the sentences that were originally yours and passed through unchanged. If you want your own words to publish as your own, keep them outside the scope, or finish those parts by hand.
+- **Quotes can stop being quotes.** In the raw merge, the source's quotes are attributed blockquotes. A model asked to merge may trim, paraphrase or drop them, or lose the attribution line beneath them. A changed quote is no longer what its author wrote. Check every quote against the original before you publish.
+- **A scope can't contain another scope.** If the raw merge brought in passages already marked as generated, they arrive as their own spans and can't sit inside your scope. Keep them outside it, or unwrap them first.
+- **The scope's text is the instruction, and instructions are read.** Every link inside the scope is followed before generation: web pages are fetched (up to eight), linked items are read, and each one is disclosed as a source of the generated text. A merged post full of links can turn into a long list of sources, and a page that can't be read stops generation until you say whether to go on without it.
+- **Long merges are harder.** The whole raw merge goes to the model in one request. The longer it is, the more likely the model is to skip a passage, repeat one, or blur two claims that should stay distinct.
+
+### Complex merges need a person
+
+Merging prose is like merging code. When two branches touched different parts of a file, a merge tool resolves them cleanly. When both changed the same lines in different directions, someone who understands the intent has to decide. Two posts that repeat each other merge easily, by machine or by hand. Two posts that disagree, or that develop an idea in different directions, don't, because only the author knows which version of a claim they now hold. Expect to stay in the loop for those: read the finished merge against both sources, and treat whatever an agent or TK hands back as a proposal to review, not a result to publish.
 
 ## Two examples
 

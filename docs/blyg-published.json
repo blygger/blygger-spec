@@ -407,11 +407,11 @@
       "footer": "post",
       "notes": {
         "first": "Merging posts explained: what merge does, raw merges and finished merges, and two examples.",
-        "revision": "Post revised; see the source history."
+        "revision": "Added the limits of finishing a merge with TK, and why complex merges need a person, as complex code merges do."
       },
       "id": "7f4fnxhhth8ny5qf1styk9q8t7",
-      "version": 1,
-      "source_sha256": "e4134e8f8e321b92b20421548d31440f8e332e9e848a2b15f11168107c52b19e"
+      "version": 2,
+      "source_sha256": "7860d887adf0e96ff3364f8385e7105dfacc56abef2502172aeb3d3ae3d81453"
     }
   ]
 }
