@@ -106,7 +106,8 @@ Spec text is done (§16.17, a ruled shape). Reasoning `v0.4-plan.md` §35. ROADM
   then withdraw the source with `merged_into`. Tell the author, before they confirm, that the
   absorbed version is pinned for good. Reader side: show "merged into …" only when both
   statements agree, one hop. Receiver: the `merge` relation after `fork`, notice class.
-- *Gate:* the four parts in §16.17; then promote under #58.
+- *Gate:* the four parts in §16.17; then promote under #58. **Done:** gate passed live
+  2026-12-29 (session 109); promoted as the thirtieth revision, session 110 (2026-12-30).
 
 ## New from session 97 (2026-12-08, Fable 5.2 with Venkat) — editing passes (#126, twenty-seventh revision)
 

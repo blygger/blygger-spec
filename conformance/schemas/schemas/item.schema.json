@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://blygger.org/conformance/0.4/item.schema.json",
   "title": "Item document — items/{id}.json",
-  "description": "§5 (all kinds) and §9 (withdrawal endcap). Ground truth for one item. Required members are those the spec's MUST clauses depend on; the spec gives no explicit required-member list (see README, For Fable). Built from the 0.4 text's twenty-eighth revision (2026-12-23); updated on every in-place correction. Passing is not conformance: these check shape, and the spec text governs (§3).",
+  "description": "§5 (all kinds) and §9 (withdrawal endcap). Ground truth for one item. Required members are those the spec's MUST clauses depend on; the spec gives no explicit required-member list (see README, For Fable). Built from the 0.4 text's thirtieth revision (2026-12-30); updated on every in-place correction. Passing is not conformance: these check shape, and the spec text governs (§3).",
   "type": "object",
   "required": ["id", "kind", "origin", "created", "updated", "version", "content_md", "content_html", "content_hash", "changelog"],
   "properties": {
@@ -25,7 +25,8 @@
     "forked_from": { "$ref": "defs.schema.json#/$defs/absoluteReference", "description": "§5.6: reference to the pinned version this item was copied from; origin REQUIRED; immutable; survives withdrawal." },
     "generated": { "type": "array", "minItems": 1, "items": { "$ref": "defs.schema.json#/$defs/generatedEntry" }, "description": "§5.7 rule 4: omitted entirely when the version involved no generation; never on an endcap." },
     "links": { "type": "array", "items": { "$ref": "defs.schema.json#/$defs/link" }, "description": "§10.3a (new in 0.4, decision #79): OPTIONAL, present when the version resolved at least one `[[id]]`, in document order, one entry per link; an empty array is equivalent to omitting it; a withdrawal endcap omits it. A publisher MUST NOT populate it by inspecting HTML (not checkable here)." },
-    "syndication": { "type": "array", "minItems": 1, "items": { "$ref": "defs.schema.json#/$defs/syndicationEntry" }, "description": "§5.10 (decision #98): copies of the item its publisher made on other networks; omitted when there is no copy to name; never on an endcap (§9) or in a pinned file (§8 rule 5)." }
+    "syndication": { "type": "array", "minItems": 1, "items": { "$ref": "defs.schema.json#/$defs/syndicationEntry" }, "description": "§5.10 (decision #98): copies of the item its publisher made on other networks; omitted when there is no copy to name; never on an endcap (§9) or in a pinned file (§8 rule 5)." },
+    "merged_into": { "$ref": "defs.schema.json#/$defs/absoluteReference", "description": "§9 (thirtieth revision, decision #127): on a withdrawal endcap only, the version that absorbed this item; readers act on it only when the target's merged_from agrees (§13.4)." }
   },
   "allOf": [
     {
@@ -45,13 +46,13 @@
     {
       "if": { "properties": { "kind": { "const": "fragment" } }, "required": ["kind"] },
       "then": {
-        "description": "§10.3: fragments omit transclusions entirely; §10.6: stubs are threads only.",
-        "not": { "anyOf": [{ "required": ["transclusions"] }, { "required": ["stub_of"] }] }
+        "description": "§10.3: fragments omit transclusions entirely; §10.6: stubs are threads only; §9: merged_into is for endcaps.",
+        "not": { "anyOf": [{ "required": ["transclusions"] }, { "required": ["stub_of"] }, { "required": ["merged_into"] }] }
       }
     },
     {
       "if": { "properties": { "kind": { "const": "thread" } }, "required": ["kind"] },
-      "then": { "required": ["transclusions"], "description": "§10.3: threads always carry transclusions." }
+      "then": { "required": ["transclusions"], "not": { "required": ["merged_into"] }, "description": "§10.3: threads always carry transclusions; §9: merged_into is for endcaps." }
     }
   ]
 }

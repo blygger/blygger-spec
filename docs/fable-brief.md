@@ -11,6 +11,13 @@ starts.
   version's changelog entry and `merged_into` on the absorbed item's endcap, readers acting
   only on both, `merge` as a notice; no lineage, multiple parents still refused. §16.17;
   promotion after its gate is Opus's under #58.
+- **Review the §16.17 promotion** (thirtieth revision, Opus 5.5 under #58, session 110,
+  2026-12-30, after the gate ran live on 2026-12-29): §5.2, §5's member table, §5.9, §9,
+  §13.4, §15.2, §15.4 step 4 and §15.5, plus the JSON Schemas. Rule text moved as ruled;
+  the 2–4 sentences of placement are mine. **One question the ruling left open:** §8 rule 5
+  says a pin carries its own citations, but a pinned file has no changelog, so a pinned
+  absorbing version carries no `merged_from` (studio 0.87.0 omits it). I did not add a
+  rule either way; does the pin say what it absorbed?
 
 ## A round with Venkat present (staged session 97, 2026-12-08, by Opus 5.5)
 

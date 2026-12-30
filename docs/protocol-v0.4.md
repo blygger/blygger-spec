@@ -443,7 +443,8 @@ Ground truth for one item. Example (a fragment):
 
 Threads additionally carry `transclusions` (§10.3) and MAY carry `stub_of`
 (§10.6). Any item MAY carry `forked_from` (§5.6), `generated` (§5.7), `links`
-(§10.3a) and `syndication` (§5.10).
+(§10.3a) and `syndication` (§5.10). A withdrawal endcap MAY carry
+`merged_into` (§9), and a changelog entry MAY carry `merged_from` (§5.2).
 
 **Members** (revision of 2026-10-17, decision #76 — the first explicit
 list, drawn from the sections below and checked against one document from
@@ -459,6 +460,7 @@ every live blyg, all 22 of which already conform):
 | `stub_of`, `forked_from`, `generated` | OPTIONAL, present when the construct is | §10.6, §5.6, §5.7 |
 | `links` | OPTIONAL; present when the version resolved at least one `[[id]]` (fourth revision) | §10.3a |
 | `syndication` | OPTIONAL; present when the publisher names a copy of the item on another network (nineteenth revision) | §5.10 |
+| `merged_into` | OPTIONAL, on a withdrawal endcap only; names the version that absorbed the item (thirtieth revision) | §9 |
 
 A withdrawal endcap (§9) keeps the REQUIRED members with empty content. Any
 other member is unknown and ignored (§13.1 rule 4).
@@ -510,7 +512,8 @@ other member is unknown and ignored (§13.1 rule 4).
 - Only the **latest** version's content is served in the item document. Older
   content is withheld — the publisher's history stays private by default —
   unless a version is pinned (§8). The `changelog` is metadata (version, time,
-  optional note, optional `"pinned": true`, optional `"generated": true`);
+  optional note, optional `"pinned": true`, optional `"generated": true`,
+  optional `merged_from`);
   it has no member for a diff or for content, and the one rule about what a
   note may say is the depth rule that follows.
   **A note describes a change — or, when the author chooses, the changes
@@ -544,6 +547,30 @@ other member is unknown and ignored (§13.1 rule 4).
   above binds generated notes exactly as it binds authored ones. An entry
   then reads `{ "version": 3, "at": "2026-07-18T09:30:00Z", "note":
   "Sharpened the second paragraph's claim.", "generated": true }`.
+- **A changelog entry MAY carry `merged_from`** (thirtieth revision,
+  decision #127, promoted from §16.17): an array of references (§5.9),
+  `origin` REQUIRED, each naming a version whose words this version took
+  in — the **merge** of another item into this one. Each named version MUST
+  be pinned at its origin, with §5.6 rule 2's check and evidence rules. The
+  member is fixed with the entry: it MUST NOT be added to, changed or
+  removed after the publish that created the entry. The absorbing version
+  MAY be pinned. **A merge is not lineage**: §5.6 says where an item's
+  first draft came from, and an item that later absorbs another's words has
+  the same origin it had before. A client MUST NOT alter the item's
+  `forked_from` because of a merge, nor present `merged_from` as the item's
+  lineage; multiple parents in `forked_from` are not opened. Readers MUST
+  NOT infer that the item still resembles what it absorbed (§5.6 rule 6),
+  and MUST NOT treat the member as making the version matter more or less
+  (decision #19). **What a merge copies is the pinned document**, by §5.6
+  rule 6's procedure: baked quotes flattened, no `blyg-transclusion` class,
+  and generated spans disclosed again under §5.7 rule 7. A merge pins the
+  absorbed version for good (§8 rule 1), so it is not a retraction; a
+  client SHOULD say so before the author confirms. The absorbed item's side
+  is `merged_into` (§9); a reader acts on the pair only as §13.4 says, and a
+  cross-origin entry notifies as a notice (§15.2, §15.4 step 4). An entry
+  then reads `{ "version": 5, "at": "2026-12-28T10:00:00Z", "note": "merged
+  in my fork", "merged_from": [ { "origin": "https://venkateshrao.com/blyg/",
+  "id": "28z44fyzy15kvdr83wy4ps677p", "version": 3 } ] }`.
 - Two further members on a **pinned** entry — `pinned_at`, when the promise
   was made, and `cid`, an IPFS address of the pinned document's bytes — are
   ruled shapes awaiting a build (§16.9), not yet normative.
@@ -964,9 +991,10 @@ human-readable permalink**, origin-relative and resolved against the origin
 
 ### 5.9 The reference shape
 
-Four constructs in this version name a version of an item at an origin —
+Six constructs in this version name a version of an item at an origin —
 `forked_from` (§5.6), `stub_of` (§10.6), `transclusions[]` (§10.3) and, from
-0.4, `generated[].sources[]` (§5.7) — and all four use one shape:
+0.4, `generated[].sources[]` (§5.7), `changelog[].merged_from[]` (§5.2) and
+`merged_into` (§9) — and all six use one shape:
 
 ```json
 { "origin": "https://blyg.protocol-institute.org/",
@@ -977,7 +1005,8 @@ Four constructs in this version name a version of an item at an origin —
 - `origin` is the target's **identity origin** as §12.2 defines it — the
   post-redirect URL the target's manifest was fetched from, minus
   `blyg.json` — never the target manifest's self-asserted `site`. It is
-  REQUIRED in `forked_from` and `stub_of` (a citation is absolute) and
+  REQUIRED in `forked_from`, `stub_of`, `merged_from` and `merged_into`
+  (a citation is absolute) and
   OPTIONAL in `transclusions[]` and `generated[].sources[]`, where omission
   means own-origin, so that every 0.2 thread document and every 0.3
   generated span stays valid unchanged.
@@ -1028,8 +1057,9 @@ publisher saw when it made the reference.
   another item is exclusively transclusion (§10); the length cap is what
   keeps `cited` from becoming a second quotation channel.
 - The same object is permitted in `forked_from`, `stub_of` (including a
-  plain-web `{url}` target, §10.6), every `transclusions[]` entry and every
-  `generated[].sources[]` entry, and pinned version files (§8) carry each
+  plain-web `{url}` target, §10.6), every `transclusions[]` entry, every
+  `generated[].sources[]` entry, every `merged_from` entry and
+  `merged_into`, and pinned version files (§8) carry each
   reference's `cited` as they carry the reference itself.
 
 Why it is on the wire at all: a transclusion already bakes the target's
@@ -1456,6 +1486,17 @@ An endcap MUST NOT carry `stub_of` (§10.6), a `generated` array (§5.7) or
 none of the three describes a document with no words. **The endcap keeps `page` and `forked_from`**: the endcap empties
 what the item *said*, and where an item lives and where it came from are
 not what it said.
+
+**An endcap MAY say where the item's words went** (thirtieth revision,
+decision #127, promoted from §16.17): `merged_into`, one reference (§5.9),
+`origin` REQUIRED, `cited` permitted, naming the version that absorbed this
+item, whose changelog entry's `merged_from` names this item (§5.2). It is
+carried on a withdrawal endcap only; readers ignore it on any other
+document, and republishing the item drops it with the rest of the endcap.
+It is a claim, not a redirect — the item document stays 200 — and readers
+act on it only when the target agrees (§13.4). It sends no mention
+(§15.2). Un-merging is republishing the absorbed item; the target's
+`merged_from` then stands as a true claim about one version.
 
 - The item document stays **200 forever** (§4). Pinned versions of the item
   remain fetchable forever (§8).
@@ -2312,6 +2353,15 @@ show the item withdrawn; deleting the stored copy never deletes the version
 number. A document that arrives with a version at or below the endcap's is a
 replay under §13.3, not the item returning under §13.1 rule 3.
 
+**A merged item points only when both sides agree** (thirtieth revision,
+decision #127, promoted from §16.17). An endcap carrying `merged_into` (§9)
+still rolls up to null. A reader MAY show "merged into …" with the target's
+version only when the target's live document is not withdrawn and one of
+its changelog entries' `merged_from` (§5.2) names this item, at the same
+origin or another. Without that acknowledgement it shows nothing. It follows
+one hop, never a chain, and transfers nothing: signals, hopper memberships
+and stubs stay where they were.
+
 ### 13.5 Curation display and re-emission
 
 A client that both subscribes and publishes MUST keep the two planes
@@ -2599,7 +2649,10 @@ published version: every blyg-target `stub_of` whose origin is not its own
 (§10.6), every `transclusions[]` entry carrying an `origin` (§10.3), a
 `forked_from` naming another origin (§5.6), every `generated[].sources[]`
 entry carrying an `origin` (§5.7; new in 0.4), and every `links[]` entry
-carrying an `origin` (§10.3a; revision of 2026-10-19, decision #79). A `{url}` stub SHOULD send an
+carrying an `origin` (§10.3a; revision of 2026-10-19, decision #79), and
+every `changelog[].merged_from[]` entry of the new version naming another
+origin (§5.2; thirtieth revision, decision #127). `merged_into` (§9) sends
+nothing: a withdrawn document verifies as gone (§15.4 step 3). A `{url}` stub SHOULD send an
 ordinary Webmention to that URL. Same-origin references never generate
 mentions. A version that both quotes and draws on one target MAY send a
 single mention for it; the receiver determines the relation (§15.4 step 4).
@@ -2747,14 +2800,16 @@ protection, not a nicety (§14).
 4. **Relation**, in order: `stub_of` naming `{ origin: this blyg, id: target }`
    → `stub`; else a `transclusions[]` entry with `origin` = this blyg and
    `id` = target → `transclusion`; else `forked_from` naming a **pinned**
-   version of the target → `fork`; else a `generated[].sources[]` entry
+   version of the target → `fork`; else a `changelog[].merged_from[]` entry
+   (§5.2) with `origin` = this blyg and `id` = target → `merge` (thirtieth
+   revision, decision #127), every version it names pinned; else a `generated[].sources[]` entry
    (§5.7) with `origin` = this blyg and `id` = target → `source` (new in
    0.4); else a `links[]` entry (§10.3a) with `origin` = this blyg and `id`
    = target → `link` (revision of 2026-10-19, decision #79); else **failed** — the document exists but does not reference us. "This blyg" compares the document's asserted
    origin string against the receiver's own identity origin, normalized. The
    receiver is the only party that can say whether a version is pinned, so
-   the fork check consults its own pins and fails a claim naming an unpinned
-   version, at no extra fetch. Every comparison here reads a reference's
+   the fork and merge checks consult its own pins and fail a claim naming an
+   unpinned version, at no extra fetch. Every comparison here reads a reference's
    identity members only; a `cited` object (§5.9) is ignored.
 5. Success → **verified**, recording the source item's `id`, `origin`,
    `version`, `kind`, the relation, the source `author` (pass-through, §5.5),
@@ -2767,9 +2822,11 @@ protection, not a nicety (§14).
    who withdraws and later republishes is recognized rather than treated as
    new.
 
-The relation set is exactly `stub`, `transclusion`, `fork`, `source`, `link`
-— one per wire construct that names a target — and nothing else at this
-version. `link` is the relation the revision of 2026-10-19 adds (decision
+The relation set is exactly `stub`, `transclusion`, `fork`, `merge`,
+`source`, `link` — one per wire construct that names a target — and nothing
+else at this version. `merge` is the thirtieth revision's (decision #127),
+added as `link` was; a receiver that predates it reports such a mention as
+**failed**, correctly for its version. `link` is the relation the revision of 2026-10-19 adds (decision
 #79, reversing #32); a markdown link is not a relation (§10.1), and a 0.3
 receiver reports `link` as **failed**, correctly for its version. `source` is the relation 0.4 adds
 (promoted from the 0.3 text's §16.3): a generation source is a wire construct
@@ -2809,7 +2866,9 @@ page.
 **Two classes** (revision of 2026-10-19, decisions #79 and #80). A verified
 mention is a **response** — relation `stub`, `transclusion`, `fork` or
 `source`, from a document with words of its own — or a **notice**: relation
-`link`, or a repost (§15.4). Notices are held apart: they MUST NOT appear in
+`link` or `merge` (thirtieth revision, decision #127: a `merged_from` array
+on every version would otherwise be a free mass-mention channel), or a
+repost (§15.4). Notices are held apart: they MUST NOT appear in
 a responses list, MAY be shown as "linked from" or "reposted by" with
 attribution under §13.5 like any display, and SHOULD go to a low-priority
 queue rather than the response signal (the reference client's *ignyr*,
@@ -3316,62 +3375,27 @@ listed. Promoted into §5.7 rule 1 when a client emits it and a cross-node
 import retains it; §14's fetch-hygiene bullet then names generation-time
 fetching.
 
-### 16.17 Merge-in — `merged_from` and `merged_into` (ruled 2026-12-27; awaiting a build)
+### 16.17 Merge-in — `merged_from` and `merged_into` (promoted to §5.2, §5.9, §9, §13.4, §15.2, §15.4 and §15.5, 2026-12-30)
 
-Decision #127, on Venkat's fragment of 2026-12-27 asking for Roam's merge of
-two pages into one. A merge has two wire statements, each an ordinary
-citation, and neither is lineage: §5.6 says where an item's first draft came
-from, and an item that later absorbs another's words has the same origin it
-had before. Multiple parents in `forked_from` are not opened.
+Ruled 2026-12-27 (decision #127), on Venkat's fragment of that day asking
+for Roam's merge of two pages into one: two wire statements, each an
+ordinary citation, neither of them lineage. Built by blygger-studio 0.87.0
+([blygger-studio#270](https://github.com/blygger/blygger-studio/pull/270)),
+and its gate run on 2026-12-29 across two live deployments:
+`venkateshrao.com/blyg/` merged a fork into an existing item, its new
+version's `merged_from` naming the fork's pinned version and a pinned
+version at `blyg.protocol-institute.org`, and withdrew the fork with
+`merged_into`; `blyg.protocol-institute.org` imported both and showed the
+pointer, and showed nothing for an endcap whose target had since been
+withdrawn; it verified the cross-origin `merge` mention as a notice; and
+the merged thread arrived with its quote flattened and its generated span
+disclosed. Promoted into §5's member table, §5.2, §5.9, §9, §13.4, §15.2,
+§15.4 and §15.5 in this document's thirtieth revision. The normative text
+is there; this number is kept so that earlier citations resolve.
 
-1. **`merged_from`, on a changelog entry (§5.2).** An array of references
-   (§5.9), `origin` REQUIRED, each naming a version whose words this version
-   took in. Each named version MUST be pinned at its origin, with §5.6 rule
-   2's check and evidence rules. The member is fixed with the entry: it MUST
-   NOT be added to, changed or removed after the publish that created the
-   entry. The absorbing version MAY be pinned. A client MUST NOT alter the
-   item's `forked_from` because of a merge, nor present `merged_from` as the
-   item's lineage. Readers MUST NOT infer that the item still resembles what
-   it absorbed (§5.6 rule 6), and MUST NOT treat the member as making the
-   version matter more or less (§5.2; decision #19).
-
-   ```json
-   { "version": 5, "at": "2026-12-28T10:00:00Z", "note": "merged in my fork",
-     "merged_from": [ { "origin": "https://venkateshrao.com/blyg/",
-                        "id": "28z44fyzy15kvdr83wy4ps677p", "version": 3 } ] }
-   ```
-
-2. **`merged_into`, on a withdrawal endcap (§9) only.** One reference
-   (§5.9), `origin` REQUIRED, `cited` permitted, naming the version that
-   absorbed this item. Readers ignore it on any other document. Republishing
-   the item drops it with the rest of the endcap.
-
-3. **Readers act only on both.** The item still rolls up to null (§13.4). A
-   reader MAY show "merged into …" with the target's version only when the
-   target's live document is not withdrawn and one of its changelog entries'
-   `merged_from` names this item, at the same origin or another. Without that
-   acknowledgement it shows nothing. It follows one hop, never a chain, and
-   transfers nothing: signals, hopper memberships and stubs stay where they
-   were.
-
-4. **A merge notifies as a notice.** A cross-origin `merged_from` entry
-   SHOULD send a mention (§15.2) whose relation is `merge`. In §15.4 step 4 it
-   is derived after `fork`, from a `changelog[].merged_from[]` entry naming a
-   pinned version of the target, checked against the receiver's own pins. It
-   is a notice (§15.5), never a response. `merged_into` sends nothing: a
-   withdrawn document verifies as gone (§15.4 step 3).
-
-5. **What a merge copies is the pinned document**, by §5.6 rule 6's
-   procedure: baked quotes flattened, no `blyg-transclusion` class, and
-   generated spans disclosed again under §5.7 rule 7.
-
-A merge pins the absorbed version for good (§8 rule 1), so it is not a
-retraction; a client SHOULD say so before the author confirms. Promoted into
-§5.2, §5.9, §9, §13.4, §15.2, §15.4 and §15.5 after a gate: one node merges a
-fork into an existing item; a second reader shows the pointer when both
-statements are present and nothing for an unacknowledged endcap; a
-cross-origin `merge` mention verifies at another node as a notice; and a
-merged thread arrives flattened with its generated spans disclosed.
+Not taken, for the record: multiple parents in `forked_from` (§5.6 rule 3);
+a `moved_to`-style redirect (decision #88), which an item document that
+stays 200 forever (§9) cannot honour; a reader following a chain of merges.
 
 ## 17. Revision history (non-normative)
 
@@ -3380,6 +3404,17 @@ cut at `blygger.org/spec/0.4/{date}/` and each carries a diff link to the one
 before it. Version 0.3's own history is in its document, frozen at its
 eleventh revision.
 
+- **2026-12-30, thirtieth revision** (Opus 5.5 under #58, session 110;
+  decision #127, its gate run; Fable review pending) — **merge-in
+  promoted** from §16.17 now that its gate has run (blygger-studio 0.87.0,
+  #270; venkateshrao → protocol-institute, 2026-12-29): §5.2 carries
+  `merged_from` on a changelog entry and what a merge copies; §5's member
+  table and §9 carry `merged_into` on an endcap; §5.9 lists both as
+  references, `origin` REQUIRED; §13.4 the both-sides rule; §15.2 sends a
+  mention per cross-origin `merged_from` entry and none for `merged_into`;
+  §15.4 step 4 derives `merge` after `fork` against the receiver's pins;
+  §15.5 makes it a notice. §16.17 kept as a pointer. Two wire members, both
+  additive: a reader that ignores them stays conformant. Not snapshotted.
 - **2026-12-27, twenty-ninth revision** (Fable 5.2 by sub-agent, session
   109; decision #127) — **§16.17, merge-in, a ruled shape.** `merged_from`
   on a changelog entry names the pinned versions a version absorbed;
